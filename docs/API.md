@@ -510,3 +510,114 @@ fqcli manga '{\"item_ids\":\"<漫画章节item_id>\"}'
   "需特定 id / 需登录 / 独立体系（书旗）/ 需有声版 / 漫画书目缺失"，逐条原因见该文件 §4。
 - **五大主链 100%**：搜索 → 封面详情 → 目录 → 正文（含锁章、单次调用取全书 1928/1496 章）→ 评论。
 - **已知工程点**：首次调用偶发全空响应（设备池热身），需加一次重试；`book_full` 全链路单次调用已验证。
+
+---
+
+## 10. 书架 / 阅读进度 / 书签 / 本地书架搜索 / 登录
+
+> 结论先行：**"作者作品书架"免登录可直接用；"用户个人书架 + 阅读进度 + 书签"需要 passport 登录态；
+> "本地书架搜索"是纯端侧能力（不联网）。**
+
+### 10.1 可用：作者作品书架 `author_bookshelf`（免登录）
+
+- 域/路径：`GET api5-normal-sinfonlineb.fqnovel.com/reading/ugc/person/bookshelf/v`
+- 参数：`author_id`（作者 id，可从 `search`/`directory.book_info.authorId` 拿到）
+- 实测（`code 0`，2026-12-12）：
+
+```bash
+fqcli author_bookshelf '{"author_id":"66292947550"}'
+```
+
+```json
+{
+ "code": 0,
+ "data": {
+  "bookshelf_tab": [
+   {
+    "count": 12,
+    "tab_name": "精品小说"
+   },
+   {
+    "count": 11,
+    "tab_name": "文学经典"
+   },
+   {
+    "count": 5,
+    "tab_name": "都市高武"
+   },
+   {
+    "count": 3,
+    "tab_name": "科幻末世"
+   },
+   {
+    "count": 3,
+    "tab_name": "都市日常"
+   }
+  ],
+  "has_more": true,
+  "items": [
+   {
+  ... (共 2212 行，完整见 samples/raw/author_bookshelf.json)
+```
+
+返回结构：`total`（作品数）、`bookshelf_tab[]`（分类 tab + 每类数量）、`items[].book{...}`、`has_more`、`style`。
+
+### 10.2 用户书架命令族（App 侧，均需登录态）
+
+| App 命令 | 用途 | 上游路径 |
+|---|---|---|
+| `bookshelf_list` | 书架列表 | `/reading/bookapi/bookshelf/info/v` |
+| `bookshelf_add` | 加入书架 | `/reading/bookapi/bookshelf/add/v` |
+| `bookshelf_touch` | 触碰/置顶（更新排序） | `/reading/bookapi/bookshelf/update/v` |
+| `bookshelf_check_updates` | 批量检查更新 | `/reading/bookapi/bookshelf/check/v` |
+| `bookshelf_set_group` | 分组管理 | `/reading/bookapi/bookshelf/update/v` |
+| `bookshelf_progress` | 书架内进度 | `/reading/bookapi/bookshelf/info/v` |
+| `bookshelf_export_ids_file` | 导出书架 id 清单 | 端侧 |
+| `bookshelf_video_list` | 书架短剧 | `/reading/bookapi/bookshelf/video/info/v` + `/video/update/v` |
+| `official_bookshelf_check` / `official_bookshelf_update` | 官方书架同步 | `/reading/bookapi/bookshelf/info/v` |
+| `official_progress_refresh` / `official_progress_items` / `official_progress_update` | 官方阅读进度 | `/reading/bookapi/read_progress/get/v` `/upload/v` |
+| `reading_time_sync` | 阅读时长同步 | `/reading/bookapi/read_progress/upload/v` |
+
+另有批量详情通道 `/api/bookshelf/multidetail`、批量进度 `/api/reader/book/batch_update_progress`、
+阅读列表 `/api/reader/book/read_item_list`。
+
+### 10.3 阅读进度 / 历史 / 书签
+
+| 用途 | 路径 |
+|---|---|
+| 进度上传 | `/reading/bookapi/read_progress/upload/v`、`/bookapi/read_progress/upload/v` |
+| 进度获取 | `/reading/bookapi/read_progress/get/v` |
+| 阅读历史列表 | `/reading/bookapi/read_history/list/v` |
+| 阅读历史更新 | `/reading/bookapi/read_history/update/v` |
+| 书签列表 | `/reader/bookmark/list/`（带 `next_id` 翻页） |
+| 书签新增 | `/reader/bookmark/add/` |
+| 书签删除 | `/reader/bookmark/del/` |
+
+### 10.4 本地书架搜索 `search_local_bookshelf`（端侧，不联网）
+
+App 命令 `search_local_bookshelf`：在**本地已存书架/离线书**里做全文检索，返回命中位置
+（字段 `paragraph_index`、`paragraph_fraction`，用于定位到段落/百分比）。不走上游 API，
+纯端侧索引，所以**不需要登录、也没有服务端端点**。相关还有 `search_history`、`/search_history`（服务端搜索历史）。
+
+### 10.5 登录（passport）路径族
+
+| 功能 | 路径 |
+|---|---|
+| 短信登录 | `/passport/auth/login/`（验证码发送：App 命令 `passport.send_code`） |
+| 一号通一键登录 | `/passport/auth/one_login/`、`one_login_only/`、`one_login_continue/` |
+| 手机号可用性 | `/passport/auth/is_mobile_available/` |
+| 账号绑定 | `/passport/auth/bind/`、`bind_login/`、`bind_with_mobile_login/`、`change_bind/`、`switch_bind/` |
+| OAuth token | `/passport/auth/get_oauth_token/v` |
+| 账号信息 | `/passport/account/info/v`、`/api/user/info/v2`、`/reading/user/basic_info/get/v` |
+| 本地会话缓存 | `fanqie_passport_session.json`（含 `passport_csrf_token`） |
+| 相关头 | `x-tt-passport-csrf-token`、`Cookie: sessionid/sid_tt/...` |
+
+App 命令：`passport_status`、`passport_clear`、`passport.send_code`。
+参考实现的 `session.rs` / `account_library.rs` / `account_history.rs` **未注册路由**，客户端暂无登录入口。
+
+### 10.6 状态与建议
+
+- 作者书架：✅ 可用（已实测）
+- 用户书架 / 进度 / 书签：⚙ 端点已知，**阻塞在登录态**
+- 登录：🔑 短信/一键登录风控重（bdturing + 设备指纹 + csrf），推荐"导出官方 App 会话"而不是自建登录
+- 本地书架搜索：端侧能力，客户端需实现索引，无 API
