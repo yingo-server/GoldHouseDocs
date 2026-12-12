@@ -1,0 +1,11 @@
+# Flutter / Dart
+.dart_tool/
+.idea/
+*.iml
+build/
+.flutter-plugins*
+# 运行态数据（设备池、密钥缓存）——绝不入库
+fqdata/
+*.device.json
+# 工具链
+rust/target/
