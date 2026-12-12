@@ -1,0 +1,610 @@
+{
+  "code": 0,
+  "message": "SUCCESS",
+  "para_match_data": {
+    "audio_para_match_data": null,
+    "item_ids": {
+      "7281195245084691518": {
+        "2": 7295592952154328116
+      }
+    },
+    "text_para_match_data": {
+      "7281195245084691518": [
+        {
+          "container_index": 0,
+          "element_index": 0,
+          "element_order": 1,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 0,
+          "start_time": 0
+        },
+        {
+          "container_index": 1,
+          "element_index": 0,
+          "element_order": 2,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 1,
+          "start_time": 26500
+        },
+        {
+          "container_index": 2,
+          "element_index": 0,
+          "element_order": 3,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 2,
+          "start_time": 33520
+        },
+        {
+          "container_index": 3,
+          "element_index": 0,
+          "element_order": 4,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 3,
+          "start_time": 46030
+        },
+        {
+          "container_index": 4,
+          "element_index": 0,
+          "element_order": 5,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 4,
+          "start_time": 55750
+        },
+        {
+          "container_index": 5,
+          "element_index": 0,
+          "element_order": 6,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 5,
+          "start_time": 59560
+        },
+        {
+          "container_index": 6,
+          "element_index": 0,
+          "element_order": 7,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 6,
+          "start_time": 71220
+        },
+        {
+          "container_index": 7,
+          "element_index": 0,
+          "element_order": 8,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 7,
+          "start_time": 78860
+        },
+        {
+          "container_index": 8,
+          "element_index": 0,
+          "element_order": 9,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 8,
+          "start_time": 80420
+        },
+        {
+          "container_index": 9,
+          "element_index": 0,
+          "element_order": 10,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 9,
+          "start_time": 93420
+        },
+        {
+          "container_index": 10,
+          "element_index": 0,
+          "element_order": 11,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 10,
+          "start_time": 99960
+        },
+        {
+          "container_index": 11,
+          "element_index": 0,
+          "element_order": 12,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 11,
+          "start_time": 106640
+        },
+        {
+          "container_index": 12,
+          "element_index": 0,
+          "element_order": 13,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 12,
+          "start_time": 111250
+        },
+        {
+          "container_index": 13,
+          "element_index": 0,
+          "element_order": 14,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 13,
+          "start_time": 125950
+        },
+        {
+          "container_index": 14,
+          "element_index": 0,
+          "element_order": 15,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 14,
+          "start_time": 132910
+        },
+        {
+          "container_index": 15,
+          "element_index": 0,
+          "element_order": 16,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 15,
+          "start_time": 143670
+        },
+        {
+          "container_index": 16,
+          "element_index": 0,
+          "element_order": 17,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 16,
+          "start_time": 150220
+        },
+        {
+          "container_index": 17,
+          "element_index": 0,
+          "element_order": 18,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 17,
+          "start_time": 159580
+        },
+        {
+          "container_index": 18,
+          "element_index": 0,
+          "element_order": 19,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 18,
+          "start_time": 171950
+        },
+        {
+          "container_index": 19,
+          "element_index": 0,
+          "element_order": 20,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 19,
+          "start_time": 185380
+        },
+        {
+          "container_index": 20,
+          "element_index": 0,
+          "element_order": 21,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 20,
+          "start_time": 197780
+        },
+        {
+          "container_index": 21,
+          "element_index": 0,
+          "element_order": 22,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 21,
+          "start_time": 199220
+        },
+        {
+          "container_index": 22,
+          "element_index": 0,
+          "element_order": 23,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 22,
+          "start_time": 204140
+        },
+        {
+          "container_index": 23,
+          "element_index": 0,
+          "element_order": 24,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 23,
+          "start_time": 214780
+        },
+        {
+          "container_index": 24,
+          "element_index": 0,
+          "element_order": 25,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 24,
+          "start_time": 218460
+        },
+        {
+          "container_index": 25,
+          "element_index": 0,
+          "element_order": 26,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 25,
+          "start_time": 223670
+        },
+        {
+          "container_index": 26,
+          "element_index": 0,
+          "element_order": 27,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 26,
+          "start_time": 238360
+        },
+        {
+          "container_index": 27,
+          "element_index": 0,
+          "element_order": 28,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 27,
+          "start_time": 245810
+        },
+        {
+          "container_index": 28,
+          "element_index": 0,
+          "element_order": 29,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 28,
+          "start_time": 253650
+        },
+        {
+          "container_index": 29,
+          "element_index": 0,
+          "element_order": 30,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 29,
+          "start_time": 257300
+        },
+        {
+          "container_index": 30,
+          "element_index": 0,
+          "element_order": 31,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 30,
+          "start_time": 262870
+        },
+        {
+          "container_index": 31,
+          "element_index": 0,
+          "element_order": 32,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 31,
+          "start_time": 286090
+        },
+        {
+          "container_index": 32,
+          "element_index": 0,
+          "element_order": 33,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 32,
+          "start_time": 294710
+        },
+        {
+          "container_index": 33,
+          "element_index": 0,
+          "element_order": 34,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 33,
+          "start_time": 308300
+        },
+        {
+          "container_index": 34,
+          "element_index": 0,
+          "element_order": 35,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 34,
+          "start_time": 308300
+        },
+        {
+          "container_index": 35,
+          "element_index": 0,
+          "element_order": 36,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 35,
+          "start_time": 321530
+        },
+        {
+          "container_index": 36,
+          "element_index": 0,
+          "element_order": 37,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 36,
+          "start_time": 333070
+        },
+        {
+          "container_index": 37,
+          "element_index": 0,
+          "element_order": 38,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 37,
+          "start_time": 355520
+        },
+        {
+          "container_index": 38,
+          "element_index": 0,
+          "element_order": 39,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 38,
+          "start_time": 359000
+        },
+        {
+          "container_index": 39,
+          "element_index": 0,
+          "element_order": 40,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 39,
+          "start_time": 367040
+        },
+        {
+          "container_index": 40,
+          "element_index": 0,
+          "element_order": 41,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 40,
+          "start_time": 372720
+        },
+        {
+          "container_index": 41,
+          "element_index": 0,
+          "element_order": 42,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 41,
+          "start_time": 383520
+        },
+        {
+          "container_index": 42,
+          "element_index": 0,
+          "element_order": 43,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 42,
+          "start_time": 385400
+        },
+        {
+          "container_index": 43,
+          "element_index": 0,
+          "element_order": 44,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 43,
+          "start_time": 402010
+        },
+        {
+          "container_index": 44,
+          "element_index": 0,
+          "element_order": 45,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 44,
+          "start_time": 416230
+        },
+        {
+          "container_index": 45,
+          "element_index": 0,
+          "element_order": 46,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 45,
+          "start_time": 424460
+        },
+        {
+          "container_index": 46,
+          "element_index": 0,
+          "element_order": 47,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 46,
+          "start_time": 431150
+        },
+        {
+          "container_index": 47,
+          "element_index": 0,
+          "element_order": 48,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 47,
+          "start_time": 431150
+        },
+        {
+          "container_index": 48,
+          "element_index": 0,
+          "element_order": 49,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 48,
+          "start_time": 439950
+        },
+        {
+          "container_index": 49,
+          "element_index": 0,
+          "element_order": 50,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 49,
+          "start_time": 449080
+        },
+        {
+          "container_index": 50,
+          "element_index": 0,
+          "element_order": 51,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 50,
+          "start_time": 451960
+        },
+        {
+          "container_index": 51,
+          "element_index": 0,
+          "element_order": 52,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 51,
+          "start_time": 460460
+        },
+        {
+          "container_index": 52,
+          "element_index": 0,
+          "element_order": 53,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 52,
+          "start_time": 466820
+        },
+        {
+          "container_index": 53,
+          "element_index": 0,
+          "element_order": 54,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 53,
+          "start_time": 479370
+        },
+        {
+          "container_index": 54,
+          "element_index": 0,
+          "element_order": 55,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 54,
+          "start_time": 486390
+        },
+        {
+          "container_index": 55,
+          "element_index": 0,
+          "element_order": 56,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 55,
+          "start_time": 497020
+        },
+        {
+          "container_index": 56,
+          "element_index": 0,
+          "element_order": 57,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 56,
+          "start_time": 504010
+        },
+        {
+          "container_index": 57,
+          "element_index": 0,
+          "element_order": 58,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 57,
+          "start_time": 513170
+        },
+        {
+          "container_index": 58,
+          "element_index": 0,
+          "element_order": 59,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 58,
+          "start_time": 520590
+        },
+        {
+          "container_index": 59,
+          "element_index": 0,
+          "element_order": 60,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 59,
+          "start_time": 528470
+        },
+        {
+          "container_index": 60,
+          "element_index": 0,
+          "element_order": 61,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 60,
+          "start_time": 536710
+        },
+        {
+          "container_index": 61,
+          "element_index": 0,
+          "element_order": 62,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 61,
+          "start_time": 536710
+        },
+        {
+          "container_index": 62,
+          "element_index": 0,
+          "element_order": 63,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 62,
+          "start_time": 536710
+        },
+        {
+          "container_index": 63,
+          "element_index": 0,
+          "element_order": 64,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 63,
+          "start_time": 543610
+        },
+        {
+          "container_index": 64,
+          "element_index": 0,
+          "element_order": 65,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 64,
+          "start_time": 552430
+        },
+        {
+          "container_index": 65,
+          "element_index": 0,
+          "element_order": 66,
+          "item_id": 7295592952154328116,
+          "item_idx": 2,
+          "para": 65,
+          "start_time": 558910
+        }
+      ]
+    }
+  }
+}

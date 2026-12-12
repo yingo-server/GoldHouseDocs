@@ -1,0 +1,3384 @@
+{
+  "code": 0,
+  "data": {
+    "down_category": [
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d44dd6db24ed84a64bfee68ae90c29bf~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 19,
+        "name": "系统",
+        "recommend_group_id": "7109678422195966733",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"1\",\"gid\":\"7109678422195966733\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 1,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5eaacb7ca3774afe3e0bf1d82b67c78c~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 7,
+        "name": "玄幻",
+        "recommend_group_id": "7109678415866762020",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"2\",\"gid\":\"7109678415866762020\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 1,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/0b588d2c83795a2f3c23469a531c5f3c~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1,
+        "name": "都市",
+        "recommend_group_id": "7109678417829696293",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"3\",\"gid\":\"7109678417829696293\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/dd4da2d60ae6d9235e4247f9caa05f66~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 12,
+        "name": "历史",
+        "recommend_group_id": "7109678417544483621",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"4\",\"gid\":\"7109678417544483621\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/a8e7c0022ef67eaaea75c31db17cd35a~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 37,
+        "name": "穿越",
+        "recommend_group_id": "7109678418886660877",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"5\",\"gid\":\"7109678418886660877\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/69ed3e7ec53852d9322e7f9dc33187b8~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 538,
+        "name": "同人",
+        "recommend_group_id": "7197073271165031205",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"6\",\"gid\":\"7197073271165031205\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d29cc79eb39cc49a12bb83c630cde5bd~tplv-noop.image",
+        "description": "",
+        "dim": "1",
+        "genre_type": 0,
+        "id": 47,
+        "name": "文学小说",
+        "recommend_group_id": "7109678417162801957",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"7\",\"gid\":\"7109678417162801957\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1021,
+        "name": "都市爱情",
+        "recommend_group_id": "7512696710578066200",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"8\",\"gid\":\"7512696710578066200\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/dd4da2d60ae6d9235e4247f9caa05f66~tplv-noop.image",
+        "description": "",
+        "dim": "1",
+        "genre_type": 0,
+        "id": 62,
+        "name": "文化历史",
+        "recommend_group_id": "7109678418152657694",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"9\",\"gid\":\"7109678418152657694\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d96dc91494d8c1ef1a0753c31a1a4a6e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 36,
+        "name": "重生",
+        "recommend_group_id": "7109678420765709063",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"10\",\"gid\":\"7109678420765709063\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 850,
+        "name": "无脑爽",
+        "recommend_group_id": "7244201120908710711",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"11\",\"gid\":\"7244201120908710711\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/98ab34242d9b2e180167a9cd78574111~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 391,
+        "name": "无女主",
+        "recommend_group_id": "7109678418001662734",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"12\",\"gid\":\"7109678418001662734\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1219,
+        "name": "恐怖惊悚",
+        "recommend_group_id": "7516778647961752344",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"13\",\"gid\":\"7516778647961752344\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/3cfae23d092dbf2905ff6a2942f8c946~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 91,
+        "name": "多女主",
+        "recommend_group_id": "7413245879382971161",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"14\",\"gid\":\"7413245879382971161\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/74f8f665d4a6bb45137369c3635ceb85~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 70,
+        "name": "无限流",
+        "recommend_group_id": "7109678416072282916",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"15\",\"gid\":\"7109678416072282916\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/84d5b3a51365eb220f10965394de59cc~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 389,
+        "name": "单女主",
+        "recommend_group_id": "7109678416273609480",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"16\",\"gid\":\"7109678416273609480\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/3288b62c43fbd19c5e6a031359c5d4b7~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 39,
+        "name": "二次元",
+        "recommend_group_id": "7109678418576282405",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"17\",\"gid\":\"7109678418576282405\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/57f1c1a65284fa9a858a48e509bb7f56~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 43,
+        "name": "娱乐圈",
+        "recommend_group_id": "7109678418756637453",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"18\",\"gid\":\"7109678418756637453\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/587203335658b5104d4d14d0411f1186~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 778,
+        "name": "搞笑轻松",
+        "recommend_group_id": "7212658864146092857",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"19\",\"gid\":\"7212658864146092857\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/65f2a51bf2fe2efd940d5409f9c0c899~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 517,
+        "name": "修仙",
+        "recommend_group_id": "7109678420878955277",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"20\",\"gid\":\"7109678420878955277\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1092,
+        "name": "科幻",
+        "recommend_group_id": "7478928002991002393",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"21\",\"gid\":\"7478928002991002393\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/123e7c355f31c50c0f3adb9e8451c85d~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 44,
+        "name": "空间",
+        "recommend_group_id": "7109678417137636127",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"22\",\"gid\":\"7109678417137636127\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/16b3ace522211a087ab2baad3a11e094~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 746,
+        "name": "游戏体育",
+        "recommend_group_id": "7198557612525228837",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"23\",\"gid\":\"7198557612525228837\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/e722520017e645f91467488fcf26f6a2~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 11,
+        "name": "乡村",
+        "recommend_group_id": "7125082748980564773",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"24\",\"gid\":\"7125082748980564773\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c7970298c6a26538db3b5e0779e29109~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 326,
+        "name": "现实生活",
+        "recommend_group_id": "7109678417531900708",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"25\",\"gid\":\"7109678417531900708\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c2c3a125fb9594d8eebd73924bb19136~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 8,
+        "name": "科幻末世",
+        "recommend_group_id": "7109678419658412830",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"26\",\"gid\":\"7109678419658412830\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1455,
+        "name": "风水秘术",
+        "recommend_group_id": "7588026977349555006",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"27\",\"gid\":\"7588026977349555006\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/7557f39214cac3df2ddc5154b66ef968~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 495,
+        "name": "四合院",
+        "recommend_group_id": "7109678421453574925",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"28\",\"gid\":\"7109678421453574925\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/e35636424621dc54b46f2252f546c88e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 751,
+        "name": "悬疑灵异",
+        "recommend_group_id": "7198557612130964281",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"29\",\"gid\":\"7198557612130964281\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/dd4da2d60ae6d9235e4247f9caa05f66~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 273,
+        "name": "历史古代",
+        "recommend_group_id": "7109678420010734367",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"30\",\"gid\":\"7109678420010734367\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/f0d53b9e2b73bd9681497ce83b93fadb~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 718,
+        "name": "动漫衍生",
+        "recommend_group_id": "7197073271190197052",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"31\",\"gid\":\"7197073271190197052\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f015e5c084020763a46c2c913ad1e0d7~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 68,
+        "name": "末世",
+        "recommend_group_id": "7109678417276048135",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"32\",\"gid\":\"7109678417276048135\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/8cb607afc074ad00ea1db5404f5966a0~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 81,
+        "name": "盗墓",
+        "recommend_group_id": "7109678422082720525",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"33\",\"gid\":\"7109678422082720525\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c7970298c6a26538db3b5e0779e29109~tplv-noop.image",
+        "description": "",
+        "dim": "1",
+        "genre_type": 0,
+        "id": 48,
+        "name": "生活",
+        "recommend_group_id": "7109678418836329223",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"34\",\"gid\":\"7109678418836329223\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/38a6e986ded7aa6b68bbc384c93a619c~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 2,
+        "name": "都市生活",
+        "recommend_group_id": "7109678420086231845",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"35\",\"gid\":\"7109678420086231845\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c2d0dc6edb5640c07a638ec7efaf1d6a~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 93,
+        "name": "扮猪吃虎",
+        "recommend_group_id": "7109678422095303455",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"36\",\"gid\":\"7109678422095303455\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 165,
+        "name": "悬疑推理",
+        "recommend_group_id": "7330537283331822375",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"37\",\"gid\":\"7330537283331822375\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/6653d77d37ca5ebe4bb514aa28a6cd4f~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 77,
+        "name": "星际",
+        "recommend_group_id": "7109678418102326023",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"38\",\"gid\":\"7109678418102326023\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/2bd928b8a206ed0e6e1b5901c89b8f9c~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 100,
+        "name": "灵异",
+        "recommend_group_id": "7109678422229521183",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"39\",\"gid\":\"7109678422229521183\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5c7c489a4b99df28df9a7a97949b55a4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 67,
+        "name": "三国",
+        "recommend_group_id": "7109678420778291981",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"40\",\"gid\":\"7109678420778291981\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/9b857be2a15cb10a66c23979ff6b7474~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 515,
+        "name": "末日求生",
+        "recommend_group_id": "7109678420438553351",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"41\",\"gid\":\"7109678420438553351\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ab47a5f07a40fdb2d6c8cf4beb991618~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 375,
+        "name": "特种兵",
+        "recommend_group_id": "7109678419423531783",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"42\",\"gid\":\"7109678419423531783\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/1c661462d89a8f42d6b5ebb62366fab2~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 396,
+        "name": "都市青春",
+        "recommend_group_id": "7109678416768537351",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"43\",\"gid\":\"7109678416768537351\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 834,
+        "name": "1v1",
+        "recommend_group_id": "7244201121680462651",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"44\",\"gid\":\"7244201121680462651\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d75fa24a53afe4cf8c766697d2473d65~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 372,
+        "name": "网游",
+        "recommend_group_id": "7109678420644074253",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"45\",\"gid\":\"7109678420644074253\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 841,
+        "name": "群像",
+        "recommend_group_id": "7244201121844040504",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"46\",\"gid\":\"7244201121844040504\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/bf9670d4ec3e8fa8242f9cf8878d17de~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 519,
+        "name": "大小姐",
+        "recommend_group_id": "7109678417217327885",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"47\",\"gid\":\"7109678417217327885\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1200,
+        "name": "双向救赎",
+        "recommend_group_id": "7511954542766871320",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"48\",\"gid\":\"7511954542766871320\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/814ec8e3d69660b41dd0e9f10599944e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 262,
+        "name": "都市脑洞",
+        "recommend_group_id": "7109678417519317791",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"49\",\"gid\":\"7109678417519317791\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/8d48cb57d244373e1435aab58419e3b8~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 384,
+        "name": "无敌",
+        "recommend_group_id": "7109678418907632420",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"50\",\"gid\":\"7109678418907632420\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f53399cf27ce1b0f739377fa010685fd~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 10,
+        "name": "悬疑",
+        "recommend_group_id": "7109678420539216670",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"51\",\"gid\":\"7109678420539216670\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/4a8e023f74bc43e47afd8eaa3bb90417~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 78,
+        "name": "美食",
+        "recommend_group_id": "7109678418379150088",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"52\",\"gid\":\"7109678418379150088\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 826,
+        "name": "黑道",
+        "recommend_group_id": "7517149746515956504",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"53\",\"gid\":\"7517149746515956504\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/0924052df6404132b30bd993f57a9549~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 322,
+        "name": "惊悚",
+        "recommend_group_id": "7109678417171190535",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"55\",\"gid\":\"7109678417171190535\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/8ee26a51774019d3e8b8372a23ade3e6~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 382,
+        "name": "穿书",
+        "recommend_group_id": "7109678420165923620",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"56\",\"gid\":\"7109678420165923620\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/dd4da2d60ae6d9235e4247f9caa05f66~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 505,
+        "name": "破案",
+        "recommend_group_id": "7109678417708061448",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"57\",\"gid\":\"7109678417708061448\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d2a7c03d9209de9cec5020483e57cb9e~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 385,
+        "name": "校花",
+        "recommend_group_id": "7109678419159290632",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"58\",\"gid\":\"7109678419159290632\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 558,
+        "name": "仕途",
+        "recommend_group_id": "7429944716549952281",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"59\",\"gid\":\"7429944716549952281\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/1eefd3766a6b5673a58b7402f28b73ef~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 127,
+        "name": "职场",
+        "recommend_group_id": "7109678417569649415",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"60\",\"gid\":\"7109678417569649415\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5e376982fafc00d0feb359c5c0705552~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 92,
+        "name": "腹黑",
+        "recommend_group_id": "7109678421671678750",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"61\",\"gid\":\"7109678421671678750\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 758,
+        "name": "古代",
+        "recommend_group_id": "7408050691660337945",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"62\",\"gid\":\"7408050691660337945\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/d14cd3808abd23dffdfad0c4a2eef714~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 539,
+        "name": "悬疑脑洞",
+        "recommend_group_id": "7109678420228838158",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"63\",\"gid\":\"7109678420228838158\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/a87d71126e6f8d1606b37539dd8b37bd~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 26,
+        "name": "神医",
+        "recommend_group_id": "7109678421814285086",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"64\",\"gid\":\"7109678421814285086\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/14f66b040e0b755fede2a166f026eb5d~tplv-noop.image",
+        "description": "",
+        "dim": "3",
+        "genre_type": 0,
+        "id": 97,
+        "name": "战争",
+        "recommend_group_id": "7109678416445575950",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"65\",\"gid\":\"7109678416445575950\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c3b1630640f25ca3fd1d4d572146b5b1~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 125,
+        "name": "家庭",
+        "recommend_group_id": "7109678418605642503",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"66\",\"gid\":\"7109678418605642503\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/957b2070db5944463a97dde241dde622~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 71,
+        "name": "诸天万界",
+        "recommend_group_id": "7109678419083793165",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"67\",\"gid\":\"7109678419083793165\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/beaf4837f008ef53929f0dcf33eccfca~tplv-noop.image",
+        "description": "",
+        "dim": "1",
+        "genre_type": 0,
+        "id": 52,
+        "name": "科技",
+        "recommend_group_id": "7109678420837012254",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"68\",\"gid\":\"7109678420837012254\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/cb71c98a73db248ac911c64dd1518692~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 504,
+        "name": "抗战谍战",
+        "recommend_group_id": "7122856237389058824",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"69\",\"gid\":\"7122856237389058824\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 193,
+        "name": "体育竞技",
+        "recommend_group_id": "7517149746637591320",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"70\",\"gid\":\"7517149746637591320\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/75f1ea60a42c16afff15c5e1411e9c90~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 20,
+        "name": "神豪",
+        "recommend_group_id": "7109678420203672333",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"71\",\"gid\":\"7109678420203672333\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1460,
+        "name": "都市江湖",
+        "recommend_group_id": "7588026976250630974",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"72\",\"gid\":\"7588026976250630974\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 6,
+        "name": "奇幻",
+        "recommend_group_id": "7520860586188477208",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"73\",\"gid\":\"7520860586188477208\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/2bb7f7f6db5d739cf02aa2c14db9f099~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 369,
+        "name": "反派",
+        "recommend_group_id": "7109678418257515295",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"74\",\"gid\":\"7109678418257515295\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/e8832f1aee3fc6712fb7c2ae44e582c7~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 368,
+        "name": "火影",
+        "recommend_group_id": "7109678416235860772",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"75\",\"gid\":\"7109678416235860772\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1181,
+        "name": "医疗",
+        "recommend_group_id": "7511954541609243416",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"76\",\"gid\":\"7511954541609243416\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/2558598f0c33850c2bdee82815b7d282~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 61,
+        "name": "推理",
+        "recommend_group_id": "7109678417326379789",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"77\",\"gid\":\"7109678417326379789\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/6dd2a65d0a4a094e18a337af1bb472fb~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 66,
+        "name": "洪荒",
+        "recommend_group_id": "7109678417468986142",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"78\",\"gid\":\"7109678417468986142\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b5e3477ca1ba3ca033cb61005dd4d85f~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 263,
+        "name": "都市种田",
+        "recommend_group_id": "7109678417640952589",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"79\",\"gid\":\"7109678417640952589\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 852,
+        "name": "魂穿",
+        "recommend_group_id": "7244201121021956923",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"80\",\"gid\":\"7244201121021956923\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/dc7fd14cb456018fba92b5b5be022377~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 508,
+        "name": "电竞",
+        "recommend_group_id": "7109678421139002148",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"81\",\"gid\":\"7109678421139002148\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/83ad69c0e84e8142309995d0a221df27~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 57,
+        "name": "游戏动漫",
+        "recommend_group_id": "7109678419448697608",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"82\",\"gid\":\"7109678419448697608\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 929,
+        "name": "玄学",
+        "recommend_group_id": "7432171225939464985",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"83\",\"gid\":\"7432171225939464985\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1168,
+        "name": "末世求生",
+        "recommend_group_id": "7517149748122391320",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"84\",\"gid\":\"7517149748122391320\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b550bec4bac44b6c1b51fd2b96bcd4cc~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 73,
+        "name": "大唐",
+        "recommend_group_id": "7109678421969474317",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"85\",\"gid\":\"7109678421969474317\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/842a2e2897b02d17bdf37fbe085b6a5e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 261,
+        "name": "都市日常",
+        "recommend_group_id": "7109678420870566663",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"86\",\"gid\":\"7109678420870566663\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 856,
+        "name": "全能",
+        "recommend_group_id": "7244201120837407547",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"87\",\"gid\":\"7244201120837407547\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5cb6500c8b547438b668f1aa525d5641~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 27,
+        "name": "战神赘婿",
+        "recommend_group_id": "7109678417263465224",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"88\",\"gid\":\"7109678417263465224\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/6dd2a65d0a4a094e18a337af1bb472fb~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 257,
+        "name": "玄幻脑洞",
+        "recommend_group_id": "7109678416223277837",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"89\",\"gid\":\"7109678416223277837\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b237123626bbaad3aacaefcc42bfeda2~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 69,
+        "name": "直播",
+        "recommend_group_id": "7109678422061749022",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"90\",\"gid\":\"7109678422061749022\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/4948d6a9452eca23b828744439c92a82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 524,
+        "name": "双重生",
+        "recommend_group_id": "7109678420967035684",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"91\",\"gid\":\"7109678420967035684\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1014,
+        "name": "都市高武",
+        "recommend_group_id": "7350532465850602265",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"92\",\"gid\":\"7350532465850602265\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/9b7dba317b1209b7c5152b406ca0a8f7~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 82,
+        "name": "学霸",
+        "recommend_group_id": "7109678421835256612",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"93\",\"gid\":\"7109678421835256612\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b84a720b6e987d0bd9611d5d2c751f48~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 16,
+        "name": "武侠",
+        "recommend_group_id": "7109678420992201503",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"94\",\"gid\":\"7109678420992201503\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d0859cacc8087da6699ea9b18cf47a92~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 272,
+        "name": "历史脑洞",
+        "recommend_group_id": "7109678417611592478",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"95\",\"gid\":\"7109678417611592478\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/a6647830f2289121baa0583b03967d3a~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 390,
+        "name": "民国",
+        "recommend_group_id": "7109678419280925477",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"96\",\"gid\":\"7109678419280925477\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5bbe15243d95e474884551e605f47f98~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 74,
+        "name": "宠物",
+        "recommend_group_id": "7109678420283364103",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"97\",\"gid\":\"7109678420283364103\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 866,
+        "name": "双系统",
+        "recommend_group_id": "7244201122888422204",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"98\",\"gid\":\"7244201122888422204\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 858,
+        "name": "轻小说",
+        "recommend_group_id": "7244201120661246777",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"99\",\"gid\":\"7244201120661246777\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/48c9cbd7da6dca312847437ea68d62f4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 371,
+        "name": "神奇宝贝",
+        "recommend_group_id": "7109678421868811021",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"100\",\"gid\":\"7109678421868811021\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/577d9a209c5bb811c5c8e0fcb8888728~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 42,
+        "name": "奶爸",
+        "recommend_group_id": "7109678415942259463",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"101\",\"gid\":\"7109678415942259463\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 854,
+        "name": "黑科技",
+        "recommend_group_id": "7244201120464114489",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"102\",\"gid\":\"7244201120464114489\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 875,
+        "name": "山海经",
+        "recommend_group_id": "7244201120279565111",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"103\",\"gid\":\"7244201120279565111\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 869,
+        "name": "废土",
+        "recommend_group_id": "7244201121785320229",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"104\",\"gid\":\"7244201121785320229\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/eefa54d755c4ec28e451688aaf0a147a~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 520,
+        "name": "大佬",
+        "recommend_group_id": "7109678421357105956",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"105\",\"gid\":\"7109678421357105956\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/54474c197ea57c86db3b7ee725e1cb62~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 90,
+        "name": "天才",
+        "recommend_group_id": "7109678421000590117",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"106\",\"gid\":\"7109678421000590117\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 838,
+        "name": "无后宫",
+        "recommend_group_id": "7244201120883561277",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"107\",\"gid\":\"7244201120883561277\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c9b12fc6d6e3a13b14551023ea5c90f4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 367,
+        "name": "奥特同人",
+        "recommend_group_id": "7109678417406071565",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"108\",\"gid\":\"7109678417406071565\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/1ab1b361a0f4f1ecab8808eb66c9bd73~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 494,
+        "name": "囤物资",
+        "recommend_group_id": "7109678421520683784",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"109\",\"gid\":\"7109678421520683784\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f107a7984c9bb9431f7935c97b77b98f~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 452,
+        "name": "架空",
+        "recommend_group_id": "7109678416542044942",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"110\",\"gid\":\"7109678416542044942\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/fede966c7a315279e2c692edc8b8cff3~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 522,
+        "name": "打脸",
+        "recommend_group_id": "7109678420820235022",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"111\",\"gid\":\"7109678420820235022\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/42b63e24d8f7ef04aea1e6f80285b237~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 17,
+        "name": "鉴宝",
+        "recommend_group_id": "7109678416110031623",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"112\",\"gid\":\"7109678416110031623\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 840,
+        "name": "发家致富",
+        "recommend_group_id": "7244201120627692344",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"113\",\"gid\":\"7244201120627692344\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 428,
+        "name": "萌宠",
+        "recommend_group_id": "7517149745639346968",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"114\",\"gid\":\"7517149745639346968\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ead119e333c6b571ef28efb856139aa3~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 25,
+        "name": "赘婿",
+        "recommend_group_id": "7109678421067698957",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"115\",\"gid\":\"7109678421067698957\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f00d2d1f7bce857c91da83ac34dde0b9~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 124,
+        "name": "都市修真",
+        "recommend_group_id": "7109678417875833614",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"116\",\"gid\":\"7109678417875833614\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d75fa24a53afe4cf8c766697d2473d65~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 453,
+        "name": "开局",
+        "recommend_group_id": "7109678417045361439",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"117\",\"gid\":\"7109678417045361439\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ba0ffa205c6e37c151fc84fea7bf4deb~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 379,
+        "name": "求生",
+        "recommend_group_id": "7109678416613348127",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"118\",\"gid\":\"7109678416613348127\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/c97890bf7a089374121c2ceecfa765e9~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 374,
+        "name": "漫威",
+        "recommend_group_id": "7109678417947136805",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"119\",\"gid\":\"7109678417947136805\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d75fa24a53afe4cf8c766697d2473d65~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 259,
+        "name": "奇幻仙侠",
+        "recommend_group_id": "7109678421105447694",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"120\",\"gid\":\"7109678421105447694\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/56da045455f38b72563913d10c15298f~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 9,
+        "name": "仙侠",
+        "recommend_group_id": "7109678421013173006",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"121\",\"gid\":\"7109678421013173006\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 867,
+        "name": "捉鬼",
+        "recommend_group_id": "7244201122129253180",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"122\",\"gid\":\"7244201122129253180\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 828,
+        "name": "基建",
+        "recommend_group_id": "7431057969229353753",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"123\",\"gid\":\"7431057969229353753\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 537,
+        "name": "惊悚游戏",
+        "recommend_group_id": "7244201120241816379",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"124\",\"gid\":\"7244201120241816379\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 851,
+        "name": "规则怪谈",
+        "recommend_group_id": "7244201120803853113",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"125\",\"gid\":\"7244201120803853113\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1235,
+        "name": "家国情怀",
+        "recommend_group_id": "7517149747384210200",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"126\",\"gid\":\"7517149747384210200\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/5604389f88e3a2c30f219dff2facd624~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 40,
+        "name": "海岛",
+        "recommend_group_id": "7109678418232349448",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"127\",\"gid\":\"7109678418232349448\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/039902c489233cc5c6bcee8abac65304~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 45,
+        "name": "影视小说",
+        "recommend_group_id": "7109678415992591134",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"128\",\"gid\":\"7109678415992591134\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/53b5eda487cdc97437554496c56f481f~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 258,
+        "name": "传统玄幻",
+        "recommend_group_id": "7109678420128174862",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"129\",\"gid\":\"7109678420128174862\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1182,
+        "name": "冒险",
+        "recommend_group_id": "7511954542502613784",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"130\",\"gid\":\"7511954542502613784\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 831,
+        "name": "灵魂互换",
+        "recommend_group_id": "7244201120304730938",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"131\",\"gid\":\"7244201120304730938\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "3",
+        "genre_type": 0,
+        "id": 21,
+        "name": "修真",
+        "recommend_group_id": "7553887131958006590",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"132\",\"gid\":\"7553887131958006590\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/de13bc39611d964bbcab1f4f42f9b23f~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 511,
+        "name": "东方玄幻",
+        "recommend_group_id": "7109678420073648932",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"133\",\"gid\":\"7109678420073648932\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/7bf940e4c0bf813ea2ee9a7d09e7efd4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 126,
+        "name": "明朝",
+        "recommend_group_id": "7109678421931725576",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"134\",\"gid\":\"7109678421931725576\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/787cb1561beefd3fc1641b2555e7efc1~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 516,
+        "name": "都市异能",
+        "recommend_group_id": "7109678421587792653",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"135\",\"gid\":\"7109678421587792653\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1191,
+        "name": "暴富",
+        "recommend_group_id": "7511954542351635224",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"136\",\"gid\":\"7511954542351635224\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 658,
+        "name": "天灾",
+        "recommend_group_id": "7244201122326385466",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"137\",\"gid\":\"7244201122326385466\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1016,
+        "name": "男频衍生",
+        "recommend_group_id": "7350532465561178905",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"138\",\"gid\":\"7350532465561178905\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 843,
+        "name": "迪化",
+        "recommend_group_id": "7244201121550439226",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"139\",\"gid\":\"7244201121550439226\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/39b42c06a8d643a6a880d6935183abca~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 15,
+        "name": "体育",
+        "recommend_group_id": "7109678419784241934",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"140\",\"gid\":\"7109678419784241934\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f97ef3ebba26214eb4f7f9befce3b05f~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 383,
+        "name": "九叔",
+        "recommend_group_id": "7109678417695478565",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"141\",\"gid\":\"7109678417695478565\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/3abde4421531e165f68bbf76e57a202d~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 507,
+        "name": "谍战",
+        "recommend_group_id": "7109678419314479903",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"142\",\"gid\":\"7109678419314479903\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1079,
+        "name": "衍生",
+        "recommend_group_id": "7455549552871871256",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"143\",\"gid\":\"7455549552871871256\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 868,
+        "name": "剑修",
+        "recommend_group_id": "7244201120405394236",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"144\",\"gid\":\"7244201120405394236\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "10",
+        "genre_type": 0,
+        "id": 1003,
+        "name": "战神",
+        "recommend_group_id": "7368715643589251864",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"145\",\"gid\":\"7368715643589251864\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/a0ed37c44b925252e2a607196f7e98f4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 376,
+        "name": "龙珠",
+        "recommend_group_id": "7109678418161046286",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"146\",\"gid\":\"7109678418161046286\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1140,
+        "name": "东方仙侠",
+        "recommend_group_id": "7497111133086552857",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"147\",\"gid\":\"7497111133086552857\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1141,
+        "name": "西方奇幻",
+        "recommend_group_id": "7496740084171952921",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"148\",\"gid\":\"7496740084171952921\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 833,
+        "name": "海贼王",
+        "recommend_group_id": "7244201122380911417",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"149\",\"gid\":\"7244201122380911417\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 871,
+        "name": "第一人称",
+        "recommend_group_id": "7244201123005862711",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"150\",\"gid\":\"7244201123005862711\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/047cfdd1ff1862d4701c3f8b9ec4634b~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 370,
+        "name": "海贼",
+        "recommend_group_id": "7109678422338573086",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"151\",\"gid\":\"7109678422338573086\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/33b897d1d998ee73142f4124ec4530d3~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 514,
+        "name": "灵气复苏",
+        "recommend_group_id": "7109678418475619080",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"152\",\"gid\":\"7109678418475619080\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1036,
+        "name": "红楼衍生",
+        "recommend_group_id": "7373910831731331864",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"153\",\"gid\":\"7373910831731331864\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 832,
+        "name": "科举",
+        "recommend_group_id": "7244201121709839159",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"154\",\"gid\":\"7244201121709839159\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/7deb4139c40f16a9ca3f0507db4db4fb~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 381,
+        "name": "聊天群",
+        "recommend_group_id": "7109678418647585567",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"155\",\"gid\":\"7109678418647585567\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 837,
+        "name": "争霸",
+        "recommend_group_id": "7244201122972308283",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"156\",\"gid\":\"7244201122972308283\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/708e1fb0546df9102dfb07f76748ba0f~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 518,
+        "name": "特工",
+        "recommend_group_id": "7109678420404998920",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"157\",\"gid\":\"7109678420404998920\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 874,
+        "name": "卡牌",
+        "recommend_group_id": "7244201122917782328",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"158\",\"gid\":\"7244201122917782328\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 830,
+        "name": "升级流",
+        "recommend_group_id": "7244201122171196217",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"159\",\"gid\":\"7244201122171196217\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 864,
+        "name": "副本",
+        "recommend_group_id": "7244201121449775929",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"160\",\"gid\":\"7244201121449775929\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/fa6f2f2dbb7118f7e589cc3b480a18c8~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 501,
+        "name": "宋朝",
+        "recommend_group_id": "7109678418936992519",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"161\",\"gid\":\"7109678418936992519\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 857,
+        "name": "斩神",
+        "recommend_group_id": "7244201122485768997",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"162\",\"gid\":\"7244201122485768997\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b5e3477ca1ba3ca033cb61005dd4d85f~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 493,
+        "name": "钓鱼",
+        "recommend_group_id": "7109678419633246989",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"163\",\"gid\":\"7109678419633246989\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/43a07733d90764fc7e18b67224a2a8b4~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 506,
+        "name": "神探",
+        "recommend_group_id": "7109678422166606606",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"164\",\"gid\":\"7109678422166606606\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/07905b82fa4face157f71ad5d34d18c4~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 75,
+        "name": "外卖",
+        "recommend_group_id": "7109678419473863455",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"165\",\"gid\":\"7109678419473863455\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 846,
+        "name": "黑化",
+        "recommend_group_id": "7244201120371839781",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"166\",\"gid\":\"7244201120371839781\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b6ce5d96dcd888cc44f78e031ce4add2~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 378,
+        "name": "女帝",
+        "recommend_group_id": "7109678418186212132",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"167\",\"gid\":\"7109678418186212132\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1037,
+        "name": "公版衍生",
+        "recommend_group_id": "7373910832054276888",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"168\",\"gid\":\"7373910832054276888\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f5370ac78ed17a53a45315c717627961~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 373,
+        "name": "西游衍生",
+        "recommend_group_id": "7109678417255076645",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"169\",\"gid\":\"7109678417255076645\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/587203335658b5104d4d14d0411f1186~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 598,
+        "name": "异能",
+        "recommend_group_id": "7212658863475004216",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"170\",\"gid\":\"7212658863475004216\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/d14be4047dd3895b0dbb2588265053a9~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 465,
+        "name": "综漫",
+        "recommend_group_id": "7109678420266586888",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"171\",\"gid\":\"7109678420266586888\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 855,
+        "name": "第四天灾",
+        "recommend_group_id": "7244201120564777788",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"172\",\"gid\":\"7244201120564777788\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://lf3-reading.fqnovelstatic.com/obj/novel-common/img_default_cateogry.png",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 510,
+        "name": "绝地逃生",
+        "recommend_group_id": "7517149746562093848",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"173\",\"gid\":\"7517149746562093848\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 845,
+        "name": "高手下山",
+        "recommend_group_id": "7244201121739182906",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"174\",\"gid\":\"7244201121739182906\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1060,
+        "name": "十日衍生",
+        "recommend_group_id": "7418069985999737625",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"175\",\"gid\":\"7418069985999737625\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/e7d36a5443e4c5b6967f8eaa4a2320fe~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 503,
+        "name": "清朝",
+        "recommend_group_id": "7109678421118030622",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"176\",\"gid\":\"7109678421118030622\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/79fb542654cd01eb6e8b1e321719234a~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 509,
+        "name": "游戏主播",
+        "recommend_group_id": "7109678420417581860",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"177\",\"gid\":\"7109678420417581860\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/48c3801dee0ed81f860e5602795b1964~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 498,
+        "name": "皇帝",
+        "recommend_group_id": "7109678419125736206",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"178\",\"gid\":\"7109678419125736206\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1034,
+        "name": "如懿衍生",
+        "recommend_group_id": "7373910832326906648",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"179\",\"gid\":\"7373910832326906648\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ef053b037b992dfaead4db488cd8b264~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 513,
+        "name": "高武世界",
+        "recommend_group_id": "7109678417108275998",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"180\",\"gid\":\"7109678417108275998\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 731,
+        "name": "封神",
+        "recommend_group_id": "7244201120145347365",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"181\",\"gid\":\"7244201120145347365\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/66b947d3af56ca908afe1cff82c347e5~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 512,
+        "name": "异世大陆",
+        "recommend_group_id": "7109678419750687496",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"182\",\"gid\":\"7109678419750687496\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 1058,
+        "name": "综影视",
+        "recommend_group_id": "7389867500013359896",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"183\",\"gid\":\"7389867500013359896\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1062,
+        "name": "斩神衍生",
+        "recommend_group_id": "7418069986146521881",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"184\",\"gid\":\"7418069986146521881\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 873,
+        "name": "赛博朋克",
+        "recommend_group_id": "7244201121873400635",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"185\",\"gid\":\"7244201121873400635\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/f8d9cad25193ba2ba20a41bd13cb15ad~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 377,
+        "name": "大秦",
+        "recommend_group_id": "7109678419880710925",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"186\",\"gid\":\"7109678419880710925\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/8760e502119786f2955264c2e63afba3~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 80,
+        "name": "剑道",
+        "recommend_group_id": "7109678420740543240",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"187\",\"gid\":\"7109678420740543240\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/3cfd5f9646d00c6a8dd3bf99bada97d9~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 496,
+        "name": "国运",
+        "recommend_group_id": "7109678421466157861",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"188\",\"gid\":\"7109678421466157861\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/b3d6eb65cf4fae2cbc003a46869668b6~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 502,
+        "name": "贵族",
+        "recommend_group_id": "7109678418349789988",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"189\",\"gid\":\"7109678418349789988\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 859,
+        "name": "宝可梦",
+        "recommend_group_id": "7244201122410271549",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"190\",\"gid\":\"7244201122410271549\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/ca9bcbdf81c232e00a89c14af6974c3e~tplv-noop.image",
+        "description": "",
+        "dim": "2097152",
+        "genre_type": 0,
+        "id": 1035,
+        "name": "甄嬛衍生",
+        "recommend_group_id": "7373910832184316696",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"191\",\"gid\":\"7373910832184316696\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/0e2867dc6c5ab3bba8f4163eebabcb77~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 705,
+        "name": "克苏鲁",
+        "recommend_group_id": "7197073270892401469",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"192\",\"gid\":\"7197073270892401469\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/aa22096d37de265d87270e6bb13c8c82~tplv-noop.image",
+        "description": "",
+        "dim": "3145728",
+        "genre_type": 0,
+        "id": 863,
+        "name": "戏精",
+        "recommend_group_id": "7244201122687095612",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"193\",\"gid\":\"7244201122687095612\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p3-novel.byteimg.com/novel-static/76b88694e50a36fdacb013d8694b35db~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 500,
+        "name": "断层",
+        "recommend_group_id": "7109678418727277320",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"194\",\"gid\":\"7109678418727277320\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      },
+      {
+        "book_num": 1,
+        "book_type": 0,
+        "cover": "http://p6-novel.byteimg.com/novel-static/f9b988c73fca52567f74244fbce5466d~tplv-noop.image",
+        "description": "",
+        "dim": "1048576",
+        "genre_type": 0,
+        "id": 497,
+        "name": "武将",
+        "recommend_group_id": "7109678418324624142",
+        "recommend_info": "{\"channel_id\":\"94349554322\",\"request_id\":\"2026121223110270C6FFAB8420685E3647\",\"rank\":\"195\",\"gid\":\"7109678418324624142\",\"plan_id\":\"1\",\"is_show_ad_flag\":\"0\"}",
+        "tag": 0,
+        "top": [
+          {}
+        ],
+        "top_mark": ""
+      }
+    ],
+    "hot_category": null,
+    "rule": {
+      "categoy_tab_dic": {
+        "1": {
+          "genre_type": 0,
+          "query_gender": 1
+        },
+        "2": {
+          "genre_type": 0,
+          "query_gender": 0
+        },
+        "3": {
+          "genre_type": 1,
+          "query_gender": 2
+        },
+        "4": {
+          "genre_type": 160,
+          "query_gender": 2
+        }
+      },
+      "choose": 1,
+      "choose_v2": 1,
+      "dim": [
+        {
+          "name": "全部",
+          "value": "0"
+        },
+        {
+          "name": "主题",
+          "value": "1048576"
+        },
+        {
+          "name": "角色",
+          "value": "3145728"
+        },
+        {
+          "name": "情节",
+          "value": "2097152"
+        }
+      ],
+      "en_tab": [
+        {
+          "name": "出版",
+          "value": "publication"
+        },
+        {
+          "name": "男生",
+          "value": "male"
+        },
+        {
+          "name": "女生",
+          "value": "female"
+        },
+        {
+          "name": "有声书",
+          "value": "audio"
+        }
+      ],
+      "tab": [
+        {
+          "name": "出版",
+          "value": "4"
+        },
+        {
+          "name": "男生",
+          "value": "1"
+        },
+        {
+          "name": "女生",
+          "value": "2"
+        },
+        {
+          "name": "有声书",
+          "value": "3"
+        }
+      ]
+    }
+  },
+  "is_nil": false,
+  "message": "SUCCESS"
+}

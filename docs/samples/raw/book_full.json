@@ -1,0 +1,12 @@
+{
+  "book_id": "7276384138653862966",
+  "book_name": "我不是戏神",
+  "code": 0,
+  "json_path": null,
+  "max_per_call": 3000,
+  "mget_calls": 1,
+  "total_chapters": 1928,
+  "total_chars": 0,
+  "txt_path": "/tmp/probe_out/7276384138653862966.txt",
+  "with_content": 0
+}

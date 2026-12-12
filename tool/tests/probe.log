@@ -1,0 +1,118 @@
+done: 58 cases, ok=29
+��
+    empty -> ERROR: missing query parameter | real -> [ok] code=0 SUCCESS 2.8s
+=== search  搜索翻页
+    empty -> ERROR: missing query parameter | real -> [ok] code=0 SUCCESS 1.9s
+=== search  老番茄搜索通道
+    empty -> ERROR: missing query parameter | real -> [ok] code=0 success 1.4s
+=== search_cue  搜索联想
+    empty -> code=0 message=SUCCESS | real -> [ok] code=0 SUCCESS 1.1s
+=== hot_search  热搜榜
+    empty -> code=0 message= | real -> [ok] code=0 None 1.3s
+=== category_front  分类频道
+    empty -> code=0 message=SUCCESS | real -> [ok] code=0 SUCCESS 1.4s
+=== book  web 通道书籍(卷目录)
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 success 1.3s
+=== book_detail_legacy  书籍详情(legacy)
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 SUCCESS 0.9s
+=== directory  目录+书籍详情
+    empty -> ERROR: missing book_id parameter | real -> [ok] code=0 SUCCESS 1.1s
+=== directory  目录(novel通道)
+    empty -> ERROR: missing book_id parameter | real -> [ok] code=0 success 1.3s
+=== novel_detail  详情(ugc)
+    empty -> ERROR: 缺少post_id参数 | real -> [fail] code=None None 0.0s
+=== related  相关推荐
+    empty -> ERROR: missing book_id parameter | real -> [ok] code=0 SUCCESS 1.1s
+=== forum_id  书圈id
+    empty -> ERROR: 缺少参数: author_user_id / book_id / item_id 均为必填 | real -> [fail] code=None None 0.0s
+=== item_info  章节信息
+    empty -> ERROR: missing item_ids parameter | real -> [fail] code=None None 0.0s
+=== book_share  分享信息
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 success 0.7s
+=== share_short_url  分享短链
+    empty -> ERROR: 缺少target参数 | real -> [fail] code=None None 0.0s
+=== full  正文(单章, DH+AES)
+    empty -> ERROR: 缺少必要参数: book_id | real -> [ok] code=0 None 1.5s
+=== full  正文(两章批量)
+    empty -> ERROR: 缺少必要参数: book_id | real -> [ok] code=0 None 1.0s
+=== content  正文(老batch路由)
+    empty -> ERROR: missing item_ids parameter | real -> [api-error] code=110 ERROR 0.7s
+=== content  正文(老full路由)
+    empty -> ERROR: missing item_ids parameter | real -> [ok] code=0 SUCCESS 0.9s
+=== manga  漫画管线(用小说item探)
+    empty -> ERROR: 缺少item_ids参数 | real -> [fail] code=None None 0.8s
+=== book_reviews  书评
+    empty -> ERROR: 缺少参数: book_id 或 group_id 至少需要一个 | real -> [ok] code=0 请求成功 1.3s
+=== book_reviews  书评(按热度)
+    empty -> ERROR: 缺少参数: book_id 或 group_id 至少需要一个 | real -> [api-error] code=103001 参数错误 0.7s
+=== idea_list  段评/想法
+    empty -> ERROR: 缺少item_id参数 | real -> [ok] code=0 请求成功 0.8s
+=== comment_replies  评论回复
+    empty -> ERROR: 缺少参数: comment_id / group_id / book_id 均为必填 | real -> [fail] code=None None 0.0s
+=== chapter_summary  章节摘要
+    empty -> ERROR: 缺少item_ids参数 | real -> [ok] code=0 SUCCESS 0.7s
+=== book_comments_legacy  书评(legacy)
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 SUCCESS 1.3s
+=== playlet_comments  短剧评论
+    empty -> ERROR: 缺少series_id参数 | real -> [ok] code=0 请求成功 1.0s
+=== playlet_hot_comments  短剧热评
+    empty -> ERROR: 缺少series_id参数 | real -> [ok] code=0 请求成功 0.8s
+=== playlet_danmaku  短剧弹幕
+    empty -> ERROR: 缺少vid参数 | real -> [ok] code=0 请求成功 0.7s
+=== playlet_comment_replies  短剧回复
+    empty -> ERROR: 缺少参数: comment_id / series_id 均为必填 | real -> [fail] code=None None 0.0s
+=== playlet_comment_digg  短剧点赞
+    empty -> ERROR: 缺少comment_id参数 | real -> [api-error] code=101030 发表失败，请登录后重新发表 0.7s
+=== playlet_share  短剧分享
+    empty -> ERROR: 缺少group_id参数 | real -> [fail] code=None None 0.0s
+=== video  短剧视频模型
+    empty -> ERROR: 缺少video_id参数 | real -> [fail] code=None None 0.0s
+=== video_detail  短剧详情
+    empty -> ERROR: 缺少series_id参数 | real -> [ok] code=0 请求成功 1.8s
+=== pseries  短剧剧集
+    empty -> ERROR: 缺少pseries_id参数 | real -> [fail] code=None None 0.0s
+=== reader_video_match  视频匹配
+    empty -> ERROR: book_id is required | real -> [fail] code=None None 0.0s
+=== homepage_recommend  首页推荐
+    empty -> code=0 message=SUCCESS | real -> [ok] code=0 SUCCESS 2.4s
+=== channel_tabs  频道tab
+    empty -> code=0 message=SUCCESS | real -> [ok] code=0 SUCCESS 3.0s
+=== series_feed  feed流
+    empty -> ERROR: 缺少cell_id参数 | real -> [fail] code=None None 0.0s
+=== series_related  系列相关
+    empty -> ERROR: 缺少有效的series_id参数 | real -> [fail] code=None None 0.0s
+=== author_info  作者信息
+    empty -> ERROR: 缺少author_id参数 | real -> [ok] code=0 SUCCESS 0.9s
+=== author_bookshelf  作者书架
+    empty -> ERROR: 缺少author_id参数 | real -> [fail] code=None None 0.0s
+=== rank_data  榜单
+    empty -> ERROR: 缺少rank_id参数 | real -> [fail] code=None None 0.0s
+=== tones  音色列表
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 SUCCESS 1.0s
+=== audio_book_detail  有声书详情
+    empty -> ERROR: 缺少book_id参数 | real -> [ok] code=0 SUCCESS 0.9s
+=== audio_chapter_info  有声章节
+    empty -> ERROR: 缺少参数: book_id / chapter_id 均为必填 | real -> [fail] code=None None 0.0s
+=== audio_play  音频播放
+    empty -> ERROR: 缺少参数: item_ids / book_id 均为必填 | real -> [fail] code=None None 0.0s
+=== audio_timepoint  音频时间点
+    empty -> ERROR: 缺少参数: book_id / item_id 均为必填 | real -> [fail] code=None None 0.0s
+=== audio_timeline  音频时间轴
+    empty -> ERROR: 缺少item_id参数 | real -> [api-error] code=1301008 no available speech text 1.1s
+=== wkcontent  语音文本(wk)
+    empty -> ERROR: 缺少item_ids参数 | real -> [api-error] code=1301008 no available speech text 0.8s
+=== community_topic  社区话题
+    empty -> ERROR: 无效话题编号 | real -> [fail] code=None None 0.0s
+=== toutiao  头条号
+    empty -> ERROR: 请提供 item_ids 参数 | real -> [fail] code=None None 0.0s
+=== shuqi_search  书旗搜索
+    empty -> ERROR: missing key parameter | real -> [api-error] code=None None 2.0s
+=== shuqi_book  书旗书籍
+    empty -> ERROR: missing book_id parameter | real -> [fail] code=None None 0.8s
+=== shuqi_toc  书旗目录
+    empty -> ERROR: missing book_id parameter | real -> [fail] code=None None 1.8s
+=== shuqi_chapter  书旗章节
+    empty -> ERROR: missing book_id parameter | real -> [fail] code=None None 0.0s
+=== book_full  全书(单次调用)
+    empty -> ERROR: 缺少 book_id 参数 | real -> [ok] code=0 None 3.4s
+ALL DONE

@@ -1,0 +1,19 @@
+! registering/using device pool ./fqdata/device.json
+[book_full] start book_id=7143038691944959011
+[book_full] catalog: 1496 chapters from directory
+[book_full] mget #1 start: 1496 items
+[book_full] mget #1 done: 1496 items upstream
+[book_full] mget all done (1 calls); decrypt + assemble + write...
+[book_full] written /var/minis/workspace/OriginalBook/tool/out/7143038691944959011.txt
+{
+  "book_id": "7143038691944959011",
+  "book_name": "十日终焉",
+  "code": 0,
+  "json_path": null,
+  "max_per_call": 3000,
+  "mget_calls": 1,
+  "total_chapters": 1496,
+  "total_chars": 3291137,
+  "txt_path": "/var/minis/workspace/OriginalBook/tool/out/7143038691944959011.txt",
+  "with_content": 1496
+}
