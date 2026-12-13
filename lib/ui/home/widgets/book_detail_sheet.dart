@@ -120,7 +120,7 @@ class _MetaChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: highlighted ? scheme.secondaryContainer : scheme.surfaceContainerHighest,
-        borderRadius: M3Shape.chip,
+        borderRadius: BorderRadius.circular(M3Shape.small),
       ),
       child: Text(
         label,

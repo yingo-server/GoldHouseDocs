@@ -141,7 +141,7 @@ void _showUidHelp(BuildContext context) {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: scheme.surfaceContainerHighest,
-                  borderRadius: M3Shape.medium,
+                  borderRadius: BorderRadius.circular(M3Shape.medium),
                 ),
                 child: Text(
                   '说明\n'

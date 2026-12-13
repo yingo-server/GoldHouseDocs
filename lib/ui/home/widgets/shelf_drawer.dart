@@ -24,7 +24,7 @@ class ShelfDrawer extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
           child: InkWell(
-            borderRadius: M3Shape.large,
+            borderRadius: BorderRadius.circular(M3Shape.large),
             onTap: () => showLoginDialog(context, shelf),
             child: Padding(
               padding: const EdgeInsets.all(12),

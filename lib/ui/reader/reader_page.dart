@@ -535,7 +535,7 @@ class _CommentAnchor extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: InkWell(
-        borderRadius: M3Shape.chip,
+        borderRadius: BorderRadius.circular(M3Shape.small),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),

@@ -16,7 +16,10 @@ class NetClient {
         _signer = signer;
 
   final BookStore _store;
-  final Signer _signer;
+  Signer _signer;
+
+  /// 运行期可替换（设备池就绪后装入真签名器）
+  set signer(Signer s) => _signer = s;
 
   late final Dio _dio = _build();
   bool allowLegacyTls = true;

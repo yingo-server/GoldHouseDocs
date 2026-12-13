@@ -7,6 +7,8 @@ import '../background/sync_service.dart';
 import '../core/disk/book_store.dart';
 import '../core/disk/store_factory.dart';
 import '../core/net/fanqie_api.dart';
+import '../core/net/device_pool.dart';
+import '../core/net/fanqie_signer.dart';
 import '../core/net/net_client.dart';
 import '../core/net/signer.dart';
 import '../state/shelf_controller.dart';
@@ -21,6 +23,7 @@ class AppInit {
 
   late final BookStore store;
   late final NetClient net;
+  late final DevicePool devices;
   late final FanqieApi api;
   ShelfController? _shelfBox;
   ShelfController get shelf => _shelfBox!;
@@ -50,11 +53,18 @@ class AppInit {
     log('disk: ${await store.describe()}');
 
     // 3) 网络层：所有请求的唯一出口
-    net = NetClient(store: store, signer: const NoopSigner());
+    net = NetClient(store: store);
+    devices = DevicePool(store, net);
+    await devices.ensure();
+    net.signer = FanqieSigner(devices);
     log('net: legacyTls=${net.allowLegacyTls} ua=${net.userAgent.split(' ').first}');
 
     // 4) API
-    api = FanqieApi(net);
+    api = FanqieApi(net).withDevice(
+      deviceId: devices.deviceId,
+      installId: devices.installId,
+      openudid: devices.openudid,
+    );
     log('api: ${FanqieApi.hostMain}');
 
     // 5) 前台状态 + 后台服务

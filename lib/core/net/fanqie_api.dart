@@ -6,15 +6,21 @@ import 'net_client.dart';
 /// 番茄 App 网关端点（详见 docs/API.md / docs/API-live-tests.md）。
 /// 全部经 NetClient 中转，统一签名与抓包。
 class FanqieApi {
-  FanqieApi(this._net);
+  FanqieApi(this._net, {this.deviceId = '', this.installId = '', this.openudid = ''});
 
   final NetClient _net;
+  final String deviceId;
+  final String installId;
+  final String openudid;
+
+  FanqieApi withDevice({required String deviceId, required String installId, String openudid = ''}) =>
+      FanqieApi(_net, deviceId: deviceId, installId: installId, openudid: openudid);
 
   static const hostMain = 'https://api5-normal-sinfonlineb.fqnovel.com';
   static const hostC = 'https://api5-normal-sinfonlinec.fqnovel.com';
 
   /// 724 参数集（DeviceSigned 的 query 基座；{device_id}/{install_id} 由设备池替换）
-  Map<String, dynamic> _base724({String deviceId = '', String installId = ''}) => {
+  Map<String, dynamic> _base724() => {
         'iid': installId,
         'device_id': deviceId,
         'ac': 'wifi',

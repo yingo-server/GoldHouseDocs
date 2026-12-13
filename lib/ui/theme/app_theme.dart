@@ -119,7 +119,7 @@ class AppTheme {
         focusElevation: 1,
         hoverElevation: 2,
         highlightElevation: 1,
-        shape: const RoundedRectangleBorder(borderRadius: M3Shape.large),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(M3Shape.large))),
         extendedTextStyle: text.labelLarge,
       ),
 
@@ -197,11 +197,11 @@ class AppTheme {
         textColor: scheme.onSurface,
         titleTextStyle: text.bodyLarge,
         subtitleTextStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-        shape: const RoundedRectangleBorder(borderRadius: M3Shape.medium),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(M3Shape.medium))),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       ),
       chipTheme: ChipThemeData(
-        shape: const RoundedRectangleBorder(borderRadius: M3Shape.chip),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(M3Shape.small))),
         labelStyle: text.labelLarge,
         side: BorderSide(color: scheme.outlineVariant),
         backgroundColor: scheme.surfaceContainerLow,
