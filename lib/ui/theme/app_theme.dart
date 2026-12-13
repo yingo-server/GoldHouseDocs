@@ -37,11 +37,13 @@ class AppTheme {
   static const seed = Color(0xFF3D5AFE);
   static const seedWarm = Color(0xFFFF7043);
 
-  static ThemeData light() => _build(Brightness.light);
-  static ThemeData dark() => _build(Brightness.dark);
+  static ThemeData light({ColorScheme? dynamicScheme}) =>
+      _build(Brightness.light, dynamicScheme);
+  static ThemeData dark({ColorScheme? dynamicScheme}) =>
+      _build(Brightness.dark, dynamicScheme);
 
-  static ThemeData _build(Brightness b) {
-    final scheme = ColorScheme.fromSeed(seedColor: seed, brightness: b);
+  static ThemeData _build(Brightness b, [ColorScheme? dynamicScheme]) {
+    final scheme = dynamicScheme ?? ColorScheme.fromSeed(seedColor: seed, brightness: b);
     final isDark = b == Brightness.dark;
     return ThemeData(
       useMaterial3: true,

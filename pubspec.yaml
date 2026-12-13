@@ -17,6 +17,8 @@ dependencies:
   path_provider: ^2.1.4
   # 权限网关
   permission_handler: ^11.3.1
+  # Material You 动态取色（Android 12+；其他平台自动回落）
+  dynamic_color: ^1.7.0
 
 dev_dependencies:
   flutter_test:

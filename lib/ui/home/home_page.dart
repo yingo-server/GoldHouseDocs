@@ -6,6 +6,7 @@ import '../../state/shelf_controller.dart';
 import '../reader/reader_page.dart';
 import '../theme/app_theme.dart';
 import 'widgets/book_tile.dart';
+import 'widgets/shelf_board.dart';
 import 'widgets/login_dialog.dart';
 import 'widgets/shelf_drawer.dart';
 
@@ -92,15 +93,22 @@ class _HomePageState extends State<HomePage> {
                     case 'login':
                       await showLoginDialog(context, shelf);
                       break;
+                    case 'skin':
+                      await shelf.toggleShelfSkin();
+                      break;
                     case 'log':
                       _showNetLog(context);
                       break;
                   }
                 },
-                itemBuilder: (context) => const [
-                  PopupMenuItem(value: 'sync', child: Text('立即同步书架')),
-                  PopupMenuItem(value: 'login', child: Text('番茄账号 / 导入')),
-                  PopupMenuItem(value: 'log', child: Text('网络抓包日志')),
+                itemBuilder: (context) => [
+                  const PopupMenuItem(value: 'sync', child: Text('立即同步书架')),
+                  const PopupMenuItem(value: 'login', child: Text('番茄账号 / 导入')),
+                  PopupMenuItem(
+                    value: 'skin',
+                    child: Text(shelf.classicShelf ? '切换为现代书架' : '切换为拟物书架'),
+                  ),
+                  const PopupMenuItem(value: 'log', child: Text('网络抓包日志')),
                 ],
               ),
             ],
@@ -113,7 +121,14 @@ class _HomePageState extends State<HomePage> {
                 ? _loadingGrid(key: const ValueKey('loading'))
                 : books.isEmpty
                     ? _empty(key: const ValueKey('empty'))
-                    : _shelfGrid(books, key: ValueKey('shelf-$_tab-$_grid')),
+                    : shelf.classicShelf
+                        ? ShelfBoard(
+                            key: ValueKey('board-$_tab'),
+                            books: books,
+                            onTap: (b) => _openReader(context, b),
+                            onLongPress: (b) => _bookActions(context, b),
+                          )
+                        : _shelfGrid(books, key: ValueKey('shelf-$_tab-$_grid')),
           ),
           floatingActionButton: FloatingActionButton.extended(
             heroTag: 'reader-fab',

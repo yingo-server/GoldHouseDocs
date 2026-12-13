@@ -1,3 +1,4 @@
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 
 import 'init/app_init.dart';
@@ -13,6 +14,8 @@ class OriginalBookApp extends StatefulWidget {
 class _OriginalBookAppState extends State<OriginalBookApp> {
   final _nav = GlobalKey<NavigatorState>();
   ThemeMode _mode = ThemeMode.system;
+  ColorScheme? _dynLight;
+  ColorScheme? _dynDark;
 
   @override
   void initState() {
@@ -22,12 +25,22 @@ class _OriginalBookAppState extends State<OriginalBookApp> {
 
   @override
   Widget build(BuildContext context) {
+    return DynamicColorBuilder(
+      builder: (light, dark) {
+        _dynLight = light;
+        _dynDark = dark;
+        return _buildApp();
+      },
+    );
+  }
+
+  Widget _buildApp() {
     return MaterialApp(
       title: 'OriginalBook',
       debugShowCheckedModeBanner: false,
       navigatorKey: _nav,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(dynamicScheme: _dynLight),
+      darkTheme: AppTheme.dark(dynamicScheme: _dynDark),
       themeMode: _mode,
       home: ValueListenableBuilder<bool>(
         valueListenable: AppInit.instance.readyNotifier,

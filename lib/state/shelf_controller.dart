@@ -15,12 +15,14 @@ class ShelfController extends ChangeNotifier {
 
   List<Book> _books = const [];
   Profile _profile = Profile();
+  bool _classicShelf = false;
   bool _loading = true;
   String? _lastError;
 
   List<Book> get books => _books;
   Profile get profile => _profile;
   bool get loading => _loading;
+  bool get classicShelf => _classicShelf;
   String? get lastError => _lastError;
 
   /// 全部书架
@@ -42,7 +44,10 @@ class ShelfController extends ChangeNotifier {
     _loading = true;
     notifyListeners();
     final p = await _store.profile();
-    if (p != null) _profile = Profile.fromMap(p);
+    if (p != null) {
+      _profile = Profile.fromMap(p);
+      _classicShelf = '${p['skin'] ?? ''}' == 'classic';
+    }
     _books = await _store.allBooks();
     _loading = false;
     notifyListeners();
@@ -93,11 +98,11 @@ class ShelfController extends ChangeNotifier {
         await addBooks(list);
       }
       _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
-      await _store.saveProfile(_profile.toMap());
+      await _store.saveProfile(_profile.toMap()..['skin'] = _classicShelf ? 'classic' : 'modern');
     } catch (e) {
       _lastError = '$e';
       _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
-      await _store.saveProfile(_profile.toMap());
+      await _store.saveProfile(_profile.toMap()..['skin'] = _classicShelf ? 'classic' : 'modern');
     }
     notifyListeners();
   }
@@ -113,6 +118,13 @@ class ShelfController extends ChangeNotifier {
     _profile = _profile.copyWith(loggedIn: true, nickname: _profile.tomatoId.isEmpty ? '本地导入' : _profile.nickname);
     await _store.saveProfile(_profile.toMap());
     _lastError = null;
+    notifyListeners();
+  }
+
+  Future<void> toggleShelfSkin() async {
+    _classicShelf = !_classicShelf;
+    final m = _profile.toMap()..['skin'] = _classicShelf ? 'classic' : 'modern';
+    await _store.saveProfile(m);
     notifyListeners();
   }
 
