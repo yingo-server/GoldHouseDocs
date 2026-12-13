@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../background/download_service.dart';
+import '../background/stats_service.dart';
 import '../background/sync_service.dart';
 import '../core/disk/book_store.dart';
 import '../core/disk/store_factory.dart';
@@ -24,6 +25,7 @@ class AppInit {
   ShelfController get shelf => _shelfBox!;
   late final SyncService sync;
   late final DownloadService download;
+  late final StatsService stats;
 
   final List<String> bootLog = [];
   final ValueNotifier<bool> readyNotifier = ValueNotifier<bool>(false);
@@ -58,6 +60,8 @@ class AppInit {
     await shelf.bootstrap();
     sync = SyncService(store: store, api: api, shelf: shelf)..start();
     download = DownloadService(store: store, api: api, shelf: shelf)..startAutoUpdate();
+    stats = StatsService(store);
+    await stats.load();
     log('services: sync+download started');
 
     ready = true;

@@ -67,11 +67,6 @@ class _HomePageState extends State<HomePage> {
             ),
             actions: [
               IconButton(
-                icon: const Icon(Icons.search_rounded),
-                tooltip: '搜索',
-                onPressed: () => _openSearch(context),
-              ),
-              IconButton(
                 icon: AnimatedSwitcher(
                   duration: Motion.fast,
                   child: Icon(_grid ? Icons.view_agenda_rounded : Icons.grid_view_rounded,

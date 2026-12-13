@@ -62,7 +62,10 @@ jobs:
         run: |
           flutter --version
           if [ ! -d android ]; then
-            flutter create --platforms=android --org com.originalbook --project-name original_book .
+            flutter create --platforms=android --org com.yingo --project-name original_book .
+            # 包名定为 com.yingo.originalbook
+            sed -i 's/applicationId .*/applicationId "com.yingo.originalbook"/' android/app/build.gradle.kts 2>/dev/null || sed -i 's/applicationId .*/applicationId "com.yingo.originalbook"/' android/app/build.gradle
+            sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle.kts 2>/dev/null || sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle
           fi
 
       - name: pub get (incremental)
@@ -97,7 +100,7 @@ jobs:
           cache: true
       - run: |
           if [ ! -d web ]; then
-            flutter create --platforms=web --org com.originalbook --project-name original_book .
+            flutter create --platforms=web --org com.yingo --project-name original_book .
           fi
       - run: flutter pub get
       - run: flutter build web --release --base-href /
@@ -126,7 +129,7 @@ jobs:
           channel: stable
           cache: true
       - run: |
-          if (-not (Test-Path windows)) { flutter create --platforms=windows --org com.originalbook --project-name original_book . }
+          if (-not (Test-Path windows)) { flutter create --platforms=windows --org com.yingo --project-name original_book . }
       - run: flutter pub get
       - run: flutter build windows --release
       - uses: actions/upload-artifact@v4
@@ -134,3 +137,36 @@ jobs:
           name: windows-release
           path: build/windows/x64/runner/Release/**
           retention-days: 7
+
+  publish-beta:
+    needs: [android, web, windows]
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Stamp
+        id: stamp
+        run: echo "name=CI-$(date -u +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
+      - name: Delete previous beta release (只保留一个 beta)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete beta --yes --cleanup-tag -R ${{ github.repository }} || true
+      - name: Publish beta
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta
+          name: ${{ steps.stamp.outputs.name }}
+          prerelease: true
+          make_latest: false
+          files: |
+            artifacts/apk-release/*.apk
+            artifacts/windows-release/**
+            artifacts/web-release/**
+          body: |
+            β 构建 ${{ steps.stamp.outputs.name }}
+            commit: ${{ github.sha }}

@@ -46,7 +46,8 @@ class DownloadService {
   final FanqieApi _api;
   final ShelfController _shelf;
 
-  static const batchSize = 3000;
+  /// 分片大小：用户要求 50–100 item/次，默认 64
+  static const batchSize = 64;
   final List<DownloadTask> _queue = [];
   DownloadTask? _current;
   Timer? _autoTimer;
@@ -54,10 +55,10 @@ class DownloadService {
   List<DownloadTask> get queue => List.unmodifiable(_queue);
   DownloadTask? get current => _current;
 
-  /// 预存：缓存从 fromIndex 开始的 count 章
-  Future<DownloadTask> prefetch(Book book, {int fromIndex = 0, int count = 20}) async {
+  /// 预存：默认预存全本（count<=0 表示全本）
+  Future<DownloadTask> prefetch(Book book, {int fromIndex = 0, int count = 0}) async {
     final cat = await _api.catalog(book.id);
-    final slice = cat.skip(fromIndex).take(count).toList();
+    final slice = count <= 0 ? cat.skip(fromIndex).toList() : cat.skip(fromIndex).take(count).toList();
     final task = DownloadTask(bookId: book.id, title: book.title, mode: DownloadMode.prefetch, total: slice.length);
     _queue.add(task);
     unawaited(_run(task, slice));
@@ -85,7 +86,8 @@ class DownloadService {
     return task;
   }
 
-  void startAutoUpdate({Duration interval = const Duration(hours: 6)}) {
+  /// 每日自动更新（默认每天一次）
+  void startAutoUpdate({Duration interval = const Duration(days: 1)}) {
     _autoTimer?.cancel();
     _autoTimer = Timer.periodic(interval, (_) async {
       for (final b in _shelf.allShelf) {
