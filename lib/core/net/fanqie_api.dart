@@ -9,6 +9,10 @@ class FanqieApi {
   FanqieApi(this._net, {this.deviceId = '', this.installId = '', this.openudid = ''});
 
   final NetClient _net;
+
+  /// 最近一次原始响应（诊断用）
+  String lastRaw = '';
+  String lastUrl = '';
   final String deviceId;
   final String installId;
   final String openudid;
@@ -62,10 +66,12 @@ class FanqieApi {
 
   /// 作者作品书架（免登录可直接调；实测 total=62）
   Future<List<Book>> authorShelf(String authorId) async {
+    lastUrl = '$hostMain/reading/ugc/person/bookshelf/v?author_id=$authorId';
     final json = await _net.getJson(
       '$hostMain/reading/ugc/person/bookshelf/v',
       query: {..._base724(), 'author_id': authorId},
     );
+    lastRaw = jsonEncode(json);
     final data = (json['data'] is Map) ? json['data'] as Map : json;
     final items = (data['items'] as List?) ?? const [];
     final out = <Book>[];
@@ -193,6 +199,7 @@ class FanqieApi {
   List<Book> importFromJson(String raw) {
     final json = jsonDecode(raw);
     if (json is! Map) return const [];
+    lastRaw = jsonEncode(json);
     final data = (json['data'] is Map) ? json['data'] as Map : json;
     final items = (data['items'] as List?) ?? const [];
     final out = <Book>[];

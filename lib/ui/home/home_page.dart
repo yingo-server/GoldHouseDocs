@@ -4,6 +4,7 @@ import '../../init/app_init.dart';
 import '../../models/book.dart';
 import '../../state/shelf_controller.dart';
 import '../reader/reader_page.dart';
+import '../debug/diag_page.dart';
 import '../theme/app_theme.dart';
 import 'sync_progress_page.dart';
 import 'toc_page.dart';
@@ -83,6 +84,11 @@ class _HomePageState extends State<HomePage> {
                     case 'log':
                       await _showNetLog(context);
                       break;
+                    case 'diag':
+                      await Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => const DiagPage(),
+                      ));
+                      break;
                   }
                 },
                 itemBuilder: (context) => [
@@ -91,6 +97,7 @@ class _HomePageState extends State<HomePage> {
                   if (shelf.classicShelf)
                     const PopupMenuItem(value: 'wood', child: Text('木纹主题')),
                   const PopupMenuItem(value: 'log', child: Text('网络日志')),
+                  const PopupMenuItem(value: 'diag', child: Text('诊断')),
                 ],
               ),
             ],

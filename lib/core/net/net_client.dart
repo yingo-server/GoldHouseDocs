@@ -21,6 +21,11 @@ class NetClient {
 
   /// 运行期可替换（设备池就绪后装入真签名器）
   set signer(Signer s) => _signer = s;
+  Signer get signerForLog => _signer;
+
+  /// 最近一次响应（诊断用）
+  String lastBody = '';
+  String lastErrorText = '';
 
   late final Dio _dio = _build();
   bool allowLegacyTls = true;
@@ -116,6 +121,8 @@ class NetClient {
   /// 便捷：GET JSON
   Future<Map<String, dynamic>> getJson(String url, {Map<String, dynamic>? query}) async {
     final r = await request(url, query: query);
+    lastBody = r.body;
+    lastErrorText = r.ok ? '' : 'http=${r.status}';
     if (!r.ok || r.body.trim().isEmpty) {
       throw NetException(r.status, r.body);
     }
