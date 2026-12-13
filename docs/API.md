@@ -647,3 +647,97 @@ App 的「点击头像 → 输入番茄 ID」需要的是**番茄账号 UID**。
 
 本项目当前登录走的是 `author_bookshelf`（公开接口），输入普通读者 UID 可能返回空书架；
 账号本身是作者时才会返回作品列表。兜底方式是「粘贴 JSON 导入」。
+
+
+---
+
+## 12. Python 端点脚本（可直接运行，2026-12-13 实测全通）
+
+`scripts/` 下提供了一套**零依赖**（除系统 curl）的 Python 实现，签名算法完整内置于
+`scripts/fqsign.py`，与 Rust 参考实现逐字节一致（已用黄金向量校验）。
+
+### 12.1 用法
+
+```bash
+cd scripts
+python3 00_run_all.py            # 冒烟：9 个端点一次跑完
+python3 02_bookshelf.py          # 书架
+python3 03_catalog.py            # 目录 + book_info
+python3 04_content.py            # 正文（CM 解密 → 纯文本）
+python3 05_book_reviews.py       # 书评
+python3 06_search.py 诡舍        # 搜索
+```
+
+环境变量（均有默认值）：`OB_DEVICE_ID` / `OB_INSTALL_ID` / `OB_UID`。
+
+### 12.2 实测结果
+
+| 端点 | 结果 |
+|---|---|
+| `basic_info` | code 0，`user_name`「用户21654079」+ 头像签名直链 |
+| `bookshelf` | code 0，**total 39**，本页 30，`has_more=true` |
+| `directory/all_items` | code 0，**654 章**，`book_info` 含封面/简介/字数 |
+| `full/mget` + CM | code 0，单章 **2167 字**明文 |
+| `comment/list` | code 0，**总数 2285**，`cursor` 可翻页 |
+| `search/tab` | code 0，解析出书籍列表 |
+| `new_category/front` | code 0 |
+| `search/rank_list` | code 0 |
+| `search/cue` | code 0 |
+
+### 12.3 三个必须知道的坑（已修）
+
+**① `aid` 必须从 query 取，不能写死**
+正文 mget 的 query 是 `aid=3040`，其余是 `aid=1967`。
+`x-ladon` 与 `x-argus` 都必须用 query 里的这个 aid；写死 1967 → 正文回 `code 6000 当前版本不安全`。
+
+**② body 必须是紧凑 JSON（无空格）**
+`x-ss-stub = md5(body)`。Python `json.dumps` 默认带 `", "` / `": "` 分隔符，
+与 Dart `jsonEncode` 的字节不同 → stub 不匹配 → 网关拒绝。
+必须 `json.dumps(obj, separators=(",", ":"), ensure_ascii=False)`。
+
+**③ 传输必须走 curl / Dart / OkHttp，不能用 Python http.client**
+`novelfm-hl.snssdk.com`（正文）会做客户端/TLS 指纹校验：
+同一条已签名的请求，用 `curl` 重放返回 12KB 正常数据，用 Python `http.client`
+（即使 ALPN、header 名大小写、Accept 全部对齐）一律 `code 6000`。
+结论：签名可以在任何语言里算，但发送要用「像 App 的」HTTP 栈。
+
+**④ 公共参数集必须完整**
+`_base724()` 少 `device_brand` / `device_platform` / `device_type` 中任意一个，
+`directory/all_items` 会返回 **200 + Content-Length: 0**（空 body），
+而书架接口却仍然能返回 —— 这是「App 里 0 章」类问题的经典成因。
+
+### 12.4 评论 body 的正确结构（文档旧版有误，以此为准）
+
+`sort` / `count` / `group_id` / `group_type` / `comment_source` / `comment_type` /
+`server_channel` 都在**顶层**；`business_param` 只放阅读定位相关字段：
+
+```json
+{
+  "business_param": {
+    "book_id": "7647823184720301118",
+    "comment_sort_debug": false,
+    "end_offset_time": 0,
+    "fold_type": 1,
+    "item_count": 0,
+    "item_version": "",
+    "max_item_count": 0,
+    "need_danmaku_occlusion_face_data": false,
+    "para_index": 0,
+    "playlet_item_duration": 0,
+    "read_item_count": 0,
+    "req_type": 0,
+    "start_offset_time": 0,
+    "need_count": true
+  },
+  "comment_source": 1,
+  "comment_type": 2,
+  "count": 2,
+  "group_id": "7647823184720301118",
+  "group_type": 1,
+  "server_channel": 7,
+  "sort": 1
+}
+```
+
+把 `sort`/`count` 塞进 `business_param` 会得到
+`InvalidRequest … BusinessParam.Sort: expected string` 等类型错误。
