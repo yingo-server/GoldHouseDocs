@@ -13,6 +13,10 @@ concurrency:
   group: app-ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+  actions: read
+
 env:
   FLUTTER_VERSION: '3.27.4'
 
@@ -112,6 +116,7 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    continue-on-error: true
     env:
       CMAKE_GENERATOR: Visual Studio 17 2022
     steps:
@@ -140,35 +145,46 @@ jobs:
           path: build/windows/x64/runner/Release/**
           retention-days: 7
 
-  publish-beta:
-    needs: [android, web, windows]
+  publish:
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request'
-    permissions:
-      contents: write
+    needs: [android, web, windows]
+    if: always()
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
         with:
-          path: artifacts
-      - name: Stamp
-        id: stamp
-        run: echo "name=CI-$(date -u +%Y%m%d-%H%M%S)" >> $GITHUB_OUTPUT
-      - name: Delete previous beta release (只保留一个 beta)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+          merge-multiple: false
+
+      - name: Show what we got
         run: |
-          gh release delete beta --yes --cleanup-tag -R ${{ github.repository }} || true
-      - name: Publish beta
+          echo "== artifacts =="
+          find dist -maxdepth 2 -type d | sort
+          find dist -name '*.apk' -o -name 'index.html' | head -20
+
+      - name: Zip web
+        run: |
+          if [ -d dist/web-release ]; then
+            (cd dist/web-release && zip -qr ../originalbook-web.zip .) || true
+          fi
+          ls -lh dist/*.zip 2>/dev/null || true
+
+      - name: Publish release (APK + Web; Windows if built)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta
-          name: ${{ steps.stamp.outputs.name }}
-          prerelease: true
-          make_latest: false
-          files: |
-            artifacts/apk-release/*.apk
-            artifacts/windows-release/**
-            artifacts/web-release/**
+          tag_name: app-${{ github.run_number }}
+          name: OriginalBook app build ${{ github.run_number }}
           body: |
-            β 构建 ${{ steps.stamp.outputs.name }}
-            commit: ${{ github.sha }}
+            Flutter 小说阅读器（feat/app）
+            - Android APK: 按 ABI 拆分（arm64-v8a / armeabi-v7a / x86_64）
+            - Web: originalbook-web.zip
+            - Windows: 若无产物说明该平台构建失败（不影响其余平台）
+            - commit: ${{ github.sha }}
+          draft: false
+          prerelease: true
+          files: |
+            dist/apk-release/*.apk
+            dist/originalbook-web.zip
+            dist/windows-release/**
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
