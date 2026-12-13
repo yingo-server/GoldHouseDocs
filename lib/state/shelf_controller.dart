@@ -117,10 +117,10 @@ class ShelfController extends ChangeNotifier {
   Future<void> loginWithTomatoId(String tomatoId) async {
     _lastError = null;
     notifyListeners();
+    var nickname = '番茄 $tomatoId';
+    var avatar = '';
     try {
       await debugLog('[shelf] login uid=$tomatoId start');
-      var nickname = '番茄 $tomatoId';
-      var avatar = '';
       try {
         final info = await _api.userInfo(tomatoId);
         if (info['name']!.isNotEmpty) nickname = info['name']!;
