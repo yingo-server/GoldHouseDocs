@@ -103,7 +103,7 @@ class NetClient {
     final signed = _signer.sign(
       method: method,
       url: Uri.parse(fullUrl),
-      query: query ?? const {},
+      query: (query ?? const {}).map((k, v) => MapEntry('$k', '$v')),
       body: body is String ? body : null,
       canonicalQuery: canonical,
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../init/app_init.dart';
+import '../../core/net/fanqie_api.dart';
 import '../../core/net/fanqie_signer.dart';
 import '../theme/app_theme.dart';
 
@@ -49,7 +50,7 @@ class _DiagPageState extends State<DiagPage> {
                   row('引擎', engine ? '已加载 Rust .so' : '未加载（回落 Dart）'),
                   row('device_id', init.devices.deviceId.isEmpty ? '(空)' : init.devices.deviceId),
                   row('install_id', init.devices.installId.isEmpty ? '(空)' : init.devices.installId),
-                  row('server', init.api.hostMain),
+                  row('server', FanqieApi.hostMain),
                 ],
               ),
             ),
