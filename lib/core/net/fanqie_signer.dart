@@ -28,12 +28,14 @@ class FanqieSigner implements Signer {
     required Uri url,
     required Map<String, String> query,
     String? body,
+    String? canonicalQuery,
   }) {
     // Go 的 url.Values.Encode：**按 key 排序**后编码，签名与实发必须一致
     final keys = query.keys.toList()..sort();
-    final canonical = keys
-        .map((k) => '${Uri.encodeQueryComponent(k)}=${Uri.encodeQueryComponent(query[k]!)}')
-        .join('&');
+    final canonical = canonicalQuery ??
+        keys
+            .map((k) => '${Uri.encodeQueryComponent(k)}=${Uri.encodeQueryComponent(query[k]!)}')
+            .join('&');
 
     final engine = _engine;
     if (engine != null) {

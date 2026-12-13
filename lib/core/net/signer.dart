@@ -6,6 +6,7 @@ abstract class Signer {
     required Uri url,
     required Map<String, String> query,
     String? body,
+    String? canonicalQuery,
   });
 
   bool get active;
@@ -20,6 +21,7 @@ class NoopSigner implements Signer {
     required Uri url,
     required Map<String, String> query,
     String? body,
+    String? canonicalQuery,
   }) =>
       const {};
 

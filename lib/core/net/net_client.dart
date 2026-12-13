@@ -48,14 +48,7 @@ class NetClient {
 
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        final signed = _signer.sign(
-          method: options.method,
-          url: options.uri,
-          query: Map<String, String>.from(options.queryParameters.map((k, v) => MapEntry('$k', '$v'))),
-          body: options.data is String ? options.data as String : null,
-        );
-        if (signed.isNotEmpty) options.headers.addAll(signed);
-        options.headers['x-ob-net'] = 'ob/0.1';
+        options.headers.putIfAbsent('x-ob-net', () => 'ob/0.1');
         handler.next(options);
       },
       onResponse: (res, handler) async {
@@ -84,6 +77,16 @@ class NetClient {
     return flat.length <= 120 ? flat : '${flat.substring(0, 120)}…';
   }
 
+  /// Go `url.Values.Encode()`：按 key 排序、空格用 `+`。
+  static String canonicalQuery(Map<String, dynamic> q) {
+    final keys = q.keys.toList()..sort();
+    return keys.map((k) {
+      String esc(String v) =>
+          Uri.encodeQueryComponent(v).replaceAll('%20', '+');
+      return '${esc(k)}=${esc('${q[k]}')}';
+    }).join('&');
+  }
+
   /// 统一请求入口（带重试）。返回原始字符串。
   Future<NetResult> request(
     String url, {
@@ -94,13 +97,27 @@ class NetClient {
     bool retry = true,
   }) async {
     var attempt = 0;
+    // 签名与实发必须逐字节一致：自建 URL，禁用 Dio 的 query 排序/编码
+    final canonical = (query == null || query.isEmpty) ? '' : canonicalQuery(query);
+    final fullUrl = canonical.isEmpty ? url : '$url?$canonical';
+    final signed = _signer.sign(
+      method: method,
+      url: Uri.parse(fullUrl),
+      query: query ?? const {},
+      body: body is String ? body : null,
+      canonicalQuery: canonical,
+    );
+
     while (true) {
       try {
         final res = await _dio.request<String>(
-          url,
-          queryParameters: query,
+          fullUrl,
+          queryParameters: null,
           data: body,
-          options: Options(method: method, headers: headers),
+          options: Options(
+            method: method,
+            headers: {...?headers, ...signed},
+          ),
         );
         final text = res.data ?? '';
         return NetResult(
