@@ -83,9 +83,7 @@ jobs:
           ndk-version: r26d
 
       - name: Install cargo-ndk
-        run: |
-          curl -sSL https://github.com/bbqsrc/cargo-ndk/releases/latest/download/cargo-ndk-linux.zip -o /tmp/cn.zip
-          unzip -o /tmp/cn.zip -d "$HOME/.cargo/bin" && chmod +x "$HOME/.cargo/bin/cargo-ndk"
+        run: cargo install cargo-ndk --locked
 
       - name: Build embedded signer (.so per ABI)
         run: |
