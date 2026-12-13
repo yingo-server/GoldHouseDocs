@@ -62,15 +62,6 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Scaffold platform folders (idempotent)
-        run: |
-          flutter --version
-          if [ ! -d android ]; then
-            flutter create --platforms=android --org com.yingo --project-name original_book .
-            # 包名定为 com.yingo.originalbook
-            sed -i 's/applicationId .*/applicationId "com.yingo.originalbook"/' android/app/build.gradle.kts 2>/dev/null || sed -i 's/applicationId .*/applicationId "com.yingo.originalbook"/' android/app/build.gradle
-            sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle.kts 2>/dev/null || sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle
-          fi
 
       - name: Verify package consistency
         run: |
@@ -112,10 +103,6 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - run: |
-          if [ ! -d web ]; then
-            flutter create --platforms=web --org com.yingo --project-name original_book .
-          fi
       - run: flutter pub get
       - run: flutter build web --release --base-href /
       - uses: actions/upload-artifact@v4
