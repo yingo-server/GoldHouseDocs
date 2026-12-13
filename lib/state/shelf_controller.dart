@@ -1,0 +1,124 @@
+import 'package:flutter/foundation.dart';
+
+import '../core/disk/book_store.dart';
+import '../core/net/fanqie_api.dart';
+import '../models/book.dart';
+
+/// 前台状态：书架、账号、近期、缓存统计。后台逻辑（同步/下载）通过它回写。
+class ShelfController extends ChangeNotifier {
+  ShelfController({required BookStore store, required FanqieApi api})
+      : _store = store,
+        _api = api;
+
+  final BookStore _store;
+  final FanqieApi _api;
+
+  List<Book> _books = const [];
+  Profile _profile = Profile();
+  bool _loading = true;
+  String? _lastError;
+
+  List<Book> get books => _books;
+  Profile get profile => _profile;
+  bool get loading => _loading;
+  String? get lastError => _lastError;
+
+  /// 全部书架
+  List<Book> get allShelf => _books;
+
+  /// 近期书架（按最后阅读时间，取 12 本）
+  List<Book> get recentShelf {
+    final sorted = [..._books]..sort((a, b) {
+        final x = a.lastReadAt ?? a.addedAt ?? DateTime(1970);
+        final y = b.lastReadAt ?? b.addedAt ?? DateTime(1970);
+        return y.compareTo(x);
+      });
+    return sorted.take(12).toList();
+  }
+
+  int get totalCached => _books.fold(0, (s, b) => s + b.cachedChapters);
+
+  Future<void> bootstrap() async {
+    _loading = true;
+    notifyListeners();
+    final p = await _store.profile();
+    if (p != null) _profile = Profile.fromMap(p);
+    _books = await _store.allBooks();
+    _loading = false;
+    notifyListeners();
+  }
+
+  Future<void> addBooks(Iterable<Book> books) async {
+    for (final b in books) {
+      await _store.putBook(b.copyWith(lastReadAt: b.lastReadAt ?? DateTime.now()));
+    }
+    _books = await _store.allBooks();
+    notifyListeners();
+  }
+
+  Future<void> removeBook(String id) async {
+    await _store.deleteBook(id);
+    _books = await _store.allBooks();
+    notifyListeners();
+  }
+
+  Future<void> touchRead(Book book, {double? progress}) async {
+    await _store.putBook(book.copyWith(lastReadAt: DateTime.now(), progress: progress));
+    _books = await _store.allBooks();
+    notifyListeners();
+  }
+
+  Future<void> updateCached(String bookId, int cached, {int? total, bool? complete}) async {
+    final idx = _books.indexWhere((b) => b.id == bookId);
+    if (idx < 0) return;
+    final b = _books[idx];
+    await _store.putBook(b.copyWith(
+      cachedChapters: cached,
+      totalChapters: total ?? b.totalChapters,
+      offlineComplete: complete ?? b.offlineComplete,
+    ));
+    _books = await _store.allBooks();
+    notifyListeners();
+  }
+
+  /// 番茄 ID 登录（真签名未接入时，走"作者作品书架"公开端点或 JSON 导入）
+  Future<void> loginWithTomatoId(String tomatoId) async {
+    _lastError = null;
+    notifyListeners();
+    try {
+      final list = await _api.authorShelf(tomatoId);
+      if (list.isEmpty) {
+        _lastError = '未取到书架：签名未接入或该作者无作品';
+      } else {
+        await addBooks(list);
+      }
+      _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
+      await _store.saveProfile(_profile.toMap());
+    } catch (e) {
+      _lastError = '$e';
+      _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
+      await _store.saveProfile(_profile.toMap());
+    }
+    notifyListeners();
+  }
+
+  Future<void> importShelfJson(String raw) async {
+    final list = _api.importFromJson(raw);
+    if (list.isEmpty) {
+      _lastError = 'JSON 里没有解析到书籍';
+      notifyListeners();
+      return;
+    }
+    await addBooks(list);
+    _profile = _profile.copyWith(loggedIn: true, nickname: _profile.tomatoId.isEmpty ? '本地导入' : _profile.nickname);
+    await _store.saveProfile(_profile.toMap());
+    _lastError = null;
+    notifyListeners();
+  }
+
+  Future<void> logout() async {
+    _profile = Profile();
+    await _store.saveProfile(_profile.toMap());
+    notifyListeners();
+  }
+}
