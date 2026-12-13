@@ -28,24 +28,31 @@ class FanqieApi {
         'iid': installId,
         'device_id': deviceId,
         'ac': 'wifi',
-        'channel': 'xiaomi_1967_64',
         'aid': '1967',
         'app_name': 'novelapp',
-        'version_code': '72432',
-        'version_name': '7.2.4.32',
-        'device_platform': 'android',
-        'os': 'android',
-        'ssmix': 'a',
-        'device_type': '25053RT47C',
+        'channel': 'xiaomi_1967_64',
+        'compliance_status': '0',
         'device_brand': 'Redmi',
+        'device_platform': 'android',
+        'device_type': '25053RT47C',
+        'dpi': '520',
+        'dragon_device_type': 'phone',
+        'host_abi': 'arm64-v8a',
+        'is_android_pad_screen': '0',
         'language': 'zh',
+        'manifest_version_code': '72432',
+        'need_personal_recommend': '1',
+        'os': 'android',
         'os_api': '36',
         'os_version': '16',
-        'manifest_version_code': '72432',
+        'player_so_load': '1',
+        'pv_player': '72432',
         'resolution': '1280*2620',
-        'dpi': '520',
+        'rom_version': 'miui_V816_OS3.0.9.0.WOLCNXM',
+        'ssmix': 'a',
         'update_version_code': '72432',
-        'host_abi': 'arm64-v8a',
+        'version_code': '72432',
+        'version_name': '7.2.4.32',
       };
 
   /// 书籍搜索（api5-normal-sinfonlineb /reading/bookapi/search/tab/v）
@@ -65,11 +72,18 @@ class FanqieApi {
   }
 
   /// 作者作品书架（免登录可直接调；实测 total=62）
-  Future<List<Book>> authorShelf(String authorId) async {
-    lastUrl = '$hostMain/reading/ugc/person/bookshelf/v?author_id=$authorId';
+  Future<List<Book>> authorShelf(String userId) async {
+    lastUrl = '$hostMain/reading/ugc/person/bookshelf/v?user_id=$userId';
     final json = await _net.getJson(
       '$hostMain/reading/ugc/person/bookshelf/v',
-      query: {..._base724(), 'author_id': authorId},
+      query: {
+        ..._base724(),
+        'count': '30',
+        'offset': '0',
+        'tab_name': '',
+        'user_id': userId,
+      },
+      userAgent: 'com.dragon.read',
     );
     lastRaw = jsonEncode(json);
     final data = (json['data'] is Map) ? json['data'] as Map : json;

@@ -1,0 +1,10 @@
+name: ob_probe
+description: 纯 Dart 探针：验证 Dart 签名 + 网络是否与 Rust 一致
+publish_to: "none"
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  dio: ^5.7.0
+  convert: ^3.1.1
+  crypto: ^3.0.3
+  pointycastle: ^3.9.1

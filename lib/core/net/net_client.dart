@@ -95,6 +95,7 @@ class NetClient {
     Object? body,
     Map<String, String>? headers,
     bool retry = true,
+    String? userAgent,
   }) async {
     var attempt = 0;
     // 签名与实发必须逐字节一致：自建 URL，禁用 Dio 的 query 排序/编码
@@ -116,7 +117,11 @@ class NetClient {
           data: body,
           options: Options(
             method: method,
-            headers: {...?headers, ...signed},
+            headers: {
+              if (userAgent != null) 'User-Agent': userAgent,
+              ...?headers,
+              ...signed,
+            },
           ),
         );
         final text = res.data ?? '';
@@ -136,8 +141,9 @@ class NetClient {
   }
 
   /// 便捷：GET JSON
-  Future<Map<String, dynamic>> getJson(String url, {Map<String, dynamic>? query}) async {
-    final r = await request(url, query: query);
+  Future<Map<String, dynamic>> getJson(String url,
+      {Map<String, dynamic>? query, String? userAgent}) async {
+    final r = await request(url, query: query, userAgent: userAgent);
     lastBody = r.body;
     lastErrorText = r.ok ? '' : 'http=${r.status}';
     if (!r.ok || r.body.trim().isEmpty) {

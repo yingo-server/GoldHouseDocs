@@ -27,6 +27,7 @@ class SignManager {
     required String installId,
     int? ts,
     int? argusRand,
+    List<int>? ladonRandomOverride,
   }) {
     final timestamp = ts ?? DateTime.now().millisecondsSinceEpoch ~/ 1000;
     final effectiveAid = _aidFromQuery(query);
@@ -36,7 +37,7 @@ class SignManager {
       stubHex = hex.encode(md5.convert(utf8.encode(body)).bytes);
     }
 
-    final ladonRandom = _randomBytes(4);
+    final ladonRandom = ladonRandomOverride ?? _randomBytes(4);
     final randField = argusRand ?? _randI32();
 
     final headers = <String, String>{};

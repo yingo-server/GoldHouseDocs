@@ -7,6 +7,10 @@ import '../background/sync_service.dart';
 import '../core/disk/book_store.dart';
 import '../core/disk/store_factory.dart';
 import '../core/net/fanqie_api.dart';
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
+
 import '../core/disk/debug_log.dart';
 import '../core/net/device_pool.dart';
 import '../core/net/fanqie_signer.dart';
@@ -56,6 +60,13 @@ class AppInit {
     // 3) 网络层：所有请求的唯一出口
     net = NetClient(store: store);
     devices = DevicePool(store, net);
+    try {
+      final seedRaw = await rootBundle.loadString('assets/device_seed.json');
+      devices.seed(jsonDecode(seedRaw) as Map<String, dynamic>);
+      log('devices: seeded ${devices.deviceId}');
+    } catch (e) {
+      log('devices: seed failed $e');
+    }
     await devices.ensure();
     net.signer = FanqieSigner(devices);
     log('devices: id=' + devices.deviceId + ' iid=' + devices.installId);

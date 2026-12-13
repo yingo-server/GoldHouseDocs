@@ -21,6 +21,15 @@ class DevicePool {
 
   bool get ready => deviceId.isNotEmpty && installId.isNotEmpty;
 
+  /// 用预置身份（assets/device_seed.json）填充设备池
+  void seed(Map<String, dynamic> m) {
+    deviceId = '${m['device_id'] ?? ''}';
+    installId = '${m['install_id'] ?? ''}';
+    secretKey = '${m['secret_key'] ?? ''}';
+    cdid = '${m['cdid'] ?? ''}';
+    openudid = '${m['openudid'] ?? ''}';
+  }
+
   Future<void> ensure() async {
     if (ready || _loading) return;
     _loading = true;
@@ -33,7 +42,11 @@ class DevicePool {
         cdid = '${saved['cdid'] ?? ''}';
         openudid = '${saved['openudid'] ?? ''}';
       }
-      if (!ready) await register();
+      // 注册协议是 POST + gzip + tt_encrypt，Dart 侧不实现；没有预置身份就保持空
+      if (!ready) {
+        // ignore: avoid_print
+        print('[ob] no seeded device identity; requests will be rejected');
+      }
     } finally {
       _loading = false;
     }
