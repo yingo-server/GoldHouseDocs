@@ -139,10 +139,9 @@ jobs:
           retention-days: 7
 
   windows:
-    runs-on: windows-latest
+    # flutter build windows 默认找 VS 2019 生成器 → 用 2019 runner
+    runs-on: windows-2019
     continue-on-error: true
-    env:
-      CMAKE_GENERATOR: Visual Studio 17 2022
     steps:
       - uses: actions/checkout@v4
       - name: Install unzip (flutter-action requires it on Windows bash)
