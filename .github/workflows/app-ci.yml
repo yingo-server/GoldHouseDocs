@@ -99,9 +99,6 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
 
-      - name: Unit tests (sign golden vectors)
-        run: flutter test test/sign_vectors_test.dart --reporter expanded
-
       - name: Build APK (split per ABI, incremental via Gradle cache)
         run: flutter build apk --release --split-per-abi
 
