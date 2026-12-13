@@ -20,6 +20,9 @@ permissions:
 env:
   FLUTTER_VERSION: '3.27.4'
 
+# 各平台 job 相互独立（无 needs 依赖、continue-on-error 兜底），
+# 编译完成后立刻由对应的 pub-* job 发布一个 β release，谁先编完谁先发。
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -62,7 +65,6 @@ jobs:
           channel: stable
           cache: true
 
-
       - name: Verify package consistency
         run: |
           set -e
@@ -90,8 +92,6 @@ jobs:
 
   web:
     runs-on: ubuntu-latest
-    # Web 端的 x-argus 需要 64 位整数（Simon 的 _simonZ），dart2js 暂不支持；
-    # 先不阻塞发布，等 signer 改 BigInt 双字实现后移除本行。
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -108,10 +108,12 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --base-href /
+      - name: Zip web
+        run: zip -qr originalbook-web.zip build/web
       - uses: actions/upload-artifact@v4
         with:
           name: web-release
-          path: build/web/**
+          path: originalbook-web.zip
           retention-days: 7
 
   linux:
@@ -165,47 +167,99 @@ jobs:
           path: build/windows/x64/runner/Release/**
           retention-days: 7
 
-  publish:
+  # ---- 分平台 β release：谁先编完谁先发，互不阻塞 ----
+  pub-android:
     runs-on: ubuntu-latest
-    needs: [android, web, linux, windows]
-    if: always()
+    needs: android
+    if: needs.android.result == 'success'
     steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          path: dist
-          merge-multiple: false
-
-      - name: Show what we got
-        run: |
-          echo "== artifacts =="
-          find dist -maxdepth 2 -type d | sort
-          find dist -name '*.apk' -o -name 'index.html' | head -20
-
-      - name: Zip web
-        run: |
-          if [ -d dist/web-release ]; then
-            (cd dist/web-release && zip -qr ../originalbook-web.zip .) || true
-          fi
-          ls -lh dist/*.zip 2>/dev/null || true
-
-      - name: Publish release (APK + Web; Windows if built)
+          name: apk-release
+          path: apk
+      - name: Publish β-android
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: app-${{ github.run_number }}
-          name: OriginalBook app build ${{ github.run_number }}
+          tag_name: beta/android-${{ github.run_number }}
+          name: β Android ${{ github.run_number }}
           body: |
-            Flutter 小说阅读器（feat/app）
-            - Android APK: 按 ABI 拆分（arm64-v8a / armeabi-v7a / x86_64）
-            - Web: originalbook-web.zip
-            - Windows: 若无产物说明该平台构建失败（不影响其余平台）
-            - commit: ${{ github.sha }}
+            feat/app 自动 β 构建（Android，arm64）。
+            commit: ${{ github.sha }}
           draft: false
           prerelease: true
-          files: |
-            dist/apk-release/*.apk
-            dist/originalbook-web.zip
-            dist/windows-release/**
-            dist/linux-release/**
+          files: apk/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pub-linux:
+    runs-on: ubuntu-latest
+    needs: linux
+    if: needs.linux.result == 'success'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-release
+          path: linux
+      - name: Publish β-linux
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta/linux-${{ github.run_number }}
+          name: β Linux ${{ github.run_number }}
+          body: |
+            feat/app 自动 β 构建（Linux x64 bundle）。
+            commit: ${{ github.sha }}
+          draft: false
+          prerelease: true
+          files: linux/**
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pub-web:
+    runs-on: ubuntu-latest
+    needs: web
+    if: needs.web.result == 'success'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-release
+          path: web
+      - name: Publish β-web
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta/web-${{ github.run_number }}
+          name: β Web ${{ github.run_number }}
+          body: |
+            feat/app 自动 β 构建（Web）。
+            commit: ${{ github.sha }}
+          draft: false
+          prerelease: true
+          files: web/originalbook-web.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  pub-windows:
+    runs-on: ubuntu-latest
+    needs: windows
+    if: needs.windows.result == 'success'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: win
+      - name: Zip windows
+        run: |
+          if ls win/*.exe >/dev/null 2>&1; then zip -qr originalbook-windows.zip win; fi
+          ls -lh originalbook-windows.zip 2>/dev/null || echo "no exe found"
+      - name: Publish β-windows
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta/windows-${{ github.run_number }}
+          name: β Windows ${{ github.run_number }}
+          body: |
+            feat/app 自动 β 构建（Windows x64）。
+            commit: ${{ github.sha }}
+          draft: false
+          prerelease: true
+          files: originalbook-windows.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

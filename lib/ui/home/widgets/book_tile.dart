@@ -137,10 +137,6 @@ class _Cover extends StatelessWidget {
         color: scheme.surfaceContainerHighest,
         child: Icon(Icons.image_not_supported_outlined, color: scheme.onSurfaceVariant),
       ),
-      errorBuilder: (_, __, ___) => ColoredBox(
-        color: scheme.surfaceContainerHighest,
-        child: Icon(Icons.image_not_supported_outlined, color: scheme.onSurfaceVariant),
-      ),
     );
   }
 }
