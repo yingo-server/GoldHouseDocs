@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../background/book_sync.dart';
@@ -89,6 +91,11 @@ class AppInit {
     stats = StatsService(store);
     await stats.load();
     log('services: sync+download started');
+
+    // auto sync on launch: 有 UID 就立刻同步一次（同时作为联网自检）
+    if (shelf.profile.loggedIn && shelf.profile.tomatoId.isNotEmpty) {
+      unawaited(shelf.loginWithTomatoId(shelf.profile.tomatoId));
+    }
 
     ready = true;
     readyNotifier.value = true;
