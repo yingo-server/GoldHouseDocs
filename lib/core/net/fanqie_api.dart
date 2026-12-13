@@ -71,6 +71,23 @@ class FanqieApi {
     return _parseBooks(json);
   }
 
+  /// 用户资料：昵称 / 头像 / 阅读统计（basic_info）
+  Future<Map<String, String>> userInfo(String userId) async {
+    lastUrl = '$hostMain/reading/user/basic_info/get/v?user_id=$userId';
+    final json = await _net.getJson(
+      '$hostMain/reading/user/basic_info/get/v',
+      query: {..._base724(), 'user_id': userId},
+      userAgent: 'com.dragon.read',
+    );
+    lastRaw = jsonEncode(json);
+    final data = (json['data'] is Map) ? json['data'] as Map : const {};
+    return {
+      'name': '${data['user_name'] ?? ''}',
+      'avatar': '${data['user_avatar'] ?? ''}',
+      'uid': '${data['user_id'] ?? userId}',
+    };
+  }
+
   /// 作者作品书架（免登录可直接调；实测 total=62）
   Future<List<Book>> authorShelf(String userId) async {
     lastUrl = '$hostMain/reading/ugc/person/bookshelf/v?user_id=$userId';

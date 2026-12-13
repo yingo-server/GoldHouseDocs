@@ -39,7 +39,7 @@ class ShelfBoard extends StatelessWidget {
         // 背板：平铺木纹
         Positioned.fill(
           child: Image.asset(
-            'assets/shelf/wood_${woodTheme}2.png',
+            'assets/shelf/wood_${woodTheme}2.webp',
             fit: BoxFit.cover,
             errorBuilder: (_, __, ___) => CustomPaint(
               painter: _WoodPainter(Theme.of(context).brightness == Brightness.dark),
@@ -98,7 +98,7 @@ class _ShelfRow extends StatelessWidget {
               bottom: 22,
               height: 150,
               child: Image.asset(
-                'assets/shelf/wood_${woodTheme}1.png',
+                'assets/shelf/wood_${woodTheme}1.webp',
                 fit: BoxFit.fill,
                 errorBuilder: (_, __, ___) => const SizedBox.shrink(),
               ),

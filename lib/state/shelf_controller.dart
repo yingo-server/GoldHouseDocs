@@ -53,9 +53,17 @@ class ShelfController extends ChangeNotifier {
     return _progress[bookId] ?? 0;
   }
 
+  DateTime _lastNotify = DateTime(2000);
   void notifyProgress(String bookId, double p) {
-    _progress[bookId] = p.clamp(0.0, 1.0);
-    notifyListeners();
+    final v = p.clamp(0.0, 1.0);
+    final old = _progress[bookId] ?? 0;
+    _progress[bookId] = v;
+    final now = DateTime.now();
+    // 节流：进度变化 >=1% 且距上次 >=200ms 才刷新 UI
+    if ((v - old).abs() >= 0.01 && now.difference(_lastNotify).inMilliseconds >= 200) {
+      _lastNotify = now;
+      notifyListeners();
+    }
   }
 
   Future<void> bootstrap() async {
@@ -111,6 +119,16 @@ class ShelfController extends ChangeNotifier {
     notifyListeners();
     try {
       await debugLog('[shelf] login uid=$tomatoId start');
+      var nickname = '番茄 $tomatoId';
+      var avatar = '';
+      try {
+        final info = await _api.userInfo(tomatoId);
+        if (info['name']!.isNotEmpty) nickname = info['name']!;
+        avatar = info['avatar'] ?? '';
+        await debugLog('[shelf] profile: $nickname avatar=${avatar.isNotEmpty}');
+      } catch (e) {
+        await debugLog('[shelf] profile failed: $e');
+      }
       final list = await _api.authorShelf(tomatoId);
       await debugLog('[shelf] uid=$tomatoId -> ${list.length} books');
       if (list.isEmpty) {
@@ -118,11 +136,11 @@ class ShelfController extends ChangeNotifier {
       } else {
         await addBooks(list);
       }
-      _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
+      _profile = Profile(tomatoId: tomatoId, nickname: nickname, avatar: avatar, loggedIn: true);
       await _store.saveProfile(_profile.toMap()..['skin'] = _classicShelf ? 'classic' : 'modern');
     } catch (e) {
       _lastError = '$e';
-      _profile = Profile(tomatoId: tomatoId, nickname: '番茄 $tomatoId', loggedIn: true);
+      _profile = Profile(tomatoId: tomatoId, nickname: nickname, avatar: avatar, loggedIn: true);
       await _store.saveProfile(_profile.toMap()..['skin'] = _classicShelf ? 'classic' : 'modern');
     }
     notifyListeners();

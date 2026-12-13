@@ -41,6 +41,9 @@ class ShelfDrawer extends StatelessWidget {
                           backgroundColor: p.loggedIn
                               ? scheme.primaryContainer
                               : scheme.surfaceContainerHighest,
+                          foregroundImage: (p.loggedIn && p.avatar.isNotEmpty)
+                              ? NetworkImage(p.avatar)
+                              : null,
                           child: Icon(
                             p.loggedIn ? Icons.person_rounded : Icons.person_outline_rounded,
                             color: p.loggedIn

@@ -35,7 +35,8 @@ class BookTile extends StatelessWidget {
         opacity: v,
         child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
       ),
-      child: Card.filled(
+      child: RepaintBoundary(
+        child: Card.filled(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -128,6 +129,7 @@ class BookTile extends StatelessWidget {
           ),
         ),
       ),
+      ),
     );
   }
 }
@@ -145,6 +147,7 @@ class _Cover extends StatelessWidget {
         child: Icon(Icons.menu_book_rounded, color: scheme.onSurfaceVariant),
       );
     }
+    // 封面保持原图，不做降采样
     return Image.network(
       book.cover,
       fit: BoxFit.cover,

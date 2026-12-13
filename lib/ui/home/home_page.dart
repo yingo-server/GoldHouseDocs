@@ -227,7 +227,7 @@ class _HomePageState extends State<HomePage> {
               ListTile(
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(M3Shape.small),
-                  child: Image.asset('assets/shelf/wood_${e.key}2.png',
+                  child: Image.asset('assets/shelf/wood_${e.key}2.webp',
                       width: 48, height: 32, fit: BoxFit.cover),
                 ),
                 title: Text(e.value),
