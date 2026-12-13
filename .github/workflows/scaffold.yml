@@ -4,6 +4,10 @@ name: scaffold-platforms
 # 之后 app-ci 只负责编译，不再 flutter create。
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/app]
+    paths:
+      - '.github/workflows/scaffold.yml'
 
 permissions:
   contents: write
