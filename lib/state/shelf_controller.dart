@@ -42,6 +42,21 @@ class ShelfController extends ChangeNotifier {
 
   int get totalCached => _books.fold(0, (s, b) => s + b.cachedChapters);
 
+  /// 运行期同步进度（0..1），不落库，仅驱动 UI
+  final Map<String, double> _progress = {};
+  double progressOf(String bookId) {
+    final b = _books.where((x) => x.id == bookId);
+    if (b.isNotEmpty && b.first.totalChapters > 0) {
+      return (b.first.cachedChapters / b.first.totalChapters).clamp(0.0, 1.0);
+    }
+    return _progress[bookId] ?? 0;
+  }
+
+  void notifyProgress(String bookId, double p) {
+    _progress[bookId] = p.clamp(0.0, 1.0);
+    notifyListeners();
+  }
+
   Future<void> bootstrap() async {
     _loading = true;
     notifyListeners();

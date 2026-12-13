@@ -76,8 +76,8 @@ class _BootSplash extends StatelessWidget {
         children: [
           TweenAnimationBuilder<double>(
             tween: Tween(begin: 0.9, end: 1),
-            duration: Motion.slow,
-            curve: Motion.spring,
+            duration: M3Duration.medium4,
+            curve: M3Easing.emphasizedDecelerate,
             builder: (context, v, child) => Transform.scale(scale: v, child: child),
             child: Icon(Icons.auto_stories_rounded, size: 64, color: scheme.primary),
           ),

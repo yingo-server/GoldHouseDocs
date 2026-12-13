@@ -157,6 +157,32 @@ class FanqieApi {
         wordCount: int.tryParse('${m['word_number'] ?? 0}') ?? 0,
       );
 
+  /// 段评 / 章评（idea_list）
+  Future<List<Map<String, dynamic>>> paragraphComments(String itemId) async {
+    final json = await _net.getJson(
+      '$hostMain/novel/commentapi/idea/list/$itemId/v1/',
+      query: {..._base724(), 'count': '20', 'offset': '0', 'sort': '1'},
+    );
+    final data = (json['data'] is Map) ? json['data'] as Map : const {};
+    final list = (data['data_list'] as List?) ?? const [];
+    final out = <Map<String, dynamic>>[];
+    for (final e in list) {
+      if (e is Map) {
+        final c = (e['comment'] is Map) ? e['comment'] as Map : e;
+        final common = (c['common'] is Map) ? c['common'] as Map : const {};
+        final content = (common['content'] is Map) ? common['content'] as Map : const {};
+        out.add({
+          'id': '${c['comment_id'] ?? ''}',
+          'user': '${(c['user_info'] as Map?)?['user_name'] ?? '读者'}',
+          'text': '${content['text'] ?? ''}',
+          'digg': (c['digg_count'] ?? 0),
+          'time': (common['create_timestamp'] ?? 0),
+        });
+      }
+    }
+    return out;
+  }
+
   /// 从 fqcli 的 author_bookshelf JSON 直接导入（签名未移植前的桥）
   List<Book> importFromJson(String raw) {
     final json = jsonDecode(raw);

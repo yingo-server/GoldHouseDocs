@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../background/book_sync.dart';
 import '../background/download_service.dart';
 import '../background/stats_service.dart';
 import '../background/sync_service.dart';
@@ -24,6 +25,7 @@ class AppInit {
   ShelfController? _shelfBox;
   ShelfController get shelf => _shelfBox!;
   late final SyncService sync;
+  late final BookSync bookSync;
   late final DownloadService download;
   late final StatsService stats;
 
@@ -59,7 +61,8 @@ class AppInit {
     _shelfBox = ShelfController(store: store, api: api);
     await shelf.bootstrap();
     sync = SyncService(store: store, api: api, shelf: shelf)..start();
-    download = DownloadService(store: store, api: api, shelf: shelf)..startAutoUpdate();
+    bookSync = BookSync(store: store, api: api, shelf: shelf);
+    download = DownloadService(store: store, api: api, shelf: shelf);
     stats = StatsService(store);
     await stats.load();
     log('services: sync+download started');

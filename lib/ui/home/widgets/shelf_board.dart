@@ -81,8 +81,8 @@ class _ShelfRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 300 + rowIndex * 80),
-      curve: Motion.emphasized,
+      duration: M3Duration.medium2 + Duration(milliseconds: rowIndex * 80),
+      curve: M3Easing.emphasizedDecelerate,
       builder: (context, v, child) => Opacity(
         opacity: v,
         child: Transform.translate(offset: Offset(0, (1 - v) * 20), child: child),
