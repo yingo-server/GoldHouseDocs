@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../core/disk/book_store.dart';
+import '../core/net/content_parser.dart';
 import '../core/net/fanqie_api.dart';
 import '../models/book.dart';
 import '../state/shelf_controller.dart';
@@ -65,8 +66,9 @@ class BookSync {
         try {
           final contents = await _api.chapters(book.id, ids);
           for (final c in chunk) {
-            final text = contents[c.itemId] ?? '';
-            if (text.isEmpty) continue;
+            final raw = contents[c.itemId] ?? '';
+            if (raw.isEmpty) continue;
+            final text = ContentParser.plain(raw);
             await _store.putChapter(
               book.id,
               Chapter(itemId: c.itemId, title: c.title, index: c.index, content: text),

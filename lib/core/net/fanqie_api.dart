@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../models/book.dart';
+import 'cm.dart';
 import 'net_client.dart';
 
 /// 番茄 App 网关端点（详见 docs/API.md / docs/API-live-tests.md）。
@@ -141,28 +142,46 @@ class FanqieApi {
     return out;
   }
 
-  /// 正文（novelfm mget，单次 ≤3000 章）。签名未接入前上游会 403/空。
+  /// 正文：novelfm mget（单次 ≤3000 章）+ CM 握手解密
   Future<Map<String, String>> chapters(String bookId, List<String> itemIds) async {
-    final json = await _net.getJson(
-      'https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/',
-      query: {
-        'aid': '3040',
-        'app_name': 'novelapp',
-        'channel': '0',
-        'device_id': '',
-        'device_platform': 'android',
-        'device_type': 'UGFFI55',
-        'iid': '',
-        'os_version': '0',
-        'version_code': '58932',
-        'version_name': '5.8.9.32',
-      },
+    if (itemIds.isEmpty) return const {};
+    final cm = CM.create();
+    final key = cm.handshake();
+    const url = 'https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/';
+    final query = {
+      'aid': '3040',
+      'app_name': 'novelapp',
+      'channel': '0',
+      'device_id': deviceId,
+      'device_platform': 'android',
+      'device_type': 'UGFFI55',
+      'iid': installId,
+      'os_version': '0',
+      'version_code': '58932',
+      'version_name': '5.8.9.32',
+    };
+    final body = jsonEncode({'book_id': bookId, 'item_ids': itemIds, 'key': key});
+    final r = await _net.request(
+      url,
+      method: 'POST',
+      query: query,
+      body: body,
+      userAgent: 'com.dragon.read',
+      headers: {'content-type': 'application/json; charset=utf-8'},
     );
-    final data = (json['data'] is Map) ? json['data'] as Map : <String, dynamic>{};
-    final infos = (data['item_infos'] as Map?) ?? const {};
+    lastUrl = '$url?book_id=$bookId&items=${itemIds.length}';
+    lastRaw = r.body.length > 400 ? r.body.substring(0, 400) : r.body;
+    if (!r.ok || r.body.trim().isEmpty) return const {};
+    final json = jsonDecode(r.body);
+    final data = (json is Map && json['data'] is Map) ? json['data'] as Map : const {};
+    final infos = (data['item_infos'] is Map) ? data['item_infos'] as Map : const {};
     final out = <String, String>{};
     infos.forEach((k, v) {
-      if (v is Map) out['$k'] = '${v['content'] ?? ''}';
+      if (v is! Map) return;
+      final content = '${v['content'] ?? ''}';
+      final serverKey = '${v['key'] ?? ''}';
+      if (content.isEmpty) return;
+      out['$k'] = cm.decryptChapter(serverKey, content);
     });
     return out;
   }

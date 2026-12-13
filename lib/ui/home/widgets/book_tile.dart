@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../init/app_init.dart';
@@ -104,27 +105,6 @@ class BookTile extends StatelessWidget {
                   ],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      book.title.isEmpty ? '未命名' : book.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.titleMedium?.copyWith(fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      book.author.isEmpty ? '未知作者' : book.author,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
         ),
@@ -148,9 +128,15 @@ class _Cover extends StatelessWidget {
       );
     }
     // 封面保持原图，不做降采样
-    return Image.network(
-      book.cover,
+    return CachedNetworkImage(
+      imageUrl: book.cover,
       fit: BoxFit.cover,
+      fadeInDuration: M3Duration.short4,
+      placeholder: (_, __) => ColoredBox(color: scheme.surfaceContainerHighest),
+      errorWidget: (_, __, ___) => ColoredBox(
+        color: scheme.surfaceContainerHighest,
+        child: Icon(Icons.image_not_supported_outlined, color: scheme.onSurfaceVariant),
+      ),
       errorBuilder: (_, __, ___) => ColoredBox(
         color: scheme.surfaceContainerHighest,
         child: Icon(Icons.image_not_supported_outlined, color: scheme.onSurfaceVariant),

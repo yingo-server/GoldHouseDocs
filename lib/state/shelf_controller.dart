@@ -80,6 +80,52 @@ class ShelfController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// 元数据刷新：覆盖式更新（失败保留旧缓存），30 分钟内不重复
+  DateTime? _lastRefresh;
+  DateTime? get lastRefreshAt => _lastRefresh;
+
+  Future<int> refreshMetadata({bool force = false}) async {
+    if (!force &&
+        _lastRefresh != null &&
+        DateTime.now().difference(_lastRefresh!) < const Duration(minutes: 30)) {
+      return 0;
+    }
+    final uid = _profile.tomatoId;
+    if (uid.isEmpty) return 0;
+    try {
+      final remote = await _api.authorShelf(uid);
+      if (remote.isEmpty) return 0;
+      final local = {for (final b in _books) b.id: b};
+      var updated = 0;
+      for (final r in remote) {
+        final old = local[r.id];
+        if (old == null) {
+          await _store.putBook(r.copyWith(lastReadAt: null));
+        } else {
+          // 只覆盖非空字段；保留本地进度/缓存状态
+          await _store.putBook(old.copyWith(
+            title: r.title.isEmpty ? null : r.title,
+            author: r.author.isEmpty ? null : r.author,
+            cover: r.cover.isEmpty ? null : r.cover,
+            abstract: r.abstract.isEmpty ? null : r.abstract,
+            lastChapter: r.lastChapter.isEmpty ? null : r.lastChapter,
+            wordCount: r.wordCount > 0 ? r.wordCount : null,
+            totalChapters: r.totalChapters > 0 ? r.totalChapters : null,
+          ));
+        }
+        updated++;
+      }
+      _books = await _store.allBooks();
+      _lastRefresh = DateTime.now();
+      notifyListeners();
+      return updated;
+    } catch (e) {
+      // 覆盖失败：保留既有缓存，仅记录
+      await debugLog('[shelf] refresh failed (keep cache): $e');
+      return 0;
+    }
+  }
+
   Future<void> addBooks(Iterable<Book> books) async {
     for (final b in books) {
       await _store.putBook(b.copyWith(lastReadAt: b.lastReadAt ?? DateTime.now()));

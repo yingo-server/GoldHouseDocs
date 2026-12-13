@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../init/app_init.dart';
 import '../../../models/book.dart';
 import '../../theme/app_theme.dart';
 import '../toc_page.dart';
@@ -69,6 +70,19 @@ Future<void> showBookDetailSheet(BuildContext context, Book book) {
             const SizedBox(height: 20),
             Row(
               children: [
+                Expanded(
+                  child: FilledButton.tonal(
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      AppInit.instance.bookSync.ensureBook(book);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('已开始全本缓存')),
+                      );
+                    },
+                    child: const Text('全本缓存'),
+                  ),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton.tonal(
                     onPressed: () {

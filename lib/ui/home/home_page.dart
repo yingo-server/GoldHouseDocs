@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../init/app_init.dart';
@@ -6,6 +8,7 @@ import '../../state/shelf_controller.dart';
 import '../reader/reader_page.dart';
 import '../debug/diag_page.dart';
 import '../theme/app_theme.dart';
+import 'stats_page.dart';
 import 'sync_progress_page.dart';
 import 'toc_page.dart';
 import 'widgets/book_detail_sheet.dart';
@@ -20,9 +23,38 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final _scaffold = GlobalKey<ScaffoldState>();
   int _tab = 0;
+  Timer? _refreshTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // 前台每 30 分钟检查一次元数据
+    _refreshTimer = Timer.periodic(const Duration(minutes: 30), (_) {
+      AppInit.instance.shelf.refreshMetadata(force: true);
+    });
+    // 启动时检查一次
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      AppInit.instance.shelf.refreshMetadata();
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      AppInit.instance.shelf.refreshMetadata(); // TTL 内自动跳过
+    }
+  }
 
   ShelfController get shelf => AppInit.instance.shelf;
 
@@ -84,6 +116,11 @@ class _HomePageState extends State<HomePage> {
                     case 'log':
                       await _showNetLog(context);
                       break;
+                    case 'stats':
+                      await Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => const StatsPage(),
+                      ));
+                      break;
                     case 'diag':
                       await Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => const DiagPage(),
@@ -97,6 +134,7 @@ class _HomePageState extends State<HomePage> {
                   if (shelf.classicShelf)
                     const PopupMenuItem(value: 'wood', child: Text('木纹主题')),
                   const PopupMenuItem(value: 'log', child: Text('网络日志')),
+                  const PopupMenuItem(value: 'stats', child: Text('统计')),
                   const PopupMenuItem(value: 'diag', child: Text('诊断')),
                 ],
               ),
