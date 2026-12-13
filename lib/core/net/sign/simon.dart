@@ -2,7 +2,8 @@
 // block, 72 rounds) used by x-argus. Words are kept as Dart `int` in two's
 // complement; `<<` wraps to 64 bits and `>>>` is the logical right shift.
 
-const int _simonZ = 0x3DC94C3A046D678B;
+// dart2js 无法表示 64 位字面量；web 端精度受限（签名仅 Android/桌面可用）
+final int _simonZ = int.parse('3DC94C3A046D678B', radix: 16);
 
 int _rotl64(int v, int n) {
   final k = n & 63;
