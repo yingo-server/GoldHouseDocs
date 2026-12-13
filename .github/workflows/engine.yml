@@ -1,0 +1,48 @@
+name: engine
+# 仅在签名引擎源码变化时手动/自动重建 .so（产物提交回仓库）
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/app]
+    paths: ['engine/**']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine/target
+          key: cargo-${{ hashFiles('engine/Cargo.lock','engine/**/*.rs') }}
+          restore-keys: cargo-
+      - name: Cache cargo-ndk
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-ndk
+          key: cargo-ndk-${{ runner.os }}
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+      - name: Install cargo-ndk if missing
+        run: command -v cargo-ndk || cargo install cargo-ndk --locked
+      - name: Build .so
+        run: |
+          cd engine
+          cargo ndk -t arm64-v8a -t armeabi-v7a -o ../android/app/src/main/jniLibs build --release
+      - name: Commit .so
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add android/app/src/main/jniLibs
+          git commit -m "build(engine): rebuild libfqsign.so" || echo "no change"
+          git push
