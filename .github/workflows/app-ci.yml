@@ -72,28 +72,15 @@ jobs:
             sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle.kts 2>/dev/null || sed -i 's/namespace .*/namespace "com.yingo.originalbook"/' android/app/build.gradle
           fi
 
-      - name: Normalize Android package (applicationId == MainActivity package)
+      - name: Verify package consistency
         run: |
           set -e
-          PKG=com.yingo.originalbook
-          APP=android/app
-          # applicationId / namespace 统一
-          for f in $APP/build.gradle $APP/build.gradle.kts; do
-            [ -f "$f" ] || continue
-            sed -i -E "s/applicationId[[:space:]]*=?[[:space:]]*\"[^\"]+\"/applicationId \"$PKG\"/g" "$f"
-            sed -i -E "s/namespace[[:space:]]*=?[[:space:]]*\"[^\"]+\"/namespace \"$PKG\"/g" "$f"
-          done
-          # 找到 MainActivity 并搬到正确包目录
-          SRC=$(find $APP/src/main -name 'MainActivity.kt' -o -name 'MainActivity.java' | head -1)
-          echo "found: $SRC"
-          DST_DIR=$APP/src/main/kotlin/$(echo $PKG | tr '.' '/')
-          mkdir -p "$DST_DIR"
-          if [ -n "$SRC" ]; then
-            sed -i "s/^package .*/package $PKG/" "$SRC"
-            mv "$SRC" "$DST_DIR/MainActivity.kt"
-          fi
-          grep -n 'applicationId' $APP/build.gradle* || true
-          head -3 "$DST_DIR/MainActivity.kt" || true
+          ID=$(grep -oE 'applicationId[[:space:]]*=?[[:space:]]*"[^"]+"' android/app/build.gradle* | head -1 | grep -oE '"[^"]+"' | tr -d '"')
+          NS=$(grep -oE 'namespace[[:space:]]*=?[[:space:]]*"[^"]+"' android/app/build.gradle* | head -1 | grep -oE '"[^"]+"' | tr -d '"')
+          KT=$(find android/app/src/main -name 'MainActivity.kt' | head -1)
+          PKG=$(grep -m1 '^package ' "$KT" | awk '{print $2}')
+          echo "applicationId=$ID namespace=$NS mainActivity.package=$PKG"
+          [ "$ID" = "$PKG" ] || { echo "::error::package mismatch: $ID vs $PKG"; exit 1; }
 
       - name: pub get (incremental)
         run: flutter pub get
