@@ -1,11 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../init/app_init.dart';
 import '../../../models/book.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/book_cover.dart';
 
-/// 书架卡片（M3）：未满 100% 时压暗并显示百分比进度；满后正常亮度。
+/// 现代皮肤卡片：**只有封面 + 圆角**，下方没有任何书名/作者/留白。
+/// 未满 100%：压暗层 + 百分比 + 细进度条；满 100%：正常亮度 + 右下角离线徽标。
 class BookTile extends StatelessWidget {
   const BookTile({
     super.key,
@@ -23,126 +24,67 @@ class BookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final p = AppInit.instance.shelf.progressOf(book.id);
-    final percent = (p * 100).floor();
+    final p = AppInit.instance.shelf.progressOf(book.id).clamp(0.0, 1.0).toDouble();
     final complete = p >= 0.999;
 
+    // 交错淡入：同行内偏移 40ms，最多补偿 6 格，避免长列表末尾延迟过久
+    final delay = Duration(milliseconds: (index % 6) * 40);
+
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: M3Duration.medium2 + Duration(milliseconds: (index % 6) * 40),
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: M3Duration.medium4 + delay,
       curve: M3Easing.emphasizedDecelerate,
       builder: (context, v, child) => Opacity(
         opacity: v,
-        child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
+        child: Transform.translate(offset: Offset(0, (1 - v) * 16), child: child),
       ),
       child: RepaintBoundary(
         child: Card.filled(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          onLongPress: onLongPress,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    // 封面
-                    Hero(
-                      tag: 'cover-${book.id}',
-                      child: _Cover(book: book),
-                    ),
-                    // 未完成：整体压暗
-                    AnimatedOpacity(
-                      duration: M3Duration.medium2,
-                      curve: M3Easing.standard,
-                      opacity: complete ? 0 : 0.55,
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(color: Colors.black),
-                        child: SizedBox.expand(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            onLongPress: onLongPress,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                BookCover(
+                  book: book,
+                  borderRadius: BorderRadius.zero,
+                  heroTag: 'cover-${book.id}',
+                ),
+                if (!complete) BookProgressVeil(progress: p),
+                if (complete)
+                  Positioned(
+                    right: 6,
+                    bottom: 6,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: scheme.surface.withValues(alpha: 0.82),
+                        shape: BoxShape.circle,
                       ),
-                    ),
-                    // 未完成：百分比
-                    if (!complete)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '$percent%',
-                                style: text.labelLarge?.copyWith(
-                                  color: scheme.onPrimary,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(M3Shape.extraSmall),
-                                child: LinearProgressIndicator(value: p),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    // 完成：本地已备徽标
-                    if (complete)
-                      Positioned(
-                        top: 8,
-                        right: 8,
+                      child: Padding(
+                        padding: const EdgeInsets.all(3),
                         child: Icon(
                           Icons.offline_pin_rounded,
-                          size: 18,
+                          size: 15,
                           color: scheme.primary,
                         ),
                       ),
-                  ],
-                ),
-              ),
-            ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
-      ),
     );
   }
 }
 
-class _Cover extends StatelessWidget {
-  const _Cover({required this.book});
-  final Book book;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    if (book.cover.isEmpty) {
-      return ColoredBox(
-        color: scheme.surfaceContainerHighest,
-        child: Icon(Icons.menu_book_rounded, color: scheme.onSurfaceVariant),
-      );
-    }
-    // 封面保持原图，不做降采样
-    return CachedNetworkImage(
-      imageUrl: book.cover,
-      fit: BoxFit.cover,
-      fadeInDuration: M3Duration.short4,
-      placeholder: (_, __) => ColoredBox(color: scheme.surfaceContainerHighest),
-      errorWidget: (_, __, ___) => ColoredBox(
-        color: scheme.surfaceContainerHighest,
-        child: Icon(Icons.image_not_supported_outlined, color: scheme.onSurfaceVariant),
-      ),
-    );
-  }
-}
-
+/// 骨架屏：M3 呼吸（surfaceContainerHighest ↔ High），与真实卡片同形状
 class BookTileSkeleton extends StatefulWidget {
   const BookTileSkeleton({super.key});
+
   @override
   State<BookTileSkeleton> createState() => _BookTileSkeletonState();
 }
@@ -154,6 +96,11 @@ class _BookTileSkeletonState extends State<BookTileSkeleton>
     duration: M3Duration.extraLong1,
   )..repeat(reverse: true);
 
+  late final Animation<double> _breath = CurvedAnimation(
+    parent: _c,
+    curve: Curves.easeInOut,
+  );
+
   @override
   void dispose() {
     _c.dispose();
@@ -164,13 +111,13 @@ class _BookTileSkeletonState extends State<BookTileSkeleton>
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return AnimatedBuilder(
-      animation: _c,
-      builder: (context, _) => Container(
+      animation: _breath,
+      builder: (context, _) => DecoratedBox(
         decoration: BoxDecoration(
           color: Color.lerp(
             scheme.surfaceContainerHighest,
             scheme.surfaceContainerHigh,
-            _c.value,
+            _breath.value,
           ),
           borderRadius: M3Shape.card,
         ),

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import '../../init/app_init.dart';
 import '../../models/book.dart';
 import '../../state/shelf_controller.dart';
-import '../reader/reader_page.dart';
 import '../debug/diag_page.dart';
+import '../reader/reader_page.dart';
 import '../theme/app_theme.dart';
 import 'stats_page.dart';
 import 'sync_progress_page.dart';
@@ -19,12 +19,13 @@ import 'widgets/shelf_drawer.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
-  final _scaffold = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> _scaffold = GlobalKey<ScaffoldState>();
   int _tab = 0;
   Timer? _refreshTimer;
 
@@ -32,13 +33,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // 前台每 30 分钟检查一次元数据
     _refreshTimer = Timer.periodic(const Duration(minutes: 30), (_) {
-      AppInit.instance.shelf.refreshMetadata(force: true);
+      unawaited(AppInit.instance.shelf.refreshMetadata(force: true));
     });
-    // 启动时检查一次
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      AppInit.instance.shelf.refreshMetadata();
+      unawaited(AppInit.instance.shelf.refreshMetadata());
     });
   }
 
@@ -52,7 +51,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      AppInit.instance.shelf.refreshMetadata(); // TTL 内自动跳过
+      unawaited(AppInit.instance.shelf.refreshMetadata());
     }
   }
 
@@ -83,80 +82,84 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               duration: M3Duration.medium2,
               switchInCurve: M3Easing.emphasizedDecelerate,
               switchOutCurve: M3Easing.standardAccelerate,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.25),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              ),
               child: Text(
                 _tab == 0 ? '全部书架' : '近期书架',
-                key: ValueKey(_tab),
+                key: ValueKey<int>(_tab),
               ),
             ),
             actions: [
               IconButton(
-                tooltip: '切换布局',
-                icon: Icon(shelf.classicShelf
-                    ? Icons.grid_view_rounded
-                    : Icons.view_agenda_rounded),
-                onPressed: shelf.toggleShelfSkin,
+                tooltip: shelf.classicShelf ? '切换为现代书架' : '切换为拟物书架',
+                icon: Icon(
+                  shelf.classicShelf
+                      ? Icons.grid_view_rounded
+                      : Icons.view_agenda_rounded,
+                ),
+                onPressed: () => unawaited(shelf.toggleShelfSkin()),
               ),
               PopupMenuButton<String>(
+                tooltip: '更多',
                 icon: const Icon(Icons.more_vert_rounded),
-                onSelected: (v) async {
-                  switch (v) {
-                    case 'sync':
-                      final n = await AppInit.instance.sync.syncNow();
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('已同步 $n 本')),
-                      );
-                      break;
-                    case 'uid':
-                      await showLoginDialog(context, shelf);
-                      break;
-                    case 'wood':
-                      await _pickWood(context);
-                      break;
-                    case 'log':
-                      await _showNetLog(context);
-                      break;
-                    case 'stats':
-                      await Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => const StatsPage(),
-                      ));
-                      break;
-                    case 'diag':
-                      await Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => const DiagPage(),
-                      ));
-                      break;
-                  }
-                },
+                onSelected: (v) => _onMenu(v),
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'sync', child: Text('同步书架')),
-                  const PopupMenuItem(value: 'uid', child: Text('番茄 UID')),
+                  const PopupMenuItem<String>(
+                    value: 'sync',
+                    child: Text('同步书架'),
+                  ),
+                  const PopupMenuItem<String>(
+                    value: 'uid',
+                    child: Text('番茄 UID'),
+                  ),
                   if (shelf.classicShelf)
-                    const PopupMenuItem(value: 'wood', child: Text('木纹主题')),
-                  const PopupMenuItem(value: 'log', child: Text('网络日志')),
-                  const PopupMenuItem(value: 'stats', child: Text('统计')),
-                  const PopupMenuItem(value: 'diag', child: Text('诊断')),
+                    const PopupMenuItem<String>(
+                      value: 'wood',
+                      child: Text('木纹主题'),
+                    ),
+                  const PopupMenuItem<String>(
+                    value: 'log',
+                    child: Text('网络日志'),
+                  ),
+                  const PopupMenuItem<String>(
+                    value: 'stats',
+                    child: Text('统计'),
+                  ),
+                  const PopupMenuItem<String>(
+                    value: 'diag',
+                    child: Text('诊断'),
+                  ),
                 ],
               ),
             ],
           ),
           body: AnimatedSwitcher(
-            duration: M3Duration.medium4,
+            duration: M3Duration.medium3,
             switchInCurve: M3Easing.emphasizedDecelerate,
             switchOutCurve: M3Easing.standardAccelerate,
+            // 同一本书在“旧/新”两个列表里都有 Hero 会造成 tag 冲突：
+            // 正在退场的子树统一关闭 Hero。
+            layoutBuilder: (currentChild, previousChildren) => Stack(
+              fit: StackFit.expand,
+              children: [
+                for (final child in previousChildren)
+                  HeroMode(enabled: false, child: child),
+                if (currentChild != null) currentChild,
+              ],
+            ),
             child: shelf.loading
-                ? _loading(key: const ValueKey('loading'))
+                ? _loading(key: const ValueKey<String>('loading'))
                 : books.isEmpty
-                    ? _empty(key: const ValueKey('empty'))
-                    : shelf.classicShelf
-                        ? ShelfBoard(
-                            key: ValueKey('board-$_tab'),
-                            woodTheme: shelf.woodTheme,
-                            books: books,
-                            onTap: (b) => _open(b),
-                            onLongPress: (b) => showBookDetailSheet(context, b),
-                          )
-                        : _grid(books, key: ValueKey('grid-$_tab')),
+                    ? _empty(key: const ValueKey<String>('empty'))
+                    : _body(books),
           ),
           floatingActionButton: books.isEmpty
               ? null
@@ -170,17 +173,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
+  Widget _body(List<Book> books) {
+    final key = ValueKey<String>('body-$_tab-${shelf.classicShelf}');
+    final child = shelf.classicShelf
+        ? ShelfBoard(
+            key: key,
+            woodTheme: shelf.woodTheme,
+            books: books,
+            onTap: _open,
+            onLongPress: (b) => showBookDetailSheet(context, b),
+          )
+        : _grid(books, key: key);
+    return RefreshIndicator(
+      onRefresh: () async {
+        await AppInit.instance.sync.syncNow();
+      },
+      child: child,
+    );
+  }
+
   Widget _grid(List<Book> books, {Key? key}) {
-    final width = MediaQuery.of(context).size.width;
-    final cross = width > 1000 ? 6 : (width > 700 ? 5 : 3);
+    final width = MediaQuery.sizeOf(context).width;
+    final cross = width > 1200 ? 7 : (width > 900 ? 6 : (width > 600 ? 4 : 3));
     return GridView.builder(
       key: key,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 104),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: cross,
-        mainAxisSpacing: 16,
-        crossAxisSpacing: 16,
-        childAspectRatio: 0.56,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
+        // 只有封面：2:3 的卡片，不再为文字预留高度
+        childAspectRatio: 0.66,
       ),
       itemCount: books.length,
       itemBuilder: (context, i) => BookTile(
@@ -192,18 +215,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _loading({Key? key}) => GridView.builder(
-        key: key,
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-          childAspectRatio: 0.56,
-        ),
-        itemCount: 6,
-        itemBuilder: (_, __) => const BookTileSkeleton(),
-      );
+  Widget _loading({Key? key}) {
+    final width = MediaQuery.sizeOf(context).width;
+    final cross = width > 1200 ? 7 : (width > 900 ? 6 : (width > 600 ? 4 : 3));
+    return GridView.builder(
+      key: key,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 104),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: cross,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
+        childAspectRatio: 0.66,
+      ),
+      itemCount: 9,
+      itemBuilder: (_, __) => const BookTileSkeleton(),
+    );
+  }
 
   Widget _empty({Key? key}) {
     final scheme = Theme.of(context).colorScheme;
@@ -215,9 +242,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_stories_outlined, size: 72, color: scheme.onSurfaceVariant),
-            const SizedBox(height: 20),
-            Text('书架还是空的', style: text.titleLarge),
+            Container(
+              width: 88,
+              height: 88,
+              decoration: BoxDecoration(
+                color: scheme.surfaceContainerHigh,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.auto_stories_outlined,
+                size: 40,
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text('书架还是空的', style: text.titleLarge?.copyWith(color: scheme.onSurface)),
             const SizedBox(height: 8),
             Text(
               '设置番茄 UID 后自动同步书架',
@@ -236,71 +275,139 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  /// 点开封面：已落地→直接读；未落地→同步进度页（100% 自动进入）
+  /// 点开封面：已满 100% → 阅读器；未满 → 同步进度页（满 100% 自动进阅读）
   void _open(Book book) {
-    final p = shelf.progressOf(book.id);
-    if (p >= 0.999) {
-      Navigator.of(context).push(PageRouteBuilder(
-        transitionDuration: M3Duration.medium2,
-        pageBuilder: (_, __, ___) => ReaderPage(book: book),
-      ));
-    } else {
-      Navigator.of(context).push(PageRouteBuilder(
-        transitionDuration: M3Duration.medium2,
-        pageBuilder: (_, __, ___) => SyncProgressPage(book: book),
-      ));
-    }
-  }
-
-  Future<void> _pickWood(BuildContext context) async {
-    const themes = {'a': '浅橡木', 'b': '暖棕木', 'c': '北欧白', 'd': '黑碳纤', 'e': '深胡桃'};
-    await showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final e in themes.entries)
-              ListTile(
-                leading: ClipRRect(
-                  borderRadius: BorderRadius.circular(M3Shape.small),
-                  child: Image.asset('assets/shelf/wood_${e.key}2.webp',
-                      width: 48, height: 32, fit: BoxFit.cover),
-                ),
-                title: Text(e.value),
-                trailing: shelf.woodTheme == e.key ? const Icon(Icons.check_rounded) : null,
-                onTap: () {
-                  shelf.setWoodTheme(e.key);
-                  Navigator.pop(ctx);
-                },
-              ),
-          ],
-        ),
+    final progress = shelf.progressOf(book.id);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => progress >= 0.999
+            ? ReaderPage(book: book)
+            : SyncProgressPage(book: book),
       ),
     );
   }
 
-  Future<void> _showNetLog(BuildContext context) async {
+  Future<void> _onMenu(String value) async {
+    switch (value) {
+      case 'sync':
+        final n = await AppInit.instance.sync.syncNow();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('已同步 $n 本')),
+        );
+        break;
+      case 'uid':
+        await showLoginDialog(context, shelf);
+        break;
+      case 'wood':
+        await _pickWood();
+        break;
+      case 'log':
+        await _showNetLog();
+        break;
+      case 'stats':
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const StatsPage()),
+        );
+        break;
+      case 'diag':
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const DiagPage()),
+        );
+        break;
+    }
+  }
+
+  Future<void> _pickWood() async {
+    const themes = <String, String>{
+      'a': '浅橡木',
+      'b': '暖棕木',
+      'c': '北欧白',
+      'd': '黑碳纤',
+      'e': '深胡桃',
+    };
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) {
+        final scheme = Theme.of(ctx).colorScheme;
+        final text = Theme.of(ctx).textTheme;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                  child: Text('木纹主题', style: text.titleMedium),
+                ),
+                for (final entry in themes.entries)
+                  ListTile(
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(M3Shape.medium)),
+                    ),
+                    leading: ClipRRect(
+                      borderRadius: BorderRadius.circular(M3Shape.small),
+                      child: Image.asset(
+                        'assets/shelf/wood_${entry.key}2.webp',
+                        width: 48,
+                        height: 32,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, _, __) => SizedBox(
+                          width: 48,
+                          height: 32,
+                          child: ColoredBox(color: scheme.surfaceContainerHighest),
+                        ),
+                      ),
+                    ),
+                    title: Text(entry.value),
+                    trailing: shelf.woodTheme == entry.key
+                        ? Icon(Icons.check_rounded, color: scheme.primary)
+                        : null,
+                    onTap: () {
+                      unawaited(shelf.setWoodTheme(entry.key));
+                      Navigator.of(ctx).maybePop();
+                    },
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showNetLog() async {
     final lines = await AppInit.instance.store.readNetLog(limit: 120);
-    if (!context.mounted) return;
+    if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      showDragHandle: true,
       builder: (_) => DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.8,
-        builder: (_, scroll) => ListView.builder(
-          controller: scroll,
-          itemCount: lines.length,
-          itemBuilder: (_, i) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: Text(lines[i],
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontFamily: 'monospace',
-                    )),
-          ),
-        ),
+        builder: (context, scrollController) {
+          final text = Theme.of(context).textTheme;
+          final scheme = Theme.of(context).colorScheme;
+          return ListView.builder(
+            controller: scrollController,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            itemCount: lines.length,
+            itemBuilder: (_, i) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Text(
+                lines[i],
+                style: text.bodySmall?.copyWith(
+                  fontFamily: 'monospace',
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
