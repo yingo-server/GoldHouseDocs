@@ -91,6 +91,9 @@ class _HomePageState extends State<HomePage> {
                     case 'skin':
                       await shelf.toggleShelfSkin();
                       break;
+                    case 'wood':
+                      await _pickWood(context);
+                      break;
                     case 'log':
                       _showNetLog(context);
                       break;
@@ -103,6 +106,8 @@ class _HomePageState extends State<HomePage> {
                     value: 'skin',
                     child: Text(shelf.classicShelf ? '切换为现代书架' : '切换为拟物书架'),
                   ),
+                  if (shelf.classicShelf)
+                    const PopupMenuItem(value: 'wood', child: Text('木纹主题（A–E）')),
                   const PopupMenuItem(value: 'log', child: Text('网络抓包日志')),
                 ],
               ),
@@ -119,6 +124,7 @@ class _HomePageState extends State<HomePage> {
                     : shelf.classicShelf
                         ? ShelfBoard(
                             key: ValueKey('board-$_tab'),
+                            woodTheme: shelf.woodTheme,
                             books: books,
                             onTap: (b) => _openReader(context, b),
                             onLongPress: (b) => _bookActions(context, b),
@@ -344,6 +350,44 @@ class _HomePageState extends State<HomePage> {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('搜索失败：$e')));
     }
+  }
+
+  Future<void> _pickWood(BuildContext context) async {
+    const themes = {
+      'a': 'A 浅橡木',
+      'b': 'B 暖棕木',
+      'c': 'C 北欧白',
+      'd': 'D 黑碳纤',
+      'e': 'E 深胡桃',
+    };
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('木纹主题'),
+        children: [
+          for (final e in themes.entries)
+            SimpleDialogOption(
+              onPressed: () {
+                shelf.setWoodTheme(e.key);
+                Navigator.pop(ctx);
+              },
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Image.asset('assets/shelf/wood_${e.key}2.png',
+                        width: 56, height: 36, fit: BoxFit.cover),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(e.value),
+                  const Spacer(),
+                  if (shelf.woodTheme == e.key) const Icon(Icons.check_rounded),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _showNetLog(BuildContext context) async {

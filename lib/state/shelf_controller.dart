@@ -16,6 +16,7 @@ class ShelfController extends ChangeNotifier {
   List<Book> _books = const [];
   Profile _profile = Profile();
   bool _classicShelf = false;
+  String _woodTheme = 'a';
   bool _loading = true;
   String? _lastError;
 
@@ -23,6 +24,7 @@ class ShelfController extends ChangeNotifier {
   Profile get profile => _profile;
   bool get loading => _loading;
   bool get classicShelf => _classicShelf;
+  String get woodTheme => _woodTheme;
   String? get lastError => _lastError;
 
   /// 全部书架
@@ -47,6 +49,7 @@ class ShelfController extends ChangeNotifier {
     if (p != null) {
       _profile = Profile.fromMap(p);
       _classicShelf = '${p['skin'] ?? ''}' == 'classic';
+      _woodTheme = '${p['wood'] ?? 'a'}';
     }
     _books = await _store.allBooks();
     _loading = false;
@@ -118,6 +121,15 @@ class ShelfController extends ChangeNotifier {
     _profile = _profile.copyWith(loggedIn: true, nickname: _profile.tomatoId.isEmpty ? '本地导入' : _profile.nickname);
     await _store.saveProfile(_profile.toMap());
     _lastError = null;
+    notifyListeners();
+  }
+
+  Future<void> setWoodTheme(String t) async {
+    _woodTheme = t;
+    final m = _profile.toMap()
+      ..['skin'] = _classicShelf ? 'classic' : 'modern'
+      ..['wood'] = t;
+    await _store.saveProfile(m);
     notifyListeners();
   }
 

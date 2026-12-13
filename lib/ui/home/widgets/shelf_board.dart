@@ -15,11 +15,15 @@ class ShelfBoard extends StatelessWidget {
     required this.books,
     required this.onTap,
     required this.onLongPress,
+    this.woodTheme = 'a',
   });
 
   final List<Book> books;
   final void Function(Book) onTap;
   final void Function(Book) onLongPress;
+
+  /// 木纹主题：a 浅橡木 / b 暖棕木 / c 北欧白 / d 黑碳纤 / e 深胡桃
+  final String woodTheme;
 
   static const _perShelf = 4;
 
@@ -30,18 +34,30 @@ class ShelfBoard extends StatelessWidget {
     for (var i = 0; i < books.length; i += _perShelf) {
       rows.add(books.skip(i).take(_perShelf).toList());
     }
-    return CustomPaint(
-      painter: _WoodPainter(Theme.of(context).brightness == Brightness.dark),
-      child: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-        itemCount: rows.length,
-        itemBuilder: (context, r) => _ShelfRow(
-          books: rows[r],
-          rowIndex: r,
-          onTap: onTap,
-          onLongPress: onLongPress,
+    return Stack(
+      children: [
+        // 背板：平铺木纹
+        Positioned.fill(
+          child: Image.asset(
+            'assets/shelf/wood_${woodTheme}2.png',
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => CustomPaint(
+              painter: _WoodPainter(Theme.of(context).brightness == Brightness.dark),
+            ),
+          ),
         ),
-      ),
+        ListView.builder(
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+          itemCount: rows.length,
+          itemBuilder: (context, r) => _ShelfRow(
+            books: rows[r],
+            rowIndex: r,
+            woodTheme: woodTheme,
+            onTap: onTap,
+            onLongPress: onLongPress,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -50,12 +66,14 @@ class _ShelfRow extends StatelessWidget {
   const _ShelfRow({
     required this.books,
     required this.rowIndex,
+    required this.woodTheme,
     required this.onTap,
     required this.onLongPress,
   });
 
   final List<Book> books;
   final int rowIndex;
+  final String woodTheme;
   final void Function(Book) onTap;
   final void Function(Book) onLongPress;
 
@@ -74,6 +92,17 @@ class _ShelfRow extends StatelessWidget {
         child: Stack(
           alignment: Alignment.bottomCenter,
           children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 22,
+              height: 150,
+              child: Image.asset(
+                'assets/shelf/wood_${woodTheme}1.png',
+                fit: BoxFit.fill,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
             Positioned(
               left: 0,
               right: 0,
