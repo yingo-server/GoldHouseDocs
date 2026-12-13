@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 
 import '../disk/book_store.dart';
+import '../disk/debug_log.dart';
 import 'legacy_tls_stub.dart' if (dart.library.io) 'legacy_tls_io.dart';
 import 'signer.dart';
 
@@ -58,12 +59,15 @@ class NetClient {
           '${res.statusCode} ${res.requestOptions.method} ${res.requestOptions.uri} '
           '<- ${body.length}B ${_snippet(body)}',
         );
+        await debugLog('[net] ${res.statusCode} ${res.requestOptions.method} '
+            '${res.requestOptions.uri} <- ${body.length}B ${_snippet(body)}');
         handler.next(res);
       },
       onError: (e, handler) async {
         await _store.appendNetLog(
           'ERR ${e.requestOptions.method} ${e.requestOptions.uri} :: ${e.message}',
         );
+        await debugLog('[net-err] ${e.requestOptions.method} ${e.requestOptions.uri} :: ${e.message}');
         handler.next(e);
       },
     ));

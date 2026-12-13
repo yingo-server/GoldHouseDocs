@@ -7,6 +7,7 @@ import '../background/sync_service.dart';
 import '../core/disk/book_store.dart';
 import '../core/disk/store_factory.dart';
 import '../core/net/fanqie_api.dart';
+import '../core/disk/debug_log.dart';
 import '../core/net/device_pool.dart';
 import '../core/net/fanqie_signer.dart';
 import '../core/net/net_client.dart';
@@ -40,7 +41,7 @@ class AppInit {
   Future<void> boot() async {
     void log(String s) {
       bootLog.add(s);
-      if (kDebugMode) debugPrint('[init] $s');
+      debugLog('[init] $s');
     }
 
     // 1) 权限网关（全平台分支）
@@ -57,6 +58,7 @@ class AppInit {
     devices = DevicePool(store, net);
     await devices.ensure();
     net.signer = FanqieSigner(devices);
+    log('devices: id=' + devices.deviceId + ' iid=' + devices.installId);
     log('net: legacyTls=${net.allowLegacyTls} ua=${net.userAgent.split(' ').first}');
 
     // 4) API

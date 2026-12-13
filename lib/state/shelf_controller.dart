@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/disk/book_store.dart';
+import '../core/disk/debug_log.dart';
 import '../core/net/fanqie_api.dart';
 import '../models/book.dart';
 
@@ -109,7 +110,9 @@ class ShelfController extends ChangeNotifier {
     _lastError = null;
     notifyListeners();
     try {
+      await debugLog('[shelf] login uid=$tomatoId start');
       final list = await _api.authorShelf(tomatoId);
+      await debugLog('[shelf] uid=$tomatoId -> ${list.length} books');
       if (list.isEmpty) {
         _lastError = '未取到书架：签名未接入或该作者无作品';
       } else {

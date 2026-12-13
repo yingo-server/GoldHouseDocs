@@ -33,7 +33,7 @@ Future<void> showLoginDialog(BuildContext context, ShelfController shelf) {
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: const InputDecoration(
                     labelText: 'UID',
-                    hintText: '纯数字，例如 2165407966301368',
+                    hintText: '纯数字，16–19 位（在番茄「关于」页狂点版本号获取）',
                     helperText: '番茄 App → 我的 → 设置 → 关于 → 连续点击版本号',
                   ),
                   onSubmitted: (_) {},

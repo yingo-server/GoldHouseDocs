@@ -11,8 +11,9 @@ class FanqieSigner implements Signer {
   final DevicePool pool;
   final SignManager _manager;
 
+  // 注册阶段 deviceId/installId 为空也要签名：番茄的 device_register 自身校验签名
   @override
-  bool get active => pool.ready;
+  bool get active => true;
 
   @override
   Map<String, String> sign({
@@ -21,7 +22,6 @@ class FanqieSigner implements Signer {
     required Map<String, String> query,
     String? body,
   }) {
-    if (!pool.ready) return const {};
     final canonical = query.entries
         .map((e) => '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}')
         .join('&');
