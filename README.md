@@ -21,3 +21,10 @@ lib/fanqie/     ← 待实现：sign / device / endpoints 三层
 
 签名与端点的权威参考（Rust）：`fanqie-pure-reader/rust/src/{sign,endpoints,device,upstream}`，
 56 个端点 + 完整签名栈 + 测试向量（`rust/testdata/vectors.json` 为独立参考实现的黄金向量）。
+
+
+## 许可证
+
+本项目采用 [GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）。
+
+仓库现仅保留 `scripts/` 与 `docs/`。
