@@ -20,7 +20,7 @@ docs/
 scripts/
   fqsign.py           签名实现（x-argus / x-ladon / x-khronos / x-ss-req-ticket）
   fqclient.py         设备注册、请求封装、正文解密
-  api/                按端点拆分的调用脚本（01–52），00_run_all.py 可批量跑
+  api/                按端点拆分的调用脚本（01–48），00_run_all.py 可批量跑
   out/                脚本输出目录
   README.md           脚本用法
 ```
