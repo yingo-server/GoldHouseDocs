@@ -13,7 +13,8 @@ Path: /reading/ugc/novel_comment/item/v2/
 来源:
   - docs/endpoints/s1-upload/011-https-api5-normal-sinfonlinea-fqnovel-com-reading-ugc-no.md
 返回:
-  data.comment[]：comment_id/text/digg_count/reply_count/user_info/reply_list
+  data.comment[]：comment_id/text/digg_count/reply_count/user_info{...}/detail_reply_list[]（楼中楼预览；**没有 reply_list 字段**）
+  另有 comment_cnt/has_more/next_offset/user_comment/novel_topics 等；42 个键详见 docs/API.md §2.1
 
 用法: python3 scripts/endpoints/011_get_fqnovel_reading_ugc_novel_comment_item_v2.py   （--set k=v 追加 query；--body JSON 覆盖请求体）"""
 from __future__ import annotations

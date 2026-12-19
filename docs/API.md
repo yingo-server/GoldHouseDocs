@@ -89,7 +89,94 @@ CM():
 - `comment_source` 参与 handler 选择：楼中楼 `reply/list` 需 `comment_source=5`。
 - `x-gorgon/x-helios/x-medusa` 当前 56 端点**都不需要**（不带也 200）。
 
-## 2. 端点到脚本索引
+### 1.6 公共默认参数（`fqclient.base724()` / `fqsign.BASE_724`，26 项）
+
+签名型端点默认都会带这套参数（再加 `iid`/`device_id`）：
+
+```text
+aid=1967 ac=wifi app_name=novelapp channel=xiaomi_1967_64 compliance_status=0
+device_brand=Redmi device_platform=android device_type=25053RT47C dpi=520
+dragon_device_type=phone host_abi=arm64-v8a is_android_pad_screen=0 language=zh
+manifest_version_code=72432 need_personal_recommend=1 os=android os_api=36 os_version=16
+player_so_load=1 pv_player=72432 resolution=1280*2620
+rom_version=miui_V816_OS3.0.9.0.WOLCNXM ssmix=a update_version_code=72432
+version_code=72432 version_name=7.2.4.32
+```
+
+正文 mget（`/novelfm/playerapi/full/mget/v1/`）用另一套 **aid=3040** 参数：
+
+```text
+aid=3040 app_name=novelapp channel=0 device_platform=android device_type=UGFFI55
+os_version=0 version_code=58932 version_name=5.8.9.32
+```
+
+## 2. 评论 / 段评数据结构（实测）
+
+`GET /reading/ugc/novel_comment/{book|item}/v2/` 成功响应：
+
+```json
+{
+  "code": 0, "message": "SUCCESS",
+  "data": {
+    "comment": [ { ...评论对象... } ],
+    "comment_cnt": 69690,     // 总数
+    "has_more": true, "next_offset": 20,
+    "user_comment": null, "score_cnt": ..., "novel_topics": [...] ...
+  }
+}
+```
+
+### 2.1 评论对象字段（v2，实测 42 个键）
+
+| 字段 | 说明 |
+|---|---|
+| `comment_id` | 评论 id（字符串） |
+| `text` | 评论正文 |
+| `create_timestamp` | 秒级时间戳（×1000 → 毫秒） |
+| `digg_count` | 点赞数 |
+| `reply_count` | 回复数 |
+| `user_info.user_id` / `user_name` / `user_avatar` | 作者（`is_author` 是否作者、`is_vip`/`is_official_cert`/`has_medal` 徽章相关） |
+| `detail_reply_list[]` | 楼中楼预览（**不是** `reply_list`！） |
+| `reply_outshow_count` / `reply_outshow_row` | 楼中楼展示数与行数 |
+| `group_id` / `book_id` / `item_id` | 所属书 / 章节 |
+| `comment_type` / `status` / `level` / `score` | 类型/状态/等级/评分 |
+| `user_digg` / `has_author_digg` / `disagree_count` | 是否已赞/作者赞/踩 |
+| `comment_schema` / `cell_url` / `can_share` / `can_user_del` / `can_other_user_del` | 操作与跳转 |
+| `addition_comment` / `content_type` / `from_douban` / `select_status` | 附加 |
+| `read_duration` / `listen_duration` / `num_lines` / `dislike_reason_list` | 其他 |
+
+`detail_reply_list[]` 对象字段（24 键）：`reply_id`、`reply_to_comment_id`、`reply_to_reply_id`、
+`text`、`create_timestamp`、`digg_count`、`disagree_count`、`reply_cnt`、`group_id`、`item_id`、`book_id`、
+`user_info{user_name,user_avatar,...}`、`comment_type`、`status`、`level`、`user_digg`、`has_author_digg` 等。
+
+### 2.2 段评计数（`POST /novel/commentapi/idea/list/{item_id}/v1/`，061）
+
+```text
+data.data: { "<段号>": { count, hot, user_count, is_author_comment, bubble_data{...}, infos[] } }
+```
+
+### 2.3 楼中楼（`POST /novel/commentapi/reply/list/{comment_id}/v1/`，062）
+
+```text
+data.comment: { comment_id, common{ comment_type, content{text}, create_timestamp, group_id, user_info{...} },
+              expand{book_id, ...}, stat{digg_count, reply_count, ...}, reply_list[] }
+```
+
+### 2.4 与「自家网关 /api/comments」的字段映射
+
+| 网关字段（Legado 规则用） | 上游 v2 字段 |
+|---|---|
+| `id` | `comment_id` |
+| `content` | `text` |
+| `time`（ms） | `create_timestamp × 1000` |
+| `likes` | `digg_count` |
+| `replyCount` | `reply_count` |
+| `user.{id,name,avatar}` | `user_info.{user_id,user_name,user_avatar}` |
+| `badges` | `user_info.{is_author,is_vip,is_official_cert,has_medal}` |
+| `replies` | `detail_reply_list[]` |
+| `contentJson` | `{"text":text,"time":"YYYY-MM-DD HH:MM","likeCount":digg_count,"replyCount":reply_count}` |
+
+## 3. 端点到脚本索引
 
 | # | 方法 | Host | Path | 脚本 | 实测 |
 |---|---|---|---|---|---|
@@ -150,7 +237,7 @@ CM():
 | 091 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/bookshelf/topping/get/v1/` | [091_get_fqnovel_reading_bookapi_bookshelf_topping_get_v1.py](../../scripts/endpoints/091_get_fqnovel_reading_bookapi_bookshelf_topping_get_v1.py) | ✅ 实测通过 code=0，56B（2026-12-19 实跑） |
 | 092 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/bookshelf/tab/v1/` | [092_get_fqnovel_reading_bookapi_bookshelf_tab_v1.py](../../scripts/endpoints/092_get_fqnovel_reading_bookapi_bookshelf_tab_v1.py) | ✅ 实测通过 code=0，319B（2026-12-19 实跑） |
 
-## 3. 逐端点详情
+## 4. 逐端点详情
 
 ### 001. GET /api/novel/channel/homepage/search/search/v1/
 
@@ -167,6 +254,37 @@ CM():
   aid=1967
   ```
 
+- **返回**: (data.ret_data[])：book_id、title、author、abstract、thumb_url、score、category、creation_status、genre、add_bookshelf_count
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "exactly_match": "bool",
+   "has_more": "bool",
+   "offset": "int",
+   "ret_data": [
+    {
+     "abstract": "str",
+     "add_bookshelf_count": "str",
+     "audio_thumb_uri": "str",
+     "author": "str",
+     "book_id": "str",
+     "category": "str",
+     "creation_status": "str",
+     "genre": "str",
+     "item_schema_url": "str",
+     "page_url": "str",
+     "score": "str",
+     "thumb_url": "str",
+     "title": "str",
+     "toutiao_click_rate": "str"
+    }
+   ],
+   "search_id": "str"
+  }
+  ```
+
+- **备注**: 签名/特殊头：免签名；必须 curl_cffi impersonate="chrome"（TLS 指纹）；Cookie 带 install_id。
 
 ### 002. GET /reading/bookapi/directory/all_items/v
 
@@ -185,6 +303,138 @@ CM():
   ug_lock_mode=0
   ```
 
+- **返回**: (data.item_data_list[])：item_id、title、volume 等；另含 data.book_info（书名/作者/分类/字数）。
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "additional_item_data_list": "NoneType",
+   "update_notice_list": [],
+   "book_info": {
+    "will_keep_update_days": "str",
+    "first_chapter_title": "str",
+    "novel_text_type": "str",
+    "base_price": "str",
+    "poster_id": "str",
+    "tags": "str",
+    "cot_value_crc": "str",
+    "add_shelf_count_14d": "str",
+    "listen_count": "str",
+    "sub_genre": "str",
+    "first_pass_item": "str",
+    "latest_read_time": "str",
+    "published_date": "str",
+    "all_bookshelf_count": "str",
+    "sub_abstract": "str",
+    "read_dcnt_30d": "str",
+    "tts_distribution": "str",
+    "sale_type": "str",
+    "recommend_auditor_status": "str",
+    "content_source": "str",
+    "origin_app_level_date": "str",
+    "genre": "str",
+    "genre_type": "str",
+    "third_partern_url": "str",
+    "first_online_time": "str",
+    "category_v2": "str",
+    "duration": "str",
+    "original_author_ids": [
+     "int"
+    ],
+    "tts_status": "str",
+    "persona": "str",
+    "has_extra_chapter": "str",
+    "word_number": "str",
+    "related_audio_book_id": "str",
+    "is_new": "str",
+    "is_platform_ongoing": "bool",
+    "author_info": {
+     "user_id": "str",
+     "user_type": "int",
+     "user_name": "str",
+     "user_avatar": "str",
+     "is_author": "bool",
+     "gender": "int",
+     "description": "str",
+     "is_vip": "bool",
+     "is_official_cert": "bool",
+     "has_medal": "bool",
+     "relation_type": "int",
+     "can_follow": "bool",
+     "is_cancelled": "bool",
+     "fans_schema": "str",
+     "follow_schema": "str",
+     "encode_user_id": "str",
+     "ugc_read_book_count": "int",
+     "profile_gender": "int",
+     "expand_user_avatar": "str"
+    },
+    "read_cnt_fallback_threshold": "str",
+    "origin_strategy": "str",
+    "origin_app_level": "str",
+    "flight_user_selected": "str",
+    "vip_book": "str",
+    "muye_editor_category": "str",
+    "discount_custom_total_price": "str",
+    "last_publish_time": "str",
+    "length_type": "str",
+    "avatar_url": "str",
+    "author_id": "str",
+    "tts_rec_block": "str",
+    "sale_status": "str",
+    "book_short_name": "str",
+    "product_id": "str",
+    "last_chapter_group_id": "str",
+    "sign_apply_time": "str",
+    "book_type": "str",
+    "is_ebook": "str",
+    "read_cnt_fallback_text": "str",
+    "related_audio_bookids": "str",
+    "remove_type": "str",
+    "copyright_info": "str",
+    "origin_chapter_ad_status": "str"
+   },
+   "catalog_data": [
+    {
+     "catalog_id": "str",
+     "catalog_title": "str",
+     "item_id": "str"
+    }
+   ],
+   "item_data_list": [
+    {
+     "item_id": "str",
+     "version": "str",
+     "content_md5": "str",
+     "first_pass_time": "int",
+     "title": "str",
+     "volume_name": "str",
+     "chapter_type": "str",
+     "chapter_word_number": "int",
+     "is_review": "bool"
+    }
+   ],
+   "origin_chapter_ad_status": "int",
+   "disable_author_ad": "bool",
+   "field_cache_status": {
+    "item_data_list": {
+     "hit": "bool",
+     "md5": "str"
+    },
+    "catalog_data": {
+     "hit": "bool",
+     "md5": "str"
+    },
+    "book_info": {
+     "hit": "bool",
+     "md5": "str"
+    }
+   },
+   "item_list": []
+  }
+  ```
+
+- **备注**: 签名/特殊头：需签名桥；含"全量 DEVICE"参数；TLS 指纹用 curl_cffi 模拟 Chrome。
 
 ### 003. GET /api/reader/directory/detail
 
@@ -199,6 +449,24 @@ CM():
   bookId=7143038691944959011
   ```
 
+- **返回**: chapterListWithVolume
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "allItemIds": [
+    "str"
+   ],
+   "volumeNameList": [
+    "str"
+   ],
+   "chapterListWithVolume": [
+    "list"
+   ]
+  }
+  ```
+
+- **备注**: 签名/特殊头：web 域目录/章节接口 Referer https://fanqienovel.com/ 必须；TLS 指纹模拟 Chrome。
 
 ### 004. GET /reading/bookapi/detail/v2/
 
@@ -213,6 +481,84 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **返回**: 原文未列字段；§11 对应项说明为"书籍详情"
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "published_date": "str",
+   "novel_book_thumb_type": "str",
+   "product_id": "str",
+   "gift_permission": "str",
+   "genre": "str",
+   "read_cnt_text": "str",
+   "discount_custom_total_price": "str",
+   "origin_chapter_ad_status": "str",
+   "cover_primary_color": "str",
+   "book_flight_alias_thumb": "str",
+   "first_pass_item": "str",
+   "recommend_auditor_status": "str",
+   "related_bookids": "str",
+   "pure_category_tags": "str",
+   "poster_background_url": "str",
+   "color_dominate": "str",
+   "is_platform_ongoing": "bool",
+   "top_book_award": "str",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
+    }
+   },
+   "content_chapter_number": "str",
+   "type": "str",
+   "risk_rate": "str",
+   "keep_publish_days": "str",
+   "read_dcnt_30d": "str",
+   "listen_progress": "str",
+   "first_chapter_item_id": "str",
+   "update_status": "str",
+   "last_chapter_group_id": "str",
+   "media_id": "str",
+   "book_flight_version_id": "str",
+   "read_count": "str",
+   "sub_genre": "str",
+   "tones": "str",
+   "base_price": "str",
+   "will_keep_update_days": "str",
+   "add_bookshelf_count": "str",
+   "source": "str",
+   "book_type": "str",
+   "custom_total_price": "str",
+   "author_modify_chapter_switch": "str",
+   "add_shelf_count_14d": "str",
+   "is_new": "str",
+   "color_most_popular": "str",
+   "has_extra_chapter": "str",
+   "first_online_time": "str",
+   "ownership_type": "str",
+   "content_source": "str",
+   "title_page_tags": "NoneType",
+   "benefit_time": "str",
+   "score": "str",
+   "reader_uv_sum_daily": "str",
+   "read_count_all": "str",
+   "exposed_hot_value": "str",
+   "flight_user_selected": "str",
+   "read_cnt_fall_back_threshold": "str",
+   "all_bookshelf_count": "str",
+   "tags": "str",
+   "remove_type": "str",
+   "tts_rec_block": "str",
+   "book_search_visible": "str"
+  }
+  ```
+
+- **备注**: 签名/特殊头：需签名桥（6 件套签名，TLS 模拟 Chrome）
 
 ### 007. GET /reading/bookapi/bookmall/homepage/v2/
 
@@ -228,6 +574,127 @@ CM():
   device_platform=android
   ```
 
+- **返回**: (data[])：12 个模块（推荐/排行榜/猜你喜欢/分类推书），cell 含 cell_id、cell_name、书籍列表
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  [
+   {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_url": "str",
+    "main_index": "int",
+    "cell_id_str": "str",
+    "cell_data": [
+     {
+      "cell_id": "int",
+      "show_type": "int",
+      "cell_name": "str",
+      "cell_operation_type": "int",
+      "use_recommend": "bool",
+      "cell_url": "str",
+      "cell_alias": "str",
+      "book_data": [
+       {
+        "abstract": "str",
+        "author": "str",
+        "book_id": "str",
+        "book_name": "str",
+        "category": "str",
+        "copyright_info": "str",
+        "create_time": "str",
+        "creation_status": "str",
+        "first_chapter_item_id": "str",
+        "genre": "str",
+        "platform": "str",
+        "read_count": "str",
+        "recommend_group_id": "str",
+        "recommend_info": "str",
+        "source": "str",
+        "tags": "str",
+        "thumb_url": "str",
+        "total_price": "str",
+        "type": "str",
+        "tts_status": "str",
+        "genre_type": "str",
+        "word_number": "str",
+        "score": "str",
+        "rank_score": "str",
+        "exclusive": "str",
+        "role": "str",
+        "category_schema": "str",
+        "tomato_book_status": "str",
+        "related_audio_bookids": "str",
+        "book_type": "str",
+        "gender": "str",
+        "is_ebook": "str",
+        "listen_count": "str",
+        "sub_info": "str",
+        "last_publish_time": "str",
+        "authorize_type": "str",
+        "media_id": "str",
+        "original_book_name": "str",
+        "length_type": "str",
+        "op_tag": "str",
+        "keep_publish_days": "str",
+        "thumb_uri": "str",
+        "horiz_thumb_url": "str",
+        "audio_thumb_uri": "str",
+        "data_rate": "str",
+        "all_bookshelf_count": "str",
+        "pure_category_tags": "str",
+        "visibility_info": "str",
+        "is_laobai": "str",
+        "original_author_ids": [
+         "int"
+        ],
+        "show_vip_tag": "NoneType",
+        "color_dominate": "str",
+        "read_count_all": "str",
+        "shelf_cnt_history": "str",
+        "long_press_action": {
+         "type": "int"
+        },
+        "first_online_time": "str",
+        "category_v2_map": {
+         "877": "bool",
+         "36": "bool",
+         "85": "bool",
+         "246": "bool",
+         "5": "bool",
+         "523": "bool"
+        },
+        "original_author_infos": [
+         {
+          "AuthorId": "int",
+          "AuthorName": "str"
+         }
+        ],
+        "reading_gift_permission": "str",
+        "product_id": "str"
+       }
+      ],
+      "category_tag_ids": "NoneType",
+      "ai_search_placeholder": "NoneType",
+      "push_start_info": "NoneType",
+      "book_hot_content_data": "NoneType"
+     }
+    ],
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "show_heat_info": "bool",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   }
+  ]
+  ```
+
+- **备注**: 签名/特殊头：免签名；TLS 模拟 Chrome
 
 ### 008. GET /reading/bookapi/bookmall/tab/v2/
 
@@ -238,6 +705,268 @@ CM():
 - **实测**: ✅ 实测通过 code=0，670970B（2026-12-20 实跑；改签名）
 - **Query 参数**: 无
 
+- **返回**: 原文仅注"（tab 结构）"
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "tab_index": "int",
+   "tab_item": [
+    {
+     "tab_type": "int",
+     "client_tab_type": "int",
+     "title": "str",
+     "cell_data": [
+      {
+       "cell_id": "int",
+       "show_type": "int",
+       "cell_name": "str",
+       "cell_operation_type": "int",
+       "use_recommend": "bool",
+       "cell_abstract": "str",
+       "cell_url": "str",
+       "cell_alias": "str",
+       "cell_id_str": "str",
+       "cell_data": [
+        {
+         "cell_id": "int",
+         "show_type": "int",
+         "cell_name": "str",
+         "cell_operation_type": "int",
+         "use_recommend": "bool",
+         "book_data": [
+          "..."
+         ],
+         "category_tag_ids": "NoneType",
+         "group_id_type": "int",
+         "cell_long_press_action": "...",
+         "cell_item_source_info": "...",
+         "common_report_params": "...",
+         "ai_search_placeholder": "NoneType",
+         "push_start_info": "NoneType",
+         "book_hot_content_data": "NoneType"
+        }
+       ],
+       "algo": "int",
+       "cell_operation_type_text": "str",
+       "more_button_position": "int",
+       "category_tag_ids": "NoneType",
+       "rank_with_category_data": {
+        "rank_algo_list": [
+         "..."
+        ],
+        "category_list": [
+         "..."
+        ],
+        "first_show": "bool",
+        "local_category_list": [],
+        "sub_info_list": [
+         "..."
+        ]
+       },
+       "style": {
+        "cover_size": "int",
+        "interval_type": "int",
+        "use_wide_item_space": "bool",
+        "use_new_booklist_style": "bool",
+        "with_favorite_button": "bool",
+        "show_more_book_abstract": "bool",
+        "candidate_postion": "int",
+        "jump_to_page": "int",
+        "topic_square_with_book": "bool",
+        "use_aweme_sdk": "bool",
+        "use_new_one_to_one_point_four_ratio_style": "bool",
+        "hide_tab_selector": "bool",
+        "rank_list_3line_style": "int",
+        "audio_both_jump_player": "bool",
+        "show_username": "bool",
+        "use_selector_v2": "bool",
+        "rank_list_page_style": "...",
+        "rank_list_outside_style": "...",
+        "rank_sub_info_use_cell_alias": "bool"
+       },
+       "square_pic_style": "int",
+       "show_heat_info": "bool",
+       "cell_exchange_text": "str",
+       "cell_item_source_info": {
+        "source_to_item_cnt": "...",
+        "bookmall_result_status": "int",
+        "new_source_to_item_cnt": "..."
+       },
+       "ai_search_placeholder": "NoneType",
+       "push_start_info": "NoneType",
+       "book_hot_content_data": "NoneType"
+      }
+     ],
+     "bottom_unlimited": "bool",
+     "bookstore_id": "int",
+     "session_id": "str",
+     "next_offset": "int",
+     "has_more": "bool",
+     "client_template": "int",
+     "version_tag": "str",
+     "static_configs": {
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "short_story_item_v01": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum_v3": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "single_audio_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum": {
+       "ConfigValue": "str"
+      },
+      "rec_book_topic_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_book_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v2": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "short_story_pugc_video_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_video_post_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_chapter_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.5": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_2": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "search_ai_card_v695_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "publish_chapter_card": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      }
+     },
+     "biz_config_ctx_infos": "str",
+     "nps_insert_rank": {
+      "1": "int",
+      "3": "int",
+      "2": "int",
+      "4": "int"
+     }
+    }
+   ],
+   "order_data": {
+    "enable_self_sort": "bool"
+   },
+   "cold_start_info": {
+    "cold_start_attributes_user_tag": [
+     "str"
+    ],
+    "book_id": "str",
+    "start_type": "str",
+    "operation": "str",
+    "kol_words_info": "str",
+    "cold_start_strategy": "str"
+   }
+  }
+  ```
+
 
 ### 009. GET /reading/bookapi/category/list/v2/
 
@@ -247,6 +976,18 @@ CM():
 - **脚本**: `scripts/endpoints/009_get_fqnovel_reading_bookapi_category_list_v2.py`
 - **实测**: ✅ 实测通过 code=0，443B（2026-12-20 实跑；改签名）
 - **Query 参数**: 无
+
+- **返回**: 原文仅注"（分类列表）"
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  [
+   {
+    "id": "int",
+    "name": "str"
+   }
+  ]
+  ```
 
 
 ### 010. GET /reading/ugc/novel_comment/book/v2/
@@ -263,6 +1004,191 @@ CM():
   aid=1967
   offset=0
   count=20
+  ```
+
+- **返回**: data.comment[]：comment_id/text/digg_count/reply_count/user_info{...}/detail_reply_list[]（楼中楼预览；**没有 reply_list 字段**） 另有 comment_cnt/has_more/next_offset/user_comment/novel_topics 等；42 个键详见 docs/API.md §2.1
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "user_comment": "NoneType",
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "mark_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "owner_type": "int",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "score": "str",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "NoneType",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "content_type": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "detail_reply_list": [
+      {
+       "reply_id": "str",
+       "reply_to_comment_id": "str",
+       "group_id": "str",
+       "text": "str",
+       "create_timestamp": "int",
+       "user_info": {
+        "user_id": "str",
+        "user_type": "int",
+        "user_name": "str",
+        "user_avatar": "str",
+        "is_author": "bool",
+        "gender": "int",
+        "description": "str",
+        "is_vip": "bool",
+        "is_official_cert": "bool",
+        "has_medal": "bool",
+        "relation_type": "int",
+        "can_follow": "bool",
+        "is_cancelled": "bool",
+        "fans_schema": "str",
+        "follow_schema": "str",
+        "encode_user_id": "str",
+        "ugc_read_book_count": "int",
+        "profile_gender": "int",
+        "expand_user_avatar": "str",
+        "is_pub_vip": "bool",
+        "is_story_vip": "bool",
+        "is_adFree_vip": "bool",
+        "profile_cover_url": "str",
+        "profile_cover_url_color": "str"
+       },
+       "reply_to_reply_id": "str",
+       "digg_count": "int",
+       "user_digg": "bool",
+       "has_author_digg": "bool",
+       "reply_cnt": "int",
+       "can_user_del": "bool",
+       "book_id": "str",
+       "creator_id": "str",
+       "status": "int",
+       "service_id": "int",
+       "level": "int",
+       "item_id": "NoneType",
+       "comment_type": "int",
+       "dislike_reason_list": [
+        "str"
+       ],
+       "can_other_user_del": "bool",
+       "disagree_count": "NoneType",
+       "user_disagree": "NoneType"
+      }
+     ],
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "score_cnt": "int",
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "novel_topics": [],
+   "next_page_type": "int",
+   "context": "str",
+   "style": "int",
+   "filter_count": "int",
+   "session_id": "str",
+   "highlight_tags": "NoneType",
+   "show_style": "NoneType",
+   "book_name_limit_width": "NoneType",
+   "book_info": {
+    "abstract": "str",
+    "author": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "category": "str",
+    "creation_status": "str",
+    "first_chapter_item_id": "str",
+    "genre": "str",
+    "platform": "str",
+    "read_count": "str",
+    "serial_count": "str",
+    "tags": "str",
+    "thumb_url": "str",
+    "genre_type": "str",
+    "word_number": "str",
+    "score": "str",
+    "category_schema": "str",
+    "tomato_book_status": "str",
+    "book_type": "str",
+    "author_id": "str",
+    "authorize_type": "str",
+    "media_id": "str",
+    "avatar_url": "str",
+    "audio_thumb_uri": "str",
+    "pure_category_tags": "str",
+    "visibility_info": "str",
+    "show_vip_tag": "NoneType",
+    "color_dominate": "str",
+    "book_short_name": "str",
+    "top_right_icon": "NoneType",
+    "sub_title_extra_list": "NoneType",
+    "read_cnt_text": "str"
+   },
+   "second_highlight_tags": "NoneType",
+   "ignore_reader_info": "NoneType"
+  }
   ```
 
 
@@ -283,6 +1209,159 @@ CM():
   count=20
   ```
 
+- **返回**: data.comment[]：comment_id/text/digg_count/reply_count/user_info{...}/detail_reply_list[]（楼中楼预览；**没有 reply_list 字段**） 另有 comment_cnt/has_more/next_offset/user_comment/novel_topics 等；42 个键详见 docs/API.md §2.1
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "book_info": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "creation_status": "str",
+      "first_chapter_item_id": "str",
+      "genre": "str",
+      "platform": "str",
+      "read_count": "str",
+      "serial_count": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "genre_type": "str",
+      "word_number": "str",
+      "score": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "author_id": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "avatar_url": "str",
+      "audio_thumb_uri": "str",
+      "pure_category_tags": "str",
+      "visibility_info": "str",
+      "show_vip_tag": "NoneType",
+      "color_dominate": "str",
+      "book_short_name": "str",
+      "top_right_icon": "NoneType",
+      "sub_title_extra_list": "NoneType",
+      "read_cnt_text": "str"
+     },
+     "item_info": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "creation_status": "str",
+      "item_id": "str",
+      "next_group_id": "str",
+      "thumb_url": "str",
+      "title": "str",
+      "word_number": "str",
+      "version": "str",
+      "real_chapter_order": "str",
+      "genre_type": "str",
+      "item_status": "str"
+     },
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "int",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "app_id": "int",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "tips": "str",
+   "tip_color": "str",
+   "novel_topics": [
+    {
+     "topic_id": "str",
+     "title": "str",
+     "topic_schema": "str",
+     "user_info": {
+      "user_id": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "profile_gender": "int"
+     },
+     "topic_type_str": "str",
+     "has_follow": "NoneType",
+     "highlight_tags": "NoneType"
+    }
+   ],
+   "show_comment_cnt": "int",
+   "next_page_type": "int",
+   "short_tips": "str",
+   "filter_count": "int",
+   "mixed_data_cnt": "int"
+  }
+  ```
+
 
 ### 022. GET /reading/bookapi/search/hot-search/v2/
 
@@ -293,6 +1372,21 @@ CM():
 - **实测**: ✅ 实测通过 code=0，986B（2026-12-20 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  [
+   {
+    "data": "str",
+    "tag_title": "str",
+    "tag_type": "int",
+    "is_hot": "int",
+    "tag_id": "str"
+   }
+  ]
+  ```
+
+- **备注**: 签名：需签名桥（核心结论表：search/hot-search ❌ 网关拦截 / ✅ 签名桥） 说明：热搜
 
 ### 023. GET /reading/bookapi/search/suggest/v2/
 
@@ -303,6 +1397,65 @@ CM():
 - **实测**: ✅ 实测通过 code=0，8679B（2026-12-20 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "query_key": "str",
+   "query_result": [
+    "str"
+   ],
+   "suggest_result": "NoneType",
+   "query_result_v2": [
+    {
+     "name": "str",
+     "keyword": "str",
+     "word_type": "int",
+     "pic_url": "str",
+     "schema_url": "str",
+     "search_high_light": {
+      "text": "str",
+      "rich_text": "str",
+      "high_light_position": [
+       "list"
+      ]
+     },
+     "tag": [
+      "str"
+     ],
+     "show_type": "int",
+     "search_source_id": "str",
+     "display_words": [
+      "str"
+     ],
+     "display_high_light": [
+      {
+       "text": "str",
+       "rich_text": "str",
+       "high_light_position": [
+        "list"
+       ]
+      }
+     ],
+     "recall_type": "str",
+     "extra_info": "str",
+     "word_type_str": "str",
+     "style_tag": [
+      {
+       "text": "str",
+       "sug_style_tag_enum": "int"
+      }
+     ],
+     "need_preload": "bool",
+     "preload_priority": "int"
+    }
+   ],
+   "use_rich": "bool",
+   "client_ab": "str"
+  }
+  ```
+
+- **备注**: 签名：需签名桥 说明：搜索建议
 
 ### 024. GET /reading/bookapi/bookshelf/list/v2/
 
@@ -313,6 +1466,18 @@ CM():
 - **实测**: ✅ 实测通过 code=0，122B（2026-12-20 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "is_all": "bool",
+   "server_time": "int",
+   "limit": "int",
+   "fold_except_recent_n_days": "int"
+  }
+  ```
+
+- **备注**: 签名：需签名桥（核心结论表：bookshelf/list ❌ 网关拦截 / ✅ 签名桥） 说明：书架列表（需登录态；需要登录态的接口返回 USER_NOT_LOGIN（code 101108））
 
 ### 030. GET /reading/bookapi/audio/detail/
 
@@ -328,6 +1493,74 @@ CM():
   version=v3
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "data_rate": "str",
+   "read_dcnt_30d": "str",
+   "free_status": "str",
+   "tts_distribution": "str",
+   "inset_agreement_type": "str",
+   "extra_word_number": "str",
+   "discount_price": "str",
+   "leto_info_map": "str",
+   "in_bookshelf": "str",
+   "abstract": "str",
+   "thumb_confirm_status": "str",
+   "origin_chapter_ad_status": "str",
+   "ug_launchable_appid_list": "str",
+   "slave_media_id": "str",
+   "pure_category_tags": "str",
+   "discount_custom_total_price": "str",
+   "media_book_first_recommend_time": "str",
+   "update_stop": "str",
+   "last_chapter_group_id": "str",
+   "score": "str",
+   "publisher": "str",
+   "category_schema": "str",
+   "book_short_name": "str",
+   "category_v2": "str",
+   "novel_book_thumb_type": "str",
+   "add_bookshelf_count": "str",
+   "update_status": "str",
+   "first_searchable_time": "str",
+   "read_cnt_fall_back_threshold": "str",
+   "modified_gift_word": "str",
+   "reputation_audit_status": "str",
+   "audio_thumb_url_hd": "str",
+   "real_exclusive": "str",
+   "isbn": "str",
+   "praise_support_permission": "str",
+   "origin_app_level_date": "str",
+   "author": "str",
+   "third_read_history": "str",
+   "read_page_progress": "str",
+   "sub_title": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "sale_status": "str",
+   "custom_total_price": "str",
+   "major_coldstart": "str",
+   "first_chapter_title": "str",
+   "last_publish_time": "str",
+   "word_number": "str",
+   "mp_gender": "str",
+   "modified_reputation_book_name": "str",
+   "exposed_hot_value": "str",
+   "remove_type": "str",
+   "color_most_popular": "str",
+   "flight_flag": "str",
+   "is_laobai": "str",
+   "recommend_count_level": "str",
+   "press": "str",
+   "thumb_url": "str",
+   "genre": "str",
+   "region_visibility_info": "str",
+   "recommend_auditor_status": "str"
+  }
+  ```
+
+- **备注**: 签名：需签名桥 说明：听书族
 
 ### 032. GET /reading/bookapi/audio/toneinfo/
 
@@ -342,6 +1575,120 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "relate_novel_bookid": "int",
+   "req_book_genre_type": "int",
+   "tts_tones": [
+    {
+     "id": "int",
+     "title": "str",
+     "need_guide": "bool",
+     "is_multi_tone": "bool",
+     "parent_tone_id": "int",
+     "description": "str",
+     "badge": "str",
+     "tone_gender": "int"
+    }
+   ],
+   "audio_tones": [
+    {
+     "abook_id": "int",
+     "title": "str",
+     "icon_url": "str"
+    }
+   ],
+   "novel_book_status": "int",
+   "book_infos": [
+    {
+     "abstract": "str",
+     "author": "str",
+     "book_id": "str",
+     "book_name": "str",
+     "copyright_info": "str",
+     "create_time": "str",
+     "creation_status": "str",
+     "first_chapter_group_id": "str",
+     "first_chapter_item_id": "str",
+     "first_chapter_title": "str",
+     "genre": "str",
+     "last_chapter_group_id": "str",
+     "last_chapter_item_id": "str",
+     "last_chapter_title": "str",
+     "last_chapter_update_time": "str",
+     "latest_read_item_id": "str",
+     "platform": "str",
+     "read_count": "str",
+     "read_progress": "str",
+     "serial_count": "str",
+     "source": "str",
+     "thumb_url": "str",
+     "total_price": "str",
+     "type": "str",
+     "tts_status": "str",
+     "genre_type": "str",
+     "update_status": "str",
+     "word_number": "str",
+     "exclusive": "str",
+     "tomato_book_status": "str",
+     "related_audio_bookids": "str",
+     "book_type": "str",
+     "gender": "str",
+     "is_ebook": "str",
+     "last_publish_time": "str",
+     "authorize_type": "str",
+     "media_id": "str",
+     "original_book_name": "str",
+     "latest_listen_item_id": "str",
+     "length_type": "str",
+     "op_tag": "str",
+     "keep_publish_days": "str",
+     "thumb_uri": "str",
+     "horiz_thumb_url": "str",
+     "use_square_pic": "str",
+     "audio_thumb_uri": "str",
+     "data_rate": "str",
+     "related_comic_bookids": "str",
+     "visibility_info": "str",
+     "show_vip_tag": "NoneType",
+     "color_dominate": "str",
+     "first_online_time": "str",
+     "reading_gift_permission": "str",
+     "product_id": "str",
+     "book_short_name": "str",
+     "platform_book_id": "str",
+     "poster_id": "str",
+     "latest_read_time": "str",
+     "latest_listen_time": "str",
+     "sub_genre": "str"
+    }
+   ],
+   "relate_novel_bookid_str": "str",
+   "recommend_tone": "int",
+   "offline_tts_tones": [
+    {
+     "id": "int",
+     "title": "str",
+     "need_guide": "bool",
+     "description": "str"
+    }
+   ],
+   "ignore_audio_guide": "bool",
+   "tone_decision_info": {
+    "multi_tone_force_tones": "NoneType",
+    "multi_tone_default_tones": "NoneType",
+    "single_tone_force_tones": "NoneType",
+    "single_tone_default_tones": "NoneType",
+    "global_tone_id": "int",
+    "parent_global_tone_id": "int",
+    "force_tones": "NoneType"
+   }
+  }
+  ```
+
+- **备注**: 签名：需签名桥 说明：听书族
 
 ### 033. GET /reading/reader/audio/playinfo/
 
@@ -360,6 +1707,25 @@ CM():
   is_local_book=False
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  [
+   {
+    "main_url": "str",
+    "is_encrypt": "bool",
+    "encryption_key": "str",
+    "backup_url": "str",
+    "item_id": "str",
+    "quality": "int",
+    "video_model": "str",
+    "indate": "int",
+    "vid": "str"
+   }
+  ]
+  ```
+
+- **备注**: 签名：需签名桥 说明：音频播放信息
 
 ### 034. GET /reading/bookapi/bookmall/tab/v
 
@@ -408,6 +1774,268 @@ CM():
   current_volume=0
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "tab_index": "int",
+   "tab_item": [
+    {
+     "tab_type": "int",
+     "client_tab_type": "int",
+     "title": "str",
+     "cell_data": [
+      {
+       "cell_id": "int",
+       "show_type": "int",
+       "cell_name": "str",
+       "cell_operation_type": "int",
+       "use_recommend": "bool",
+       "cell_abstract": "str",
+       "cell_url": "str",
+       "cell_alias": "str",
+       "cell_id_str": "str",
+       "cell_data": [
+        {
+         "cell_id": "int",
+         "show_type": "int",
+         "cell_name": "str",
+         "cell_operation_type": "int",
+         "use_recommend": "bool",
+         "book_data": [
+          "..."
+         ],
+         "category_tag_ids": "NoneType",
+         "group_id_type": "int",
+         "cell_long_press_action": "...",
+         "cell_item_source_info": "...",
+         "common_report_params": "...",
+         "ai_search_placeholder": "NoneType",
+         "push_start_info": "NoneType",
+         "book_hot_content_data": "NoneType"
+        }
+       ],
+       "algo": "int",
+       "cell_operation_type_text": "str",
+       "more_button_position": "int",
+       "category_tag_ids": "NoneType",
+       "rank_with_category_data": {
+        "rank_algo_list": [
+         "..."
+        ],
+        "category_list": [
+         "..."
+        ],
+        "first_show": "bool",
+        "local_category_list": [],
+        "sub_info_list": [
+         "..."
+        ]
+       },
+       "style": {
+        "cover_size": "int",
+        "interval_type": "int",
+        "use_wide_item_space": "bool",
+        "use_new_booklist_style": "bool",
+        "with_favorite_button": "bool",
+        "show_more_book_abstract": "bool",
+        "candidate_postion": "int",
+        "jump_to_page": "int",
+        "topic_square_with_book": "bool",
+        "use_aweme_sdk": "bool",
+        "use_new_one_to_one_point_four_ratio_style": "bool",
+        "hide_tab_selector": "bool",
+        "rank_list_3line_style": "int",
+        "audio_both_jump_player": "bool",
+        "show_username": "bool",
+        "use_selector_v2": "bool",
+        "rank_list_page_style": "...",
+        "rank_list_outside_style": "...",
+        "rank_sub_info_use_cell_alias": "bool"
+       },
+       "square_pic_style": "int",
+       "show_heat_info": "bool",
+       "cell_exchange_text": "str",
+       "cell_item_source_info": {
+        "source_to_item_cnt": "...",
+        "bookmall_result_status": "int",
+        "new_source_to_item_cnt": "..."
+       },
+       "ai_search_placeholder": "NoneType",
+       "push_start_info": "NoneType",
+       "book_hot_content_data": "NoneType"
+      }
+     ],
+     "bottom_unlimited": "bool",
+     "bookstore_id": "int",
+     "session_id": "str",
+     "next_offset": "int",
+     "has_more": "bool",
+     "client_template": "int",
+     "version_tag": "str",
+     "static_configs": {
+      "publish_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.5": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v2": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "ugc_video_post_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_chapter_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "short_story_pugc_video_v01": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "publish_chapter_card": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_2": {
+       "ConfigValue": "str"
+      },
+      "search_ai_card_v695_v1": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "single_audio_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "short_story_item_v01": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum_v3": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
+       "ConfigValue": "str"
+      },
+      "rec_book_topic_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_book_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.2": {
+       "ConfigValue": "str"
+      }
+     },
+     "biz_config_ctx_infos": "str",
+     "nps_insert_rank": {
+      "1": "int",
+      "3": "int",
+      "2": "int",
+      "4": "int"
+     }
+    }
+   ],
+   "order_data": {
+    "enable_self_sort": "bool"
+   },
+   "cold_start_info": {
+    "cold_start_attributes_user_tag": [
+     "str"
+    ],
+    "book_id": "str",
+    "start_type": "str",
+    "operation": "str",
+    "kol_words_info": "str",
+    "cold_start_strategy": "str"
+   }
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/home.rs:123（homepage_recommend，route homepage_recommend）；home.rs:315（同端点，另一条 tab 分支）
 
 ### 035. GET /reading/bookapi/bookmall/cell/change/v
 
@@ -441,6 +2069,311 @@ CM():
   current_name=
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "cell_view": {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_url": "str",
+    "cell_alias": "str",
+    "cell_id_str": "str",
+    "book_data": [
+     {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "copyright_info": "str",
+      "create_time": "str",
+      "creation_status": "str",
+      "first_chapter_group_id": "str",
+      "first_chapter_item_id": "str",
+      "first_chapter_title": "str",
+      "genre": "str",
+      "in_bookshelf": "str",
+      "last_chapter_group_id": "str",
+      "last_chapter_item_id": "str",
+      "last_chapter_title": "str",
+      "last_chapter_update_time": "str",
+      "latest_read_item_id": "str",
+      "platform": "str",
+      "read_count": "str",
+      "recommend_group_id": "str",
+      "recommend_info": "str",
+      "read_progress": "str",
+      "serial_count": "str",
+      "source": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "total_price": "str",
+      "type": "str",
+      "tts_status": "str",
+      "genre_type": "str",
+      "update_status": "str",
+      "word_number": "str",
+      "score": "str",
+      "rank_score": "str",
+      "exclusive": "str",
+      "role": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "related_audio_bookids": "str",
+      "book_type": "str",
+      "gender": "str",
+      "is_ebook": "str",
+      "listen_count": "str",
+      "sub_info": "str",
+      "last_publish_time": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "original_book_name": "str",
+      "length_type": "str",
+      "op_tag": "str",
+      "keep_publish_days": "str",
+      "thumb_uri": "str",
+      "horiz_thumb_url": "str",
+      "audio_thumb_uri": "str",
+      "secondary_info_list": [
+       {
+        "content": "str",
+        "highlight": "bool",
+        "data_type": "int",
+        "line_idx": "int"
+       }
+      ],
+      "data_rate": "str",
+      "all_bookshelf_count": "str",
+      "pure_category_tags": "str",
+      "related_comic_bookids": "str"
+     }
+    ],
+    "algo": "int",
+    "cell_operation_type_text": "str",
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "rank_with_category_data": {
+     "rank_algo_list": [
+      {
+       "rank_algo": "int",
+       "rank_name": "str",
+       "use_local_category": "bool",
+       "is_strategy_rank_list": "bool"
+      }
+     ],
+     "category_list": [
+      {
+       "category_id": "int",
+       "category_name": "str",
+       "pic_url": "str"
+      }
+     ],
+     "first_show": "bool",
+     "local_category_list": [],
+     "sub_info_list": [
+      {
+       "info_type": "int",
+       "info_id": "int",
+       "info_name": "str",
+       "pic_url": "str",
+       "default_background_color": "bool",
+       "recommend_info": "str"
+      }
+     ]
+    },
+    "style": {
+     "cover_size": "int",
+     "interval_type": "int",
+     "use_wide_item_space": "bool",
+     "use_new_booklist_style": "bool",
+     "with_favorite_button": "bool",
+     "show_more_book_abstract": "bool",
+     "candidate_postion": "int",
+     "jump_to_page": "int",
+     "topic_square_with_book": "bool",
+     "use_aweme_sdk": "bool",
+     "use_new_one_to_one_point_four_ratio_style": "bool",
+     "hide_tab_selector": "bool",
+     "audio_both_jump_player": "bool",
+     "show_username": "bool",
+     "use_selector_v2": "bool",
+     "rank_list_page_style": {
+      "show_style_type": "int",
+      "top_rank_list_name": "str"
+     },
+     "rank_list_outside_style": {
+      "height_compress_style": "int"
+     }
+    },
+    "show_heat_info": "bool",
+    "cell_item_source_info": {
+     "source_to_item_cnt": {
+      "1": "int"
+     },
+     "bookmall_result_status": "int",
+     "new_source_to_item_cnt": {
+      "1": "int"
+     }
+    },
+    "common_report_params": {
+     "content_category_name": "str"
+    },
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   },
+   "has_more": "bool",
+   "next_offset": "int",
+   "session_id": "str",
+   "rank_version": "str",
+   "static_configs": {
+    "template_publish_content_style_v4": {
+     "ConfigValue": "str"
+    },
+    "rec_book_topic_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.3": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "short_story_pugc_video_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "single_audio_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_book_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.5": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_chapter_card": {
+     "ConfigValue": "str"
+    },
+    "short_story_album_v01": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum_v3": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_chapter_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1_to_detail": {
+     "ConfigValue": "str"
+    },
+    "search_ai_card_v695_v1": {
+     "ConfigValue": "str"
+    },
+    "double_row_short_play_v1": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "writer_ugc_content_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "paragraph_card_v667": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_video_post_v1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v1": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    }
+   },
+   "biz_config_ctx_infos": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/home.rs:246（series_feed，route series_feed）
 
 ### 037. GET /reading/bookapi/search/tab/v
 
@@ -470,6 +2403,15 @@ CM():
   is_first_enter_search=False
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "code": 0
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/search.rs:13,15,82,93-115（search_reading，route search 默认路径）
 
 ### 038. GET /api/novel/channel/homepage/search/search/v1/
 
@@ -485,6 +2427,36 @@ CM():
   offset=0
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "exactly_match": "bool",
+   "has_more": "bool",
+   "offset": "int",
+   "ret_data": [
+    {
+     "abstract": "str",
+     "add_bookshelf_count": "str",
+     "audio_thumb_uri": "str",
+     "author": "str",
+     "book_id": "str",
+     "category": "str",
+     "creation_status": "str",
+     "genre": "str",
+     "item_schema_url": "str",
+     "page_url": "str",
+     "score": "str",
+     "thumb_url": "str",
+     "title": "str",
+     "toutiao_click_rate": "str"
+    }
+   ],
+   "search_id": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/search.rs:10-12,36-60（search_fanqie，route search + search_type=fanqie）
 
 ### 039. GET /reading/bookapi/search/cue/v
 
@@ -503,6 +2475,25 @@ CM():
   search_source=1
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "text": "str",
+   "is_default": "bool",
+   "default_search_info": "str",
+   "search_source_id": "str",
+   "book_id": "str",
+   "word_type": "int",
+   "display_text": "str",
+   "recommend_group_id": "str",
+   "query_types": [
+    "str"
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/search.rs:141（search_cue，route search_cue）
 
 ### 040. GET /reading/bookapi/search/rank_list/v2/
 
@@ -513,6 +2504,61 @@ CM():
 - **实测**: ✅ 实测通过 code=0，21759B（2026-12-20 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  [
+   {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_alias": "str",
+    "search_tag_data": [
+     {
+      "tag_title": "str",
+      "tag_type": "int",
+      "is_hot": "bool",
+      "tag_id": "str",
+      "tag_url": "str",
+      "pic_url": "str",
+      "tag_attached": "str",
+      "search_source_id": "str",
+      "recommend_info": "str",
+      "query_types": "NoneType",
+      "display_tag": [
+       {
+        "text": "str",
+        "bg_gradient_color": {
+         "light": [
+          "..."
+         ],
+         "dark": [
+          "..."
+         ]
+        },
+        "text_gradient_color": {
+         "light": [
+          "..."
+         ],
+         "dark": [
+          "..."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "category_tag_ids": "NoneType",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   }
+  ]
+  ```
+
+- **备注**: 位置：rust/src/endpoints/search.rs:168（hot_search，route hot_search）
 
 ### 041. GET /reading/bookapi/new_category/front/v
 
@@ -536,6 +2582,74 @@ CM():
   last_choose_tab_v2=1
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "rule": {
+    "dim": [
+     {
+      "value": "str",
+      "name": "str"
+     }
+    ],
+    "choose_v2": "int",
+    "categoy_tab_dic": {
+     "3": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "1": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "2": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "4": {
+      "genre_type": "int",
+      "query_gender": "int"
+     }
+    },
+    "choose": "int",
+    "tab": [
+     {
+      "value": "str",
+      "name": "str"
+     }
+    ],
+    "en_tab": [
+     {
+      "name": "str",
+      "value": "str"
+     }
+    ]
+   },
+   "hot_category": "NoneType",
+   "down_category": [
+    {
+     "id": "int",
+     "name": "str",
+     "book_num": "int",
+     "top": [
+      {}
+     ],
+     "description": "str",
+     "tag": "int",
+     "dim": "str",
+     "cover": "str",
+     "genre_type": "int",
+     "top_mark": "str",
+     "book_type": "int",
+     "recommend_group_id": "str",
+     "recommend_info": "str"
+    }
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/search.rs:205（category_front，route category_front）
 
 ### 042. GET /reading/user/basic_info/get/v
 
@@ -550,6 +2664,51 @@ CM():
   user_id=2165407966301368
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "user_id": "str",
+   "user_type": "int",
+   "user_name": "str",
+   "user_avatar": "str",
+   "is_author": "bool",
+   "gender": "int",
+   "description": "str",
+   "read_book_time": "int",
+   "read_book_num": "int",
+   "recv_digg_num": "int",
+   "is_vip": "bool",
+   "is_cp": "bool",
+   "is_official_cert": "bool",
+   "has_medal": "bool",
+   "author_type": "int",
+   "fans_num": "int",
+   "follow_user_num": "int",
+   "relation_type": "int",
+   "can_follow": "bool",
+   "is_cancelled": "bool",
+   "fans_schema": "str",
+   "follow_schema": "str",
+   "encode_user_id": "str",
+   "ugc_read_book_count": "int",
+   "ugc_savior_comment_count": "int",
+   "profile_gender": "int",
+   "expand_user_avatar": "str",
+   "author_desc": "str",
+   "is_pub_vip": "bool",
+   "is_story_vip": "bool",
+   "is_adFree_vip": "bool",
+   "user_read_time_tag": {
+    "read_time_this_month": "str",
+    "read_time_this_month_rank": "str",
+    "schema": "str",
+    "read_minute_total": "int"
+   }
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/author.rs:46（author_info）
 
 ### 043. GET /reading/ugc/person/bookshelf/v
 
@@ -567,6 +2726,62 @@ CM():
   tab_name=
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "total": "int",
+   "has_more": "bool",
+   "items": [
+    {
+     "relative_type": "int",
+     "book": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "creation_status": "str",
+      "first_chapter_item_id": "str",
+      "genre": "str",
+      "platform": "str",
+      "read_count": "str",
+      "serial_count": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "genre_type": "str",
+      "word_number": "str",
+      "score": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "book_type": "str",
+      "author_id": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "avatar_url": "str",
+      "audio_thumb_uri": "str",
+      "pure_category_tags": "str",
+      "visibility_info": "str",
+      "show_vip_tag": "NoneType",
+      "color_dominate": "str",
+      "top_right_icon": "NoneType",
+      "sub_title_extra_list": "NoneType",
+      "read_cnt_text": "str"
+     },
+     "booklist": "NoneType"
+    }
+   ],
+   "bookshelf_tab": [
+    {
+     "tab_name": "str",
+     "count": "int"
+    }
+   ],
+   "style": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/author.rs:77（author_bookshelf）
 
 ### 044. GET /reading/bookapi/bookmall/cell/change/v1/
 
@@ -605,6 +2820,220 @@ CM():
   gender=2
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "cell_view": {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_id_str": "str",
+    "cell_data": [
+     {
+      "cell_id": "int",
+      "show_type": "int",
+      "cell_name": "str",
+      "cell_operation_type": "int",
+      "use_recommend": "bool",
+      "video_data": [
+       {
+        "vid": "str",
+        "cover": "str",
+        "duration": "int",
+        "series_id": "str",
+        "recommend_info": "str",
+        "recommend_group_id": "str",
+        "disable_play": "bool",
+        "video_detail": "...",
+        "create_time": "str",
+        "recommend_reason_list": "str"
+       }
+      ],
+      "category_tag_ids": "NoneType",
+      "style": {
+       "cover_size": "int",
+       "interval_type": "int",
+       "use_wide_item_space": "bool",
+       "use_new_booklist_style": "bool",
+       "with_favorite_button": "bool",
+       "show_more_book_abstract": "bool",
+       "candidate_postion": "int",
+       "jump_to_page": "int",
+       "topic_square_with_book": "bool",
+       "use_aweme_sdk": "bool",
+       "use_new_one_to_one_point_four_ratio_style": "bool",
+       "hide_tab_selector": "bool",
+       "audio_both_jump_player": "bool",
+       "show_username": "bool",
+       "use_selector_v2": "bool",
+       "episode_list_text": "str"
+      },
+      "group_id_type": "int",
+      "ai_search_placeholder": "NoneType",
+      "push_start_info": "NoneType",
+      "book_hot_content_data": "NoneType",
+      "cell_extra_data": {
+       "rec_filter_info": "..."
+      }
+     }
+    ],
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "is_empty_preference_data": "bool",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   },
+   "has_more": "bool",
+   "next_offset": "int",
+   "session_id": "str",
+   "rank_version": "str",
+   "static_configs": {
+    "template_publish_author_style_v1": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_album_v01": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "writer_ugc_content_v1": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_chapter_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_book_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "paragraph_card_v667": {
+     "ConfigValue": "str"
+    },
+    "short_story_pugc_video_v01": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_chapter_card": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.3": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "search_ai_card_v695_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_v01": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "single_audio_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum": {
+     "ConfigValue": "str"
+    },
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "rec_book_topic_v1": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1_to_detail": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_video_post_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum_v3": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v4": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "double_row_short_play_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.5": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
+     "ConfigValue": "str"
+    }
+   },
+   "biz_config_ctx_infos": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/author.rs:157（rank_data）
 
 ### 045. GET /reading/bookapi/detail/v
 
@@ -619,6 +3048,125 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "cot_value_crc": "str",
+   "discount_custom_total_price": "str",
+   "listen_progress": "str",
+   "directory_tags": "NoneType",
+   "has_mbd": "str",
+   "copyright_info": "str",
+   "type": "str",
+   "duration": "str",
+   "forum_id": "str",
+   "praise_support_permission": "str",
+   "status": "str",
+   "reputation_audit_status": "str",
+   "gift_word": "str",
+   "third_read_history": "str",
+   "media_id": "str",
+   "related_comic_bookids": "str",
+   "discount_price": "str",
+   "label_json": "str",
+   "flight_flag": "str",
+   "read_count_all": "str",
+   "recommend_count_level": "str",
+   "book_name_url": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "latest_listen_item_id": "str",
+   "audio_thumb_url_hd": "str",
+   "data_rate": "str",
+   "length_type": "str",
+   "read_cnt_fall_back_threshold": "str",
+   "book_flight_alias_name": "str",
+   "origin_strategy": "str",
+   "vip_book": "str",
+   "bind_reputation_book_id": "str",
+   "platform_book_id": "str",
+   "visibility_info": "str",
+   "base_price": "str",
+   "author_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_official_cert": "bool",
+    "has_medal": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "fans_schema": "str",
+    "follow_schema": "str",
+    "encode_user_id": "str",
+    "ugc_read_book_count": "int",
+    "profile_gender": "int",
+    "expand_user_avatar": "str",
+    "user_title_infos": [
+     {
+      "title": "str",
+      "title_text": "str",
+      "label_info": {
+       "title_text": "str",
+       "title_default_color": "str",
+       "title_dark_color": "str",
+       "bg_default_color": "str",
+       "bg_dark_color": "str",
+       "title_dark_diaphaneity": "str"
+      },
+      "intro_info": {
+       "title_name": "str",
+       "title_id": "str"
+      },
+      "extra": "str",
+      "is_author_title": "bool",
+      "schema": "str"
+     }
+    ],
+    "author_role": "str"
+   },
+   "abstract": "str",
+   "original_authors": "str",
+   "concern_id": "str",
+   "reputation_thumb_uri": "str",
+   "read_progress": "str",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
+    }
+   },
+   "detail_page_thumb_url": "str",
+   "published_date": "str",
+   "color_audio_dominate": "str",
+   "origin_app_level_date": "str",
+   "thumb_uri": "str",
+   "genre": "str",
+   "real_exclusive": "str",
+   "publisher": "str",
+   "persona": "str",
+   "platform": "str",
+   "media_book_first_recommend_time": "str",
+   "muye_editor_category": "str",
+   "genre_type": "str",
+   "hide_listen_ball": "bool",
+   "chase_book_state": "bool",
+   "shelf_cnt_history": "str",
+   "read_page_progress": "str",
+   "rank_list_award_array": []
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:39-40,42-64（book_detail_legacy）
 
 ### 046. GET /api/novel/book/directory/list/v1/
 
@@ -633,6 +3181,113 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "ab_config": {},
+   "ad_config": {
+    "novel_pre_ad": "NoneType",
+    "novel_page_ad": "NoneType",
+    "banner_ad": "NoneType",
+    "novel_durn_exciting_ad": "NoneType"
+   },
+   "book_info": {
+    "abstract": "str",
+    "ad_free_show": "str",
+    "add_bookshelf_count": "str",
+    "audio_thumb_uri": "str",
+    "author": "str",
+    "author_modify_chapter_switch": "str",
+    "author_url": "str",
+    "authorize_type": "str",
+    "ban_city": "str",
+    "base_price": "str",
+    "benefit_time": "str",
+    "bind_author_ids": "str",
+    "bind_reputation_book_id": "str",
+    "book_flight_alias_name": "str",
+    "book_flight_alias_thumb": "str",
+    "book_flight_version_id": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "book_search_visible": "str",
+    "book_short_name": "str",
+    "book_type": "str",
+    "category": "str",
+    "category_fm": "str",
+    "category_id": "int",
+    "category_tags": [
+     {
+      "category_id": "int",
+      "category_name": "str",
+      "dim": "str",
+      "gender": "int",
+      "category_url": "str"
+     }
+    ],
+    "category_v2": "str",
+    "category_v2_ids": "str",
+    "color_audio_dominate": "str",
+    "color_dominate": "str",
+    "color_most_popular": "str",
+    "commercial_operation_right": "str",
+    "complete_category": "str",
+    "concern_id": "str",
+    "content_chapter_number": "str",
+    "content_source": "str",
+    "contract_authorize": "str",
+    "copyright_info": "str",
+    "cot_value_crc": "str",
+    "cover_primary_color": "str",
+    "create_time": "str",
+    "creation_latest_finish_time": "str",
+    "creation_status": "str",
+    "custom_total_price": "str",
+    "data_rate": "str",
+    "discount_custom_total_price": "str",
+    "discount_price": "str",
+    "duration": "str",
+    "estimated_chapter_count": "str",
+    "exclusive": "str",
+    "external_uid": "str",
+    "extra_word_number": "str",
+    "first_chapter_group_id": "str",
+    "first_chapter_item_id": "str",
+    "first_chapter_title": "str",
+    "first_pass_item": "str",
+    "first_searchable_time": "str",
+    "first_visible_time": "str",
+    "flight_flag": "str",
+    "flight_user_selected": "str",
+    "forum_id": "str"
+   },
+   "has_tones": "bool",
+   "item_list": [
+    "str"
+   ],
+   "retain_strategy": {
+    "active_guidance": "bool",
+    "revisit": "NoneType",
+    "add_shelf": "NoneType",
+    "add_shelf_with_guidance": "NoneType",
+    "add_shelf_suc": "NoneType",
+    "add_shelf_suc_vip": "NoneType",
+    "un_target": "bool",
+    "revisit_add_bookshelf": "NoneType",
+    "channel_forward": "NoneType",
+    "channel_force_forward": "bool"
+   },
+   "tts_tones": [
+    {
+     "id": "int",
+     "title": "str"
+    }
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:124-127,139-164（directory，api_type=novel）
 
 ### 048. GET /reading/reader/book/recommend_data_plan/v
 
@@ -647,6 +3302,13 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {}
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:259,280-286（related）
 
 ### 049. POST /reading/ugc/item/mix_data/get/v
 
@@ -670,6 +3332,41 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "mix_data": "NoneType",
+   "item_related_count": "int",
+   "forum_data": {
+    "title": "str",
+    "cover": "str",
+    "user_info": "NoneType",
+    "join_count": "int",
+    "post_count": "int",
+    "topic_count": "int",
+    "forum_id": "str",
+    "relative_id": "str",
+    "relative_type": "int",
+    "topic": "NoneType",
+    "schema": "str",
+    "deleted": "bool",
+    "not_allowed_add_book": "bool"
+   },
+   "has_more": "bool",
+   "user_infos": [
+    {
+     "user_avatar": "str",
+     "is_author": "bool",
+     "gender": "int",
+     "profile_gender": "int"
+    }
+   ],
+   "has_hot_comment": "bool"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:294,339-346（forum_id）
 
 ### 050. GET /api/novel/book/directory/detail/v/
 
@@ -684,6 +3381,13 @@ CM():
   item_ids=7173216089122439711
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  null
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:354,389-396（item_info）
 
 ### 051. GET /reading/user/share/info/v
 
@@ -698,6 +3402,56 @@ CM():
   group_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "share_url": "str",
+   "unique_share_id": "str",
+   "schema": "str",
+   "book_info": {
+    "book_id": "str",
+    "book_name": "str",
+    "abstract": "str",
+    "thumb_url": "str",
+    "author": "str",
+    "tags": "str",
+    "category": "str",
+    "score": "str",
+    "score_cnt": "int",
+    "word_number": "str",
+    "read_count": "str",
+    "creation_status": "str",
+    "book_short_name": "str",
+    "read_count_show_strategy": {
+     "fallback_data": {
+      "read_cnt_fallback_threshold": "int",
+      "read_cnt_fallback_text": "str",
+      "read_cnt_fallback_sub_text": "str"
+     }
+    },
+    "serial_count": "int",
+    "genre": "str",
+    "book_type": "str",
+    "first_online_time": "str",
+    "op_tag": "str",
+    "sub_genre": "str",
+    "duration": "str"
+   },
+   "text": "str",
+   "sub_text": "str",
+   "detail_opt_share_url": "str",
+   "dislike": {
+    "type": "int",
+    "long_press_action_card_v2_type": "int"
+   },
+   "disliked_before": "bool",
+   "dislike_content_type": "str",
+   "copy_link_text": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:403-404,449-455（playlet_share）；book.rs:515,538-542（book_share，mode=share|both）
 
 ### 052. GET /reading/bookapi/excerpt/list/v
 
@@ -712,6 +3466,19 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "excerpt_data": [],
+   "excerpt_type": "int",
+   "has_more": "bool",
+   "count": "int",
+   "next_offset": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:405-406,541（book_share，mode=excerpt|both）
 
 ### 053. GET /reading/user/share/short_url/
 
@@ -751,6 +3518,15 @@ CM():
   compliance_status=0
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "code": 0
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/book.rs:516,472-479（share_short_url）
 
 ### 057. POST /novelfm/playerapi/full/mget/v1/
 
@@ -784,6 +3560,67 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "item_infos": {
+    "7173216089122439711": {
+     "can_jump_reader": "bool",
+     "code": "int",
+     "content": "str",
+     "content_md5": "str",
+     "crypt_status": "int",
+     "item_status": "int",
+     "key": "str",
+     "key_version": "int",
+     "novel_data": {
+      "abstract": "str",
+      "ad_free_show": "str",
+      "author": "str",
+      "ban_city": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "complete_category": "str",
+      "copyright_info": "str",
+      "create_time": "str",
+      "creation_status": "str",
+      "custom_total_price": "str",
+      "data_rate": "str",
+      "discount_custom_total_price": "str",
+      "free_status": "str",
+      "genre": "str",
+      "genre_type": "str",
+      "group_id": "str",
+      "item_id": "str",
+      "next_group_id": "str",
+      "next_item_id": "str",
+      "origin_chapter_title": "str",
+      "platform": "str",
+      "pre_group_id": "str",
+      "pre_item_id": "str",
+      "read_count": "str",
+      "sale_status": "str",
+      "serial_count": "str",
+      "source": "str",
+      "sub_abstract": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "title": "str",
+      "total_price": "str",
+      "version": "str",
+      "vid": "str",
+      "word_number": "str"
+     },
+     "title": "str"
+    }
+   },
+   "time_point_infos": {}
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/full.rs:17,50-64（get_chapters，route full）
 
 ### 061. POST /novel/commentapi/idea/list/{item_id}/v1/
 
@@ -812,6 +3649,737 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "data": {
+    "0": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "1": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "10": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "10000": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "11": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "12": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "13": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "14": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "15": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "16": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "17": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "18": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "19": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "2": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "20": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "21": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "22": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "23": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "24": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "25": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "26": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "27": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "28": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "29": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "3": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "30": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "31": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "32": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "33": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "34": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "35": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "36": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "37": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "38": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "39": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "4": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "40": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "41": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "42": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "43": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "44": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "45": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "46": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "47": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "48": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "49": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "5": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "50": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "51": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "52": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "53": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "54": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "55": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "56": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "57": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "58": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "59": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "6": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "60": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "61": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    }
+   },
+   "item_version": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/comments.rs:16,721-727（idea_list）
 
 ### 062. POST /novel/commentapi/reply/list/{comment_id}/v1/
 
@@ -845,6 +4413,117 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "comment": {
+    "comment_id": "str",
+    "common": {
+     "comment_type": "int",
+     "content": {
+      "image_data_list": "...",
+      "text": "str"
+     },
+     "content_type": "int",
+     "create_timestamp": "int",
+     "group_id": "str",
+     "service_id": "int",
+     "status": "int",
+     "user_info": {
+      "base_info": "...",
+      "expand_extra": "...",
+      "user_id": "str",
+      "user_relation": "...",
+      "user_tag": "..."
+     }
+    },
+    "expand": {
+     "book_id": "str",
+     "book_info_list": [],
+     "common_stat": {},
+     "creator_id": "str",
+     "extra": {
+      "comment_jump_schema": "str",
+      "novelapp_read_item_cnt": "str"
+     },
+     "relate_info_list": [],
+     "reply_show_count": "int",
+     "reply_show_row": "int",
+     "score": "str",
+     "show_boost": "int"
+    },
+    "stat": {
+     "digg_count": "int",
+     "forwarded_count": "int",
+     "listen_duration": "int",
+     "read_book_count": "int",
+     "read_duration": "int",
+     "reply_count": "int",
+     "show_pv": "int"
+    },
+    "user_action": {
+     "author": "int",
+     "is_author_stick": "bool",
+     "stick_position": "int",
+     "user_digg": "bool",
+     "user_disagree": "bool"
+    }
+   },
+   "comment_list_info": {
+    "cursor": "str",
+    "has_more": "bool",
+    "total": "int"
+   },
+   "extra": {},
+   "reply_list": [
+    {
+     "Common": {
+      "comment_type": "int",
+      "content": {
+       "text": "str"
+      },
+      "create_timestamp": "int",
+      "group_id": "str",
+      "service_id": "int",
+      "status": "int",
+      "user_info": {
+       "base_info": "...",
+       "expand_extra": "...",
+       "user_id": "str",
+       "user_relation": "...",
+       "user_tag": "..."
+      }
+     },
+     "expand": {
+      "book_id": "str",
+      "common_stat": {},
+      "creator_id": "str",
+      "extra": {
+       "comment_jump_schema": "str"
+      },
+      "is_first_comment": "bool"
+     },
+     "reply_id": "str",
+     "reply_to_comment_id": "str",
+     "reply_to_reply_id": "str",
+     "reply_to_user_info": {},
+     "stat": {
+      "digg_count": "int",
+      "reply_count": "int"
+     },
+     "sub_reply": [],
+     "user_action": {
+      "author": "int",
+      "user_digg": "bool",
+      "user_disagree": "bool"
+     }
+    }
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/comments.rs:17,824-830（comment_replies）；comments.rs:867-873（playlet_comment_replies，query 换成 reading724_large_screen_params()，body 含 business_param{book_id=series_id, ref_reply_id, insert_reply_ids}、group_id、comment_id、count）
 
 ### 064. GET /reading/ugc/novel_comment/book/v/
 
@@ -861,6 +4540,190 @@ CM():
   offset=0
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "user_comment": "NoneType",
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "mark_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "owner_type": "int",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "score": "str",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "NoneType",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "content_type": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "detail_reply_list": [
+      {
+       "reply_id": "str",
+       "reply_to_comment_id": "str",
+       "group_id": "str",
+       "text": "str",
+       "create_timestamp": "int",
+       "user_info": {
+        "user_id": "str",
+        "user_type": "int",
+        "user_name": "str",
+        "user_avatar": "str",
+        "is_author": "bool",
+        "gender": "int",
+        "description": "str",
+        "is_vip": "bool",
+        "is_official_cert": "bool",
+        "has_medal": "bool",
+        "relation_type": "int",
+        "can_follow": "bool",
+        "is_cancelled": "bool",
+        "fans_schema": "str",
+        "follow_schema": "str",
+        "encode_user_id": "str",
+        "ugc_read_book_count": "int",
+        "profile_gender": "int",
+        "expand_user_avatar": "str",
+        "is_pub_vip": "bool",
+        "is_story_vip": "bool",
+        "is_adFree_vip": "bool",
+        "profile_cover_url": "str",
+        "profile_cover_url_color": "str"
+       },
+       "reply_to_reply_id": "str",
+       "digg_count": "int",
+       "user_digg": "bool",
+       "has_author_digg": "bool",
+       "reply_cnt": "int",
+       "can_user_del": "bool",
+       "book_id": "str",
+       "creator_id": "str",
+       "status": "int",
+       "service_id": "int",
+       "level": "int",
+       "item_id": "NoneType",
+       "comment_type": "int",
+       "dislike_reason_list": [
+        "str"
+       ],
+       "can_other_user_del": "bool",
+       "disagree_count": "NoneType",
+       "user_disagree": "NoneType"
+      }
+     ],
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "score_cnt": "int",
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "novel_topics": [],
+   "next_page_type": "int",
+   "context": "str",
+   "style": "int",
+   "filter_count": "int",
+   "session_id": "str",
+   "highlight_tags": "NoneType",
+   "show_style": "NoneType",
+   "book_name_limit_width": "NoneType",
+   "book_info": {
+    "abstract": "str",
+    "author": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "category": "str",
+    "creation_status": "str",
+    "first_chapter_item_id": "str",
+    "genre": "str",
+    "platform": "str",
+    "read_count": "str",
+    "serial_count": "str",
+    "tags": "str",
+    "thumb_url": "str",
+    "genre_type": "str",
+    "word_number": "str",
+    "score": "str",
+    "category_schema": "str",
+    "tomato_book_status": "str",
+    "author_id": "str",
+    "authorize_type": "str",
+    "media_id": "str",
+    "avatar_url": "str",
+    "audio_thumb_uri": "str",
+    "pure_category_tags": "str",
+    "visibility_info": "str",
+    "show_vip_tag": "NoneType",
+    "color_dominate": "str",
+    "book_short_name": "str",
+    "top_right_icon": "NoneType",
+    "sub_title_extra_list": "NoneType",
+    "read_cnt_text": "str"
+   },
+   "second_highlight_tags": "NoneType",
+   "ignore_reader_info": "NoneType"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/comments.rs:24-25,763-769（book_comments_legacy）
 
 ### 065. GET /reading/reader/item_summary/mget/v
 
@@ -876,6 +4739,21 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "summary_item_data": [
+    {
+     "item_id": "str",
+     "summary": "str",
+     "is_review": "bool"
+    }
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/comments.rs:18,898-904（chapter_summary）
 
 ### 066. GET /reading/ugc/novel_comment/topic/v1/
 
@@ -893,6 +4771,145 @@ CM():
   count=20
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "comment": [],
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "user_digg": "bool",
+   "digg_count": "int",
+   "novel_topic": {
+    "topic_id": "str",
+    "book_id": "str",
+    "src_topic_id": "str",
+    "big_title": "str",
+    "title": "str",
+    "topic_type": "int",
+    "content": "str",
+    "pos": [
+     "int"
+    ],
+    "creator": "str",
+    "start_time": "int",
+    "end_time": "int",
+    "topic_schema": "str",
+    "user_info": {
+     "user_id": "str",
+     "user_type": "int",
+     "user_name": "str",
+     "user_avatar": "str",
+     "is_author": "bool",
+     "gender": "int",
+     "description": "str",
+     "is_vip": "bool",
+     "is_official_cert": "bool",
+     "has_medal": "bool",
+     "relation_type": "int",
+     "can_follow": "bool",
+     "is_cancelled": "bool",
+     "fans_schema": "str",
+     "follow_schema": "str",
+     "encode_user_id": "str",
+     "ugc_read_book_count": "int",
+     "profile_gender": "int",
+     "user_sticker": {
+      "sticker": "...",
+      "expire_time": "int",
+      "is_worn": "bool"
+     },
+     "expand_user_avatar": "str",
+     "is_pub_vip": "bool",
+     "is_story_vip": "bool",
+     "is_adFree_vip": "bool"
+    },
+    "topic_type_str": "str",
+    "extra": "str",
+    "topic_cover": "str",
+    "status": "int",
+    "has_follow": "bool",
+    "release_operation": "int",
+    "create_time": "int",
+    "gender": "int",
+    "modify_time": "int",
+    "booklist_id": "str",
+    "subscribe_booklist_cnt": "int",
+    "has_follow_booklist": "bool",
+    "item_id": "str",
+    "pure_content": "str",
+    "origin_type": "int",
+    "comment_count": "int",
+    "can_other_user_del": "bool",
+    "expand_topic_cover": "str",
+    "permission_executed_by": {
+     "2": "int"
+    },
+    "topic_modify_count": "int",
+    "forwarded_count": "int",
+    "text_exts": [
+     {
+      "tp": "int",
+      "text": "str"
+     }
+    ],
+    "highlight_tags": [
+     {
+      "tag_id": "str",
+      "tag_name": "str",
+      "tag_type": "int"
+     }
+    ],
+    "favourite_books": [
+     "str"
+    ],
+    "show_rank_book": "bool",
+    "select_status": "int",
+    "review_feature": {
+     "cover_image_score": "str",
+     "no_intention_v2": "str",
+     "fanqie_comment_negative_scorer": "str",
+     "retain_1day_rate_for_supress_unlimited_booklist": "str",
+     "no_intention_content_v2": "str",
+     "reading_quantui_score_v2": "str",
+     "is_low_info_v2": "str",
+     "reading_quantui_score_v5": "str",
+     "topic_cue_audit_status": "str",
+     "booklist_id": "str",
+     "has_aigc_content": "str",
+     "no_intention_content": "str",
+     "show_pv_2d": "str",
+     "reading_comment_rudely_score": "str",
+     "vulgar_avatar_fanqie": "str",
+     "no_intention": "str",
+     "is_porn_content": "str",
+     "topic_gender": "str",
+     "fanqie_image_comment": "str",
+     "no_intention_title_v2": "str",
+     "forum_content_model_label": "str",
+     "reading_quantui_score_v4": "str",
+     "reading_neg_book_comment_score": "str",
+     "no_intention_title": "str",
+     "salvation_count_7d": "str",
+     "show_pv_1d": "str",
+     "high_single_intent": "str",
+     "reading_quantui_score": "str",
+     "fanqie_shuquan_negative_scorer": "str",
+     "show_pv_14d": "str",
+     "show_pv_7d": "str"
+    },
+    "card_tips": "str",
+    "topic_square_schema": "str",
+    "online_version": "int",
+    "block_del_desc": "str"
+   },
+   "session_id": "str",
+   "filter_count": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/community.rs:44-54（community_topic）
 
 ### 067. GET /reading/ugc/topic/content/v1/
 
@@ -909,6 +4926,155 @@ CM():
   book_id=11111
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "topic_id": "str",
+   "book_id": "str",
+   "title": "str",
+   "topic_type": "int",
+   "content": "str",
+   "topic_schema": "str",
+   "user_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_cp": "bool",
+    "is_official_cert": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "encode_user_id": "str",
+    "profile_gender": "int",
+    "user_sticker": {
+     "sticker": {
+      "id": "int",
+      "name": "str",
+      "tags": "NoneType",
+      "url": "str",
+      "small_url": "str",
+      "bg_color": "str",
+      "sticker_type": "int",
+      "add_context": "str",
+      "can_worn": "bool"
+     },
+     "expire_time": "int",
+     "is_worn": "bool"
+    }
+   },
+   "topic_cover": "str",
+   "status": "int",
+   "has_follow": "bool",
+   "release_operation": "int",
+   "create_time": "int",
+   "book_rank_list": [
+    {
+     "abstract": "str",
+     "author": "str",
+     "book_id": "str",
+     "book_name": "str",
+     "category": "str",
+     "creation_status": "str",
+     "first_chapter_item_id": "str",
+     "genre": "str",
+     "platform": "str",
+     "read_count": "str",
+     "tags": "str",
+     "thumb_url": "str",
+     "genre_type": "str",
+     "word_number": "str",
+     "score": "str",
+     "category_schema": "str",
+     "tomato_book_status": "str",
+     "book_type": "str",
+     "author_id": "str",
+     "share_code": "str",
+     "authorize_type": "str",
+     "media_id": "str",
+     "avatar_url": "str",
+     "audio_thumb_uri": "str",
+     "pure_category_tags": "str",
+     "visibility_info": "str",
+     "show_vip_tag": "NoneType",
+     "color_dominate": "str",
+     "top_right_icon": "NoneType",
+     "sub_title_extra_list": "NoneType",
+     "read_cnt_text": "str"
+    }
+   ],
+   "booklist_id": "str",
+   "has_follow_booklist": "bool",
+   "pure_content": "str",
+   "booklist_recommend_info": "str",
+   "origin_type": "int",
+   "comment_count": "int",
+   "expand_topic_cover": "str",
+   "forwarded_count": "int",
+   "text_exts": [
+    {
+     "tp": "int",
+     "text": "str"
+    }
+   ],
+   "highlight_tags": [
+    {
+     "tag_id": "str",
+     "tag_name": "str",
+     "tag_type": "int"
+    }
+   ],
+   "favourite_books": [
+    "str"
+   ],
+   "show_rank_book": "bool",
+   "color_dominate": "str",
+   "privacy_type": "int",
+   "review_feature": {
+    "is_low_info_v2": "str",
+    "show_pv_2d": "str",
+    "has_aigc_content": "str",
+    "show_pv_1d": "str",
+    "cover_image_score": "str",
+    "retain_1day_rate_for_supress_unlimited_booklist": "str",
+    "vulgar_avatar_fanqie": "str",
+    "reading_quantui_score": "str",
+    "reading_quantui_score_v2": "str",
+    "show_pv_7d": "str",
+    "no_intention_title_v2": "str",
+    "forum_content_model_label": "str",
+    "fanqie_image_comment": "str",
+    "no_intention": "str",
+    "high_single_intent": "str",
+    "no_intention_content": "str",
+    "topic_gender": "str",
+    "no_intention_title": "str",
+    "no_intention_v2": "str",
+    "reading_comment_rudely_score": "str",
+    "salvation_count_7d": "str",
+    "fanqie_shuquan_negative_scorer": "str",
+    "topic_cue_audit_status": "str",
+    "show_pv_14d": "str",
+    "is_porn_content": "str",
+    "booklist_id": "str",
+    "reading_neg_book_comment_score": "str",
+    "reading_quantui_score_v4": "str",
+    "fanqie_comment_negative_scorer": "str",
+    "reading_quantui_score_v5": "str",
+    "no_intention_content_v2": "str"
+   },
+   "has_rank_book": "bool",
+   "topic_square_schema": "str",
+   "block_del_desc": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/community.rs:44-54（community_topic）
 
 ### 068. POST /novelfm/playerapi/video_model/mget/v1
 
@@ -943,6 +5109,31 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "picture_version": "int",
+   "video_model_datas": [
+    {
+     "audio_thumb_uri": "str",
+     "can_skip_head": "bool",
+     "end_time_point_tms": "str",
+     "head_time_point_tms": "str",
+     "item_id": "str",
+     "item_status": "int",
+     "item_status_reason_type": "int",
+     "pb_video_model": [],
+     "radio_shift_info": {},
+     "thumb_url": "str",
+     "video_model": "str",
+     "water_mark_url_list": []
+    }
+   ]
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/audio.rs:194-195,248-256（audio_play）
 
 ### 069. GET /api/novel/audio/speech/text/v1/
 
@@ -991,6 +5182,15 @@ CM():
   rom_version=28
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "speech_text": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/audio_text.rs:22-23,83-90（audio_timeline）；wkcontent.rs:10-11,39-47（wkcontent，raw_url 拼接）
 
 ### 070. GET /reading/reader/audio/timepoint/
 
@@ -1007,6 +5207,15 @@ CM():
   tone_id=0
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "code": 0
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/audio_text.rs:110,137-144（audio_timeline 或独立 route）
 
 ### 072. POST /novel/player/video_detail/v1/
 
@@ -1037,6 +5246,85 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "video_data": {
+    "abstract_tags": [],
+    "age_gate_info": {
+     "age_gate": "int",
+     "age_gate_map": "str"
+    },
+    "ai_usage_type": "int",
+    "audit_status": "int",
+    "category_schema": "str",
+    "content_type": "int",
+    "create_time": "int",
+    "digg_cnt": "int",
+    "disable_insert_ad": "bool",
+    "download_config": {
+     "can_download": "bool"
+    },
+    "duration": "int",
+    "enable_vision_product": "bool",
+    "episode": "bool",
+    "episode_cnt": "int",
+    "episode_right_text": "str",
+    "followed": "bool",
+    "followed_cnt": "int",
+    "has_digg": "bool",
+    "insert_ad_rit_type": "int",
+    "rec_tags": [],
+    "record_info": {
+     "record_number": "str",
+     "show": "bool"
+    },
+    "secondary_infos": [],
+    "series_color_hex": "str",
+    "series_cover": "str",
+    "series_id": "int",
+    "series_id_str": "str",
+    "series_intro": "str",
+    "series_play_cnt": "int",
+    "series_status": "int",
+    "series_sub_title_list": [
+     "str"
+    ],
+    "series_title": "str",
+    "share_info": {
+     "allow_share": "bool",
+     "share_cnt": "int",
+     "show_options_entrance": "bool",
+     "show_player_entrance": "bool"
+    },
+    "status": "int",
+    "support_listen": "bool",
+    "video_list": [
+     {
+      "comment_count": "int",
+      "content_type": "int",
+      "cover": "str",
+      "digged_count": "int",
+      "disable_play": "bool",
+      "duration": "int",
+      "episode_cover": "str",
+      "is_newly_update": "bool",
+      "series_id": "str",
+      "title": "str",
+      "user_digg": "bool",
+      "vertical": "bool",
+      "vid": "str",
+      "vid_index": "int",
+      "video_bg_color_hex": "str"
+     }
+    ],
+    "video_platform": "int"
+   }
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/video.rs:44,1048-1054,1072-1074（video_detail）
 
 ### 074. GET /reading/reader/video/timepoint/
 
@@ -1051,6 +5339,29 @@ CM():
   book_id=7143038691944959011
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "match_video_id": "str",
+   "video_cover_map": {
+    "7662321251448261694": "str",
+    "7668864681724890136": "str",
+    "7662330222284393534": "str",
+    "7662337524202753086": "str",
+    "7665018789762714686": "str",
+    "7662330889732377662": "str",
+    "7662332823453305918": "str",
+    "7662329084680080446": "str",
+    "7667053415310036030": "str",
+    "7615546751608441918": "str"
+   },
+   "has_ttv_info": "bool",
+   "novel_match_ttv_max_item_id": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/reader_video.rs:27-35（reader_video_match）
 
 ### 075. POST /service/2/device_register/
 
@@ -1061,6 +5372,7 @@ CM():
 - **实测**: ✅ 实测通过 HTTP 200，55B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **备注**: 位置：rust/src/device/register.rs:286-323（device_register）
 
 ### 076. GET /service/2/app_alert_check/
 
@@ -1071,6 +5383,7 @@ CM():
 - **实测**: ✅ 实测通过 HTTP 200，21B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **备注**: 位置：rust/src/device/register.rs:326-377（app_alert_check）
 
 ### 077. POST /reading/user/privilege/add/v/
 
@@ -1105,6 +5418,13 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  null
+  ```
+
+- **备注**: 位置：rust/src/device/register.rs:379-426（activate_premium） body 的 unique_key 为当前毫秒时间戳字符串（留空/占位时自动填充）
 
 ### 084. GET /reading/bookapi/read_history/list/v1/
 
@@ -1115,6 +5435,18 @@ CM():
 - **实测**: ✅ 实测通过 code=0，119B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "data_list": [],
+   "next_offset": "int",
+   "has_more": "bool",
+   "history_interop_enabled": "bool"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_history.rs:68-112（本地路由 POST /api/v1/account/fanqie/history，dispatch.rs:151）
 
 ### 085. GET /reading/bookapi/bookshelf/list/v1/
 
@@ -1125,6 +5457,18 @@ CM():
 - **实测**: ✅ 实测通过 code=0，122B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "is_all": "bool",
+   "server_time": "int",
+   "limit": "int",
+   "fold_except_recent_n_days": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 086. GET /reading/bookapi/bookshelf/info/v1/
 
@@ -1135,6 +5479,17 @@ CM():
 - **实测**: ✅ 实测通过 code=0，99B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "book_list": "NoneType",
+   "book_list_info": "NoneType",
+   "book_shelf_info": []
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 087. GET /reading/bookapi/read_progress/list/v1/
 
@@ -1145,6 +5500,13 @@ CM():
 - **实测**: ✅ 实测通过 code=0，77B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  []
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 088. POST /reading/bookapi/read_progress/get/v1/
 
@@ -1167,6 +5529,13 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  []
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 089. POST /reading/distribution/bookshelf_folder/list/v1/
 
@@ -1189,6 +5558,18 @@ CM():
   }
   ```
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "folder_count": "int",
+   "folders": [],
+   "has_more": "bool",
+   "max_cap": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 091. GET /reading/bookapi/bookshelf/topping/get/v1/
 
@@ -1199,6 +5580,15 @@ CM():
 - **实测**: ✅ 实测通过 code=0，56B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "data_version": "int"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
 
 ### 092. GET /reading/bookapi/bookshelf/tab/v1/
 
@@ -1209,3 +5599,19 @@ CM():
 - **实测**: ✅ 实测通过 code=0，319B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "tab_list": [
+    {
+     "tab_type": "int",
+     "name": "str",
+     "forums": "NoneType"
+    }
+   ],
+   "session_data": "str"
+  }
+  ```
+
+- **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）

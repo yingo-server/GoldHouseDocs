@@ -10,7 +10,8 @@
 
 ```
 docs/
-  API.md               ★ 单文件完整文档：总览 / 签名算法 / 56 端点（域名·路径·参数·返回）
+  API.md               ★ 单文件完整文档（165KB）：总览 / 签名与解密算法 / 公共默认参数 /
+                       评论·段评数据结构（42 字段 + 网关字段映射）/ 56 端点（域名·参数·实测响应结构）
 scripts/
   fqsign.py            签名与解密库（SM3 / Simon / protobuf / x-argus / x-ladon / x-khronos / x-ss-stub / CM）
   fqclient.py          请求封装（curl 传输）+ 端点函数 + 正文 HTML 转文本
@@ -63,8 +64,10 @@ python3 scripts/api/00_run_all.py
 
 ## 文档
 
-- **完整文档（单文件）**：[docs/API.md](docs/API.md) —— 签名算法（x-argus/x-ladon 逐字段、SM3/Simon/AES/CBC、CM DH）
-  + 56 端点逐条（`URL`、`Host`、签名要求、实测默认 Query 参数、JSON Body、返回）
+- **完整文档（单文件）**：[docs/API.md](docs/API.md)（165KB）
+  - §1 签名与解密算法（x-argus 逐字段 / x-ladon 34 轮 / SM3 / Simon / AES / CM 3072-bit DH）
+  - §2 评论·段评数据结构（v2 评论对象 42 键、`detail_reply_list`、段评计数、楼中楼、与网关字段映射）
+  - §3-4 56 端点索引 + 逐端点（URL / Host / 签名 / 实测默认 Query / JSON Body / **实测响应结构**）
 - 脚本总表：[scripts/endpoints/README.md](scripts/endpoints/README.md)
 - 脚本用法：[scripts/README.md](scripts/README.md)
 
