@@ -55,15 +55,14 @@ python3 06_search.py 诡舍      # 搜索
 
 ---
 
-## scripts/endpoints/ —— 番茄官方端点逐脚本（87 个）
+## scripts/endpoints/ —— 番茄官方端点逐脚本（56 个 · 全部实测通过）
 
-`scripts/endpoints/` 是**番茄官方** App/Web 端点集合（`docs/endpoints/` 81 篇，来源：上传逆向文档 29 篇 + GodBook/fanqie-pure-reader 52 篇）。
-按 **(method, host, path)** 去重后每个端点一个脚本，共 **87** 个（编号 001–078、084–092），
-`scripts/endpoints/README.md` 有总表（含实测 ✅/⚠️/❌）、**失败清单**与「文档 → 脚本」81 行对照表。
+`scripts/endpoints/` 是**番茄官方** App/Web 端点脚本集合：只保留 **56 个实测通过（code=0）** 的脚本
+（31 个未通过/需登录/占位路径的已删除）。完整文档见 [docs/API.md](../docs/API.md)，
+每条含域名、路径、实测默认参数、返回与**签名算法**。
+`scripts/endpoints/README.md` 为 56 行总表（编号沿用旧编号，有跳号）。
 
 ```bash
-python3 scripts/endpoints/00_run_all.py      # 全部跑一遍（末尾汇总 + 失败清单）
-python3 scripts/endpoints/_verify_coverage.py # 文档↔脚本覆盖校验
+python3 scripts/endpoints/00_run_all.py      # 全部跑一遍（末尾汇总 通过 N / 失败 M）
+python3 scripts/endpoints/00_run_all.py --only 010,057
 ```
-
-> 只保留番茄官方端点；自有网关 / novel-sound / 书旗端点已移除。
