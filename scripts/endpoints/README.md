@@ -155,37 +155,37 @@ python3 _verify_coverage.py            # 覆盖率校验
 
 | # | 脚本 | 端点 | 原因 |
 |---|---|---|---|
-| 005 | `005_post_fqnovel_reading_crypt_registerkey.py` | POST api5-normal-sinfonlinea.fqnovel.com/reading/crypt/registerkey | ⚠️ 上游业务失败：code=500002 verify fail |
-| 006 | `006_get_fqnovel_reading_reader_full_v.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/reader/full/v | ⚠️ HTTP 200 但响应体为空 |
-| 012 | `012_get_security_snssdk_passport_account_info_v2.py` | GET security.snssdk.com/passport/account/info/v2/ | ⚠️ 上游返回 error_code=13 会话过期，请重新登录 |
-| 013 | `013_get_security_snssdk_passport_open_token_info.py` | GET security.snssdk.com/passport/open/token_info/ | ⚠️ 上游返回 error_code=16 该应用无权限 |
-| 014 | `014_post_security_snssdk_passport_open_send_code.py` | POST security.snssdk.com/passport/open/send_code/ | ⚠️ 上游返回 error_code=16 该应用无权限 |
-| 015 | `015_post_security_snssdk_passport_auth_login.py` | POST security.snssdk.com/passport/auth/login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试 |
-| 016 | `016_post_security_snssdk_passport_auth_one_login.py` | POST security.snssdk.com/passport/auth/one_login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试 |
-| 017 | `017_post_security_snssdk_passport_auth_bind_login.py` | POST security.snssdk.com/passport/auth/bind_login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试 |
-| 018 | `018_get_open_client_douyin_passport_open_action.py` | GET open-client.douyin.com/passport/open/{action} | ⚠️ 上游返回 error_code=7 系统繁忙，请稍后再试 |
-| 019 | `019_get_fqnovel_reading_bookapi_multi_detail_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/multi-detail/v2/ | ⚠️ HTTP 200 但响应体为空 |
-| 020 | `020_get_fqnovel_reading_bookapi_ranklist_sequence_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/ranklist/sequence/v2/ | ⚠️ 上游业务失败：code=100103 PARAM_INVALID |
-| 021 | `021_get_fqnovel_reading_bookapi_ranklist_random_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/ranklist/random/v2/ | ⚠️ 上游业务失败：code=100103 PARAM_INVALID |
-| 025 | `025_get_fqnovel_reading_bookapi_read_progress_sync_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/sync/v2/ | ❌ 未通过：HTTP 404 |
-| 026 | `026_get_fqnovel_reading_bookapi_read_progress_get_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/get/v2/ | ❌ 未通过：HTTP 404 |
-| 027 | `027_get_fqnovel_reading_bookapi_read_progress_item_sync_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/item/sync/v2/ | ❌ 未通过：HTTP 404 |
-| 028 | `028_get_fqnovel_reading_bookapi_read_progress_upload_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/upload/v2/ | ❌ 未通过：HTTP 404 |
-| 029 | `029_get_fqnovel_reading_bookapi_read_history_update_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_history/update/v2/ | ❌ 未通过：HTTP 404 |
-| 031 | `031_get_fqnovel_reading_bookapi_audio_playurl.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/audio/playurl/ | ❌ 未通过：HTTP 404 |
-| 036 | `036_get_fqnovel_reading_bookapi_plan_v.py` | GET api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/plan/v | ⚠️ 上游业务失败：code=100103 PARAM_INVALID |
-| 047 | `047_get_fqnovel_reading_ugc_postdata_detail_v.py` | GET api3-normal-sinfonlinea.fqnovel.com/reading/ugc/postdata/detail/v | ⚠️ 参数已按文档补全 |
-| 054 | `054_get_reading_snssdk_reading_reader_full_v.py` | GET reading.snssdk.com/reading/reader/full/v/ | ⚠️ 参数已按文档补全 |
-| 055 | `055_get_fqnovel_reading_reader_batch_full_v.py` | GET api5-normal-sinfonlineb.fqnovel.com/reading/reader/batch_full/v | ⚠️ 参数已按文档补全 |
-| 056 | `056_get_novel_snssdk_api_novel_book_reader_content_v1.py` | GET novel.snssdk.com/api/novel/book/reader/content/v1 | ⚠️ 参数已按文档补全 |
-| 058 | `058_post_fqnovel_novel_commentapi_comment_list_group_id_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/comment/list/{group_id}/v1 | ⚠️ 参数已核对 |
-| 059 | `059_post_fqnovel_novel_commentapi_comment_add_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/comment/add/v1/ | ⚠️ 参数已核对 |
-| 060 | `060_post_fqnovel_novel_commentapi_reply_add_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/reply/add/v1/ | ⚠️ 参数已核对 |
-| 063 | `063_post_fqnovel_reading_ugc_novel_comment_digg_v.py` | POST api5-normal-sinfonlineb.fqnovel.com/reading/ugc/novel_comment/digg/v | ⚠️ 参数已补齐 |
-| 071 | `071_post_fqnovel_novel_player_multi_video_model_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/ | ⚠️ 参数已按文档补齐 |
-| 073 | `073_post_fqnovel_novel_player_video_model_v1.py` | POST api3-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/ | ⚠️ 参数已按文档补齐 |
-| 078 | `078_post_reading_snssdk_reading_crypt_registerkey.py` | POST reading.snssdk.com/reading/crypt/registerkey | ⚠️ 参数已按文档补齐 |
-| 090 | `090_post_fqnovel_reading_distribution_bookshelf_folder_detail_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/reading/distribution/bookshelf_folder/detail/v1/ | ⚠️ 参数已核对 |
+| 005 | `005_post_fqnovel_reading_crypt_registerkey.py` | POST api5-normal-sinfonlinea.fqnovel.com/reading/crypt/registerkey | ⚠️ 上游业务失败：code=500002 verify fail（2026-12-20 实跑；需加密 content 体） |
+| 006 | `006_get_fqnovel_reading_reader_full_v.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/reader/full/v | ⚠️ HTTP 200 但响应体为空（2026-12-20 实跑） |
+| 012 | `012_get_security_snssdk_passport_account_info_v2.py` | GET security.snssdk.com/passport/account/info/v2/ | ⚠️ 上游返回 error_code=13 会话过期，请重新登录（2026-12-20 实跑） |
+| 013 | `013_get_security_snssdk_passport_open_token_info.py` | GET security.snssdk.com/passport/open/token_info/ | ⚠️ 上游返回 error_code=16 该应用无权限（2026-12-20 实跑） |
+| 014 | `014_post_security_snssdk_passport_open_send_code.py` | POST security.snssdk.com/passport/open/send_code/ | ⚠️ 上游返回 error_code=16 该应用无权限（2026-12-20 实跑） |
+| 015 | `015_post_security_snssdk_passport_auth_login.py` | POST security.snssdk.com/passport/auth/login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试（2026-12-20 实跑） |
+| 016 | `016_post_security_snssdk_passport_auth_one_login.py` | POST security.snssdk.com/passport/auth/one_login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试（2026-12-20 实跑） |
+| 017 | `017_post_security_snssdk_passport_auth_bind_login.py` | POST security.snssdk.com/passport/auth/bind_login/ | ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试（2026-12-20 实跑） |
+| 018 | `018_get_open_client_douyin_passport_open_action.py` | GET open-client.douyin.com/passport/open/{action} | ⚠️ 上游返回 error_code=7 系统繁忙，请稍后再试（2026-12-20 实跑） |
+| 019 | `019_get_fqnovel_reading_bookapi_multi_detail_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/multi-detail/v2/ | ⚠️ HTTP 200 但响应体为空（2026-12-20 实跑） |
+| 020 | `020_get_fqnovel_reading_bookapi_ranklist_sequence_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/ranklist/sequence/v2/ | ⚠️ 上游业务失败：code=100103 PARAM_INVALID（2026-12-20 实跑） |
+| 021 | `021_get_fqnovel_reading_bookapi_ranklist_random_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/ranklist/random/v2/ | ⚠️ 上游业务失败：code=100103 PARAM_INVALID（2026-12-20 实跑） |
+| 025 | `025_get_fqnovel_reading_bookapi_read_progress_sync_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/sync/v2/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 026 | `026_get_fqnovel_reading_bookapi_read_progress_get_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/get/v2/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 027 | `027_get_fqnovel_reading_bookapi_read_progress_item_sync_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/item/sync/v2/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 028 | `028_get_fqnovel_reading_bookapi_read_progress_upload_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/upload/v2/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 029 | `029_get_fqnovel_reading_bookapi_read_history_update_v2.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_history/update/v2/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 031 | `031_get_fqnovel_reading_bookapi_audio_playurl.py` | GET api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/audio/playurl/ | ❌ 未通过：HTTP 404（2026-12-20 实跑） |
+| 036 | `036_get_fqnovel_reading_bookapi_plan_v.py` | GET api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/plan/v | ⚠️ 上游业务失败：code=100103 PARAM_INVALID（2026-12-20 实跑） |
+| 047 | `047_get_fqnovel_reading_ugc_postdata_detail_v.py` | GET api3-normal-sinfonlinea.fqnovel.com/reading/ugc/postdata/detail/v | ⚠️ 参数已按文档补全（2026-12-20 实测）：有效格式 post_id 返回 code=101031 该帖子已被删除（需真实 UGC 帖子 id） |
+| 054 | `054_get_reading_snssdk_reading_reader_full_v.py` | GET reading.snssdk.com/reading/reader/full/v/ | ⚠️ 参数已按文档补全（2026-12-20 实测）：仍 HTTP 200 空响应（旧 full/v 网关拦截，文档建议改 full/mget） |
+| 055 | `055_get_fqnovel_reading_reader_batch_full_v.py` | GET api5-normal-sinfonlineb.fqnovel.com/reading/reader/batch_full/v | ⚠️ 参数已按文档补全（2026-12-20 实测）：仍 code=110 ERROR（旧 batch_full 通道已废弃） |
+| 056 | `056_get_novel_snssdk_api_novel_book_reader_content_v1.py` | GET novel.snssdk.com/api/novel/book/reader/content/v1 | ⚠️ 参数已按文档补全（2026-12-20 实测）：仍 code=1101001（需 DH y 头解密，非 query 参数问题） |
+| 058 | `058_post_fqnovel_novel_commentapi_comment_list_group_id_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/comment/list/{group_id}/v1 | ⚠️ 参数已核对（2026-12-20 实测）：body 补 cursor 后仍 code=110001 未知异常（服务端 handler 缺省） |
+| 059 | `059_post_fqnovel_novel_commentapi_comment_add_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/comment/add/v1/ | ⚠️ 参数已核对（2026-12-20 实测）：code=103008 无社区功能（需登录态/社区开关，非参数问题） |
+| 060 | `060_post_fqnovel_novel_commentapi_reply_add_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/reply/add/v1/ | ⚠️ 参数已核对（2026-12-20 实测）：code=103008 无社区功能（需登录态/社区开关，非参数问题） |
+| 063 | `063_post_fqnovel_reading_ugc_novel_comment_digg_v.py` | POST api5-normal-sinfonlineb.fqnovel.com/reading/ugc/novel_comment/digg/v | ⚠️ 参数已补齐（2026-12-20 实测）：默认 comment_id 改真实书评 id，仍 code=101030 需登录态 |
+| 071 | `071_post_fqnovel_novel_player_multi_video_model_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/ | ⚠️ 参数已按文档补齐（2026-12-20 实测）：仍 HTTP 200 空响应（phoenix 网关拦截） |
+| 073 | `073_post_fqnovel_novel_player_video_model_v1.py` | POST api3-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/ | ⚠️ 参数已按文档补齐（2026-12-20 实测）：仍 HTTP 200 空响应（phoenix 网关拦截） |
+| 078 | `078_post_reading_snssdk_reading_crypt_registerkey.py` | POST reading.snssdk.com/reading/crypt/registerkey | ⚠️ 参数已按文档补齐（2026-12-20 实测）：仍 code=500002 verify fail（content 需 AES 加密注册串，非普通参数） |
+| 090 | `090_post_fqnovel_reading_distribution_bookshelf_folder_detail_v1.py` | POST api5-normal-sinfonlineb.fqnovel.com/reading/distribution/bookshelf_folder/detail/v1/ | ⚠️ 参数已核对（2026-12-20 实测）：folder_id=0 仍 code=100001 网络错误（需登录/真实 folder_id；本机 folder list 为空） |
 
 ### 文档 → 脚本 对照表（81 篇）
 
