@@ -1,5 +1,10 @@
 # 全端点参考（48 条路由，2026-12-13 实测）
 
+
+> 📂 **每端点一个 md 的超级文档**：见 [endpoints/README.md](endpoints/README.md)
+> （2026-12-20 更新：只收录番茄官方端点，来源 = 上传的 API 逆向文档 29 篇 + GodBook/fanqie-pure-reader 52 篇，共 81 篇）。
+
+
 > 由 `src/endpoints/*.rs` 自动抽取；`scripts/api/NN_<route>.py` 可独立运行。
 > 签名（x-argus / x-ladon / x-ss-stub）与 CM 解密全部内置于 `scripts/fqsign.py`。
 

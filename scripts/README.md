@@ -51,3 +51,19 @@ python3 06_search.py 诡舍      # 搜索
 
 - `fqsign.py` —— SM3 / Simon / protobuf / x-argus / x-ladon / CM(NOTP-DH+AES)
 - `fqclient.py` —— 请求封装 + 9 个端点函数 + HTML 转文本
+
+
+---
+
+## scripts/endpoints/ —— 番茄官方端点逐脚本（87 个）
+
+`scripts/endpoints/` 是**番茄官方** App/Web 端点集合（`docs/endpoints/` 81 篇，来源：上传逆向文档 29 篇 + GodBook/fanqie-pure-reader 52 篇）。
+按 **(method, host, path)** 去重后每个端点一个脚本，共 **87** 个（编号 001–078、084–092），
+`scripts/endpoints/README.md` 有总表（含实测 ✅/⚠️/❌）、**失败清单**与「文档 → 脚本」81 行对照表。
+
+```bash
+python3 scripts/endpoints/00_run_all.py      # 全部跑一遍（末尾汇总 + 失败清单）
+python3 scripts/endpoints/_verify_coverage.py # 文档↔脚本覆盖校验
+```
+
+> 只保留番茄官方端点；自有网关 / novel-sound / 书旗端点已移除。

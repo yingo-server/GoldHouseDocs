@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+状态: ⚠️ 上游返回 error_code=7 访问太频繁，请稍后再试（2026-12-20 实跑）
+
+POST https://security.snssdk.com/passport/auth/one_login/
+
+端点: POST /passport/auth/one_login/
+方法: POST
+Host: security.snssdk.com
+Path: /passport/auth/one_login/
+签名: 免签名 —— urllib 直连（带浏览器 UA / Referer）
+来源:
+  - docs/endpoints/s1-upload/016-post-https-security-snssdk-com-passport-auth-one-login.md
+备注:
+  说明：登录族（表中的缩写 one_login/，按同组前缀展开为 /passport/auth/one_login/，原文未逐字写出完整路径）
+
+用法: python3 scripts/endpoints/016_post_security_snssdk_passport_auth_one_login.py   （--set k=v 追加 query；--body JSON 覆盖请求体）"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+HOST = "https://security.snssdk.com"
+PATH = "/passport/auth/one_login/"
+METHOD = "POST"
+REFERER = ""
+
+UA = ("Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36")
+DEFAULT_PARAMS = {
+    "aid": "1967"
+}
+DEFAULT_BODY = None
+COOKIE = os.environ.get("OB_COOKIE", "")
+
+
+def build_path(ctx=None):
+    try:
+        return PATH.format(**{k: urllib.parse.quote(str(v), safe="") for k, v in (ctx or {}).items()})
+    except (KeyError, IndexError, ValueError):
+        return PATH
+
+
+def build_url(params=None):
+    p = dict(DEFAULT_PARAMS)
+    p.update(params or {})
+    q = urllib.parse.urlencode({k: v for k, v in p.items() if v not in ("", None)})
+    return HOST + build_path(p) + ("?" + q if q else "")
+
+
+def fetch(params=None, body=None, timeout=30):
+    """免签名直连（urllib），返回解析后的 JSON 或 {_status/_error/_raw}。"""
+    url = build_url(params)
+    headers = {"User-Agent": UA, "Accept": "application/json, text/plain, */*"}
+    if REFERER:
+        headers["Referer"] = REFERER
+    if COOKIE:
+        headers["Cookie"] = COOKIE
+    data = None
+    if METHOD != "GET":
+        payload = body if body is not None else DEFAULT_BODY
+        if payload is None:
+            payload = ""
+        if isinstance(payload, str):
+            data = payload.encode("utf-8")
+        else:
+            data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        headers["Content-Type"] = "application/json; charset=utf-8"
+    req = urllib.request.Request(url, data=data, headers=headers, method=METHOD)
+    status = 0
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read().decode("utf-8", "replace")
+            status = r.status
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", "replace")
+        status = e.code
+    except Exception as e:  # noqa: BLE001
+        print(f"status=0 error={type(e).__name__}: {e}")
+        return {"_status": 0, "_error": f"{type(e).__name__}: {e}"}
+    try:
+        js = json.loads(raw)
+    except ValueError:
+        js = {"_status": status, "_raw": raw[:2000]}
+    if isinstance(js, dict):
+        js.setdefault("_status", status)
+    return js
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description="POST https://security.snssdk.com/passport/auth/one_login/ — /passport/auth/one_login/")
+    # 本端点无路径参数
+    ap.add_argument("--set", action="append", default=[], metavar="K=V",
+                    help="追加/覆盖 query 参数，可重复")
+    ap.add_argument("--body", default=None, help="JSON 请求体（覆盖默认）")
+    args = ap.parse_args(argv[1:])
+
+    ctx = {}
+    overrides = {}
+    for item in args.set:
+        if "=" in item:
+            k, v = item.split("=", 1)
+            overrides[k.strip()] = v
+    js = fetch(overrides, args.body)
+    print(json.dumps(js, ensure_ascii=False)[:2000])
+    st = js.get("_status") if isinstance(js, dict) else None
+    key = "code" if isinstance(js, dict) and "code" in js else "_status"
+    print(f"{key}={js.get(key) if isinstance(js, dict) else None}")
+    return 0 if (st in (200, None) or (isinstance(js, dict) and js.get("code") == 0)) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv) or 0)

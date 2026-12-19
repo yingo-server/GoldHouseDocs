@@ -1,5 +1,10 @@
 # 番茄 App 网关 API 文档（OriginalBook）
 
+
+> 📂 **每端点一个 md 的超级文档**：见 [endpoints/README.md](endpoints/README.md)
+> （2026-12-20 更新：只收录番茄官方端点，来源 = 上传的 API 逆向文档 29 篇 + GodBook/fanqie-pure-reader 52 篇，共 81 篇）。
+
+
 > 整理自 `fanqie-pure-reader`（Rust 参考实现，56 个端点 + 完整签名栈）与
 > `libfanqie_novel_downloader_tauri.so` 逆向分析。全部实测于 2026-12-12。
 > 所有请求走 **App 网关**（api5-normal-\*.fqnovel.com 等），**免登录**，
