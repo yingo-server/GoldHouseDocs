@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: ❌ 未通过：HTTP 404（2026-12-20 实跑）
+状态: ❌ 占位路径 404（2026-12-20）——音频播放真实端点 POST api5-sinfonlineb.novelfm.com/novelfm/playerapi/video_model/mget/v1（068 ✅）、GET /reading/bookapi/audio/detail/（030 ✅）
 
 (原文未标注方法) https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/audio/detail|playurl|toneinfo/
 

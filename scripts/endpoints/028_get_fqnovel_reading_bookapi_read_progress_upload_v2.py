@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: ❌ 未通过：HTTP 404（2026-12-20 实跑）
+状态: ❌ 占位路径 404（2026-12-20）——read_progress 真实端点为 list/v1、get/v1（087/088 ✅）
 
 (原文未标注方法) https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/read_progress/sync|get|item/sy
 
