@@ -10,6 +10,19 @@
 - 设备身份（脚本内置默认，已实测可用）：`device_id=4447944712936391`、`install_id=4447944712940487`、`openudid=eb14c4a8319ec729`、`uid=2165407966301368`
 - 运行：`python3 scripts/endpoints/NNN_*.py [--set k=v ...] [--body '<json>']`（`00_run_all.py` 可批量重跑）
 
+### 功能一览（56 端点按能力分组）
+
+- **搜索**：001 `GET /api/novel/channel/homepage/search/search/v1/`、022 `GET /reading/bookapi/search/hot-search/v2/`、023 `GET /reading/bookapi/search/suggest/v2/`、037 `GET /reading/bookapi/search/tab/v`、038 `GET /api/novel/channel/homepage/search/search/v1/`、039 `GET /reading/bookapi/search/cue/v`、040 `GET /reading/bookapi/search/rank_list/v2/`
+- **书籍详情/分享**：004 `GET /reading/bookapi/detail/v2/`、045 `GET /reading/bookapi/detail/v`、051 `GET /reading/user/share/info/v`、052 `GET /reading/bookapi/excerpt/list/v`、053 `GET /reading/user/share/short_url/`
+- **目录**：002 `GET /reading/bookapi/directory/all_items/v`、003 `GET /api/reader/directory/detail`、046 `GET /api/novel/book/directory/list/v1/`、050 `GET /api/novel/book/directory/detail/v/`
+- **正文(CM 解密) + 章节摘要**：057 `POST /novelfm/playerapi/full/mget/v1/`、065 `GET /reading/reader/item_summary/mget/v`
+- **书评/段评/楼中楼**：010 `GET /reading/ugc/novel_comment/book/v2/`、011 `GET /reading/ugc/novel_comment/item/v2/`、049 `GET /reading/ugc/item/mix_data/get/v`、061 `POST /novel/commentapi/idea/list/{item_id}/v1/`、062 `POST /novel/commentapi/reply/list/{comment_id}/v1/`、064 `GET /reading/ugc/novel_comment/book/v/`、066 `GET /reading/ugc/novel_comment/topic/v1/`、067 `GET /reading/ugc/topic/content/v1/`
+- **书城/分类/换一换/推荐**：007 `GET /reading/bookapi/bookmall/homepage/v2/`、008 `GET /reading/bookapi/bookmall/tab/v2/`、009 `GET /reading/bookapi/category/list/v2/`、034 `GET /reading/bookapi/bookmall/tab/v`、035 `GET /reading/bookapi/bookmall/cell/change/v`、041 `GET /reading/bookapi/new_category/front/v`、044 `GET /reading/bookapi/bookmall/cell/change/v1/`、048 `GET /reading/reader/book/recommend_data_plan/v`
+- **有声/视频**：030 `GET /reading/bookapi/audio/detail/`、032 `GET /reading/bookapi/audio/toneinfo/`、033 `GET /reading/reader/audio/playinfo/`、068 `POST /novelfm/playerapi/video_model/mget/v1`、069 `GET /api/novel/audio/speech/text/v1/`、070 `GET /reading/reader/audio/timepoint/`、072 `POST /novel/player/video_detail/v1/`、074 `GET /reading/reader/video/timepoint/`
+- **用户**：042 `GET /reading/user/basic_info/get/v`、043 `GET /reading/ugc/person/bookshelf/v`、077 `POST /reading/user/privilege/add/v/`
+- **书架/阅读进度/历史**：024 `GET /reading/bookapi/bookshelf/list/v2/`、084 `GET /reading/bookapi/read_history/list/v1/`、085 `GET /reading/bookapi/bookshelf/list/v1/`、086 `GET /reading/bookapi/bookshelf/info/v1/`、087 `GET /reading/bookapi/read_progress/list/v1/`、088 `POST /reading/bookapi/read_progress/get/v1/`、089 `POST /reading/distribution/bookshelf_folder/list/v1/`、091 `GET /reading/bookapi/bookshelf/topping/get/v1/`、092 `GET /reading/bookapi/bookshelf/tab/v1/`
+- **设备/风控**：075 `POST /service/2/device_register/`、076 `GET /service/2/app_alert_check/`
+
 ### 主机分布
 
 | Host | 端点数 |
@@ -109,6 +122,29 @@ version_code=72432 version_name=7.2.4.32
 aid=3040 app_name=novelapp channel=0 device_platform=android device_type=UGFFI55
 os_version=0 version_code=58932 version_name=5.8.9.32
 ```
+
+### 1.7 怎么调用（只靠本文档即可复现）
+
+```python
+import sys; sys.path.insert(0, 'scripts')
+import fqclient
+
+# 签名端点：params = 本节给的 Query 参数（缺的由 base724() 补齐）
+r = fqclient.request('https://api5-normal-sinfonlinea.fqnovel.com/reading/ugc/novel_comment/book/v2/',
+                     params={'book_id':'7143038691944959011','aid':'1967','offset':'0','count':'20'})
+# 带 body 的 POST：body 必须紧凑 JSON 字符串（separators=(',',':')）
+r = fqclient.request('https://api5-normal-sinfonlineb.fqnovel.com/novel/commentapi/reply/list/7669423995826684731/v1/',
+                     params=fqclient.base724(), method='POST',
+                     body='{"comment_id":"7669423995826684731","comment_source":5,"count":30}')
+# 免签名端点：fqclient.request(..., ua='Mozilla/5.0 ... Chrome/120 ... Safari/537.36')，或 urllib + Referer
+print(r['code'], len(r['data'].get('comment') or []))
+```
+
+- `fqclient.request(url, params=None, body=None, method='GET', ua=..., verbose=True)`：自动生成 5 个签名头，走 curl 发送，返回解析后的 JSON。
+- `fqclient.base724(**extra)`：§1.6 的 26 项默认参数 dict（含 `iid`/`device_id`）。
+- 正文（057）：`cm = fqsign.CM(); key = cm.handshake()` → body `{'book_id','item_ids','key'}` → 对每个 `item_infos[id]` 调 `cm.decrypt(item['key'], item['content'])`。
+- 底层：`fqsign.build_headers(query, device_id, install_id, body=None, ts=None, aid=1967, license_id=1611921764)` 返回全部签名头。
+
 
 ## 2. 评论 / 段评数据结构（实测）
 
@@ -5372,6 +5408,16 @@ data.comment: { comment_id, common{ comment_type, content{text}, create_timestam
 - **实测**: ✅ 实测通过 HTTP 200，55B（2026-12-19 实跑）
 - **Query 参数**: 无
 
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "server_time": "int",
+   "device_id": "int",
+   "install_id": "int"
+  }
+  ```
+
 - **备注**: 位置：rust/src/device/register.rs:286-323（device_register）
 
 ### 076. GET /service/2/app_alert_check/
@@ -5382,6 +5428,14 @@ data.comment: { comment_id, common{ comment_type, content{text}, create_timestam
 - **脚本**: `scripts/endpoints/076_get_ichannel_snssdk_service_2_app_alert_check.py`
 - **实测**: ✅ 实测通过 HTTP 200，21B（2026-12-19 实跑）
 - **Query 参数**: 无
+
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "message": "str"
+  }
+  ```
 
 - **备注**: 位置：rust/src/device/register.rs:326-377（app_alert_check）
 
