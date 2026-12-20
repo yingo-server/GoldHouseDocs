@@ -36,7 +36,8 @@ def _curl(url: str, method: str, headers: dict, body: bytes | None,
 
 
 def request(url: str, params: dict | None = None, body: str | None = None,
-            method: str = "GET", ua: str = f.UA, verbose: bool = True) -> dict:
+            method: str = "GET", ua: str = f.UA, verbose: bool = True,
+            headers_extra: dict | None = None) -> dict:
     """发一个已签名请求，返回解析后的 JSON（或 {_raw}/{_status}）。"""
     q = f.canonical_query(params or {})
     full = f"{url}?{q}" if q else url
@@ -45,6 +46,8 @@ def request(url: str, params: dict | None = None, body: str | None = None,
     headers["User-Agent"] = ua
     if body is not None:
         headers["content-type"] = "application/json; charset=utf-8"
+    if headers_extra:
+        headers.update(headers_extra)
 
     cmd = ["curl", "-sS", "--http1.1", "--max-time", "40", "-X", method,
            "-w", "\n__STATUS__%{http_code}", full]

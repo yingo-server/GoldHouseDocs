@@ -1,0 +1,138 @@
+# 附录：数据源算法与未实测端点
+
+> 数据源（2026-12-21 重做）：`GodBook/fanqie-pure-reader` v2.4.2（commit `d9ed7d01`）、
+> `Maicy0609/fanqie-api-collection`（`692fea5`）、`linzj/fanqie-dl`（`7c3c57f`）。
+> 本文记录这三份源码里出现、但主文档 §1 签名栈之外的算法，以及未实测通过的端点清单。
+> 标注「实测」表示本仓库脚本跑过 `code=0`；「源码」表示只从三个数据源源码读到，未实测。
+
+## A. 请求签名（主文档 §1 之外）
+
+### A.1 通用签名（已实测，见 API.md §1）
+
+`x-argus` / `x-ladon` / `x-ss-stub` / `x-khronos` / `x-ss-req-ticket` 的完整实现与常量在
+`docs/API.md` §1，`scripts/fqsign.py`。三份新数据源的核心常量与主文档一致：
+
+- 纯净阅读 `rust/src/sign/argus.rs:13-15`：`ARGUS_SIGN_KEY_HEX=fc78e0a9…5304`、
+  `ARGUS_AES_KEY_HEX=d31e3718288a1027baab59f146a09a9c`、`ARGUS_AES_IV_HEX=ea180a0336ed352fcd24e4d50018ae54`；
+  `ARGUS_551_PREFIX=[f2,81]`、`MAGIC8=[f2,f7,fc,ff,f2,f7,fc,ff]`、`TAIL9=[ea,fb,2c,fe,85,68,51,91,54]`（:118-120）。
+- `x-ladon`：`rust/src/sign/ladon.rs:7,49,78,95`（34 轮 ARX，与主文档一致）。
+- `x-argus` 的 `aid` 从 query 读（`mod.rs:47` `aid_from_query`），`license_id=1611921764`。
+- 纯净阅读默认**不启用** `x-gorgon`（`enable_gorgon=false`，`sign/mod.rs:38-44`）。
+
+### A.2 `a_bogus`（fanqienovel.com 目录，源码）
+
+`fanqienovel.com/api/reader/directory/detail` 的书源页（`bookSourceUrl` 站内）调用需要：
+`bookId` + `msToken`（随机 182 字符）+ `a_bogus`（`abogus.rs::generate_a_bogus("bookId=…", UA)`），
+纯净阅读 `book.rs:78,97`。`abogus.rs`：`ABOGUS_TABLES`(:5)、`ab_sm3`(:81)、`rc4`(:182)、
+`ab_result_encrypt`(:205)、`ab_generate_random_str`(:248)、`ab_generate_rc4_bb_str`(:260)、
+`generate_a_bogus`(:398)。本仓库未实现该算法，目录走签名型 `directory/all_items/v`（002）。
+
+### A.3 正文加密（三种并存）
+
+| 通道 | 端点 | 算法 | 源码位置 |
+|---|---|---|---|
+| CM（已实测，脚本 057） | `POST /novelfm/playerapi/full/mget/v1/` | 3072-bit MODP DH + AES-128-CBC + gzip | 主文档 §1.3；pure `upstream/cm.rs:74,92,108` |
+| `full/v` / `batch_full/v`（c 域） | `GET /reading/reader/full/v/?…` | `decrypt_upstream(content, device.secret_key)`：AES-128-CBC/PKCS7 + gzip（`crypto.rs:196` `MAX_GUNZIP_BYTES=64MB`） | pure `content.rs:12-43,141`；maicy `content.rs:17-25` |
+| DH（novel.snssdk.com） | `GET /api/novel/book/reader/content/v1` | 请求头 `y: <DH y>`、响应头 `y`/`c`；`data.content` 用 `dh::decrypt_dh_content(y, c, state)`（AES-256-CBC）解密 | pure `dhcontent.rs:22-108`、`upstream/dh.rs:10-143` |
+
+### A.4 DH 正文握手（源码，未实测）
+
+- 素数 `DH_PRIME_DEC`（3071 位，`dh.rs:10` 整串）、`g`（`dh.rs:26`）、`DHState`（`dh.rs:36`）。
+- `generate_y()`（`dh.rs:69`）：随机 32B 私钥 `a`，`Y = g^a mod p`，`AES-128-CBC(pkcs7(Y), dh_req_key())`
+  → base64 作为请求头 `y`；`dh_req_key()` = base64 `rCXGfd2POMGzeiNIgo4iLg==`（`dh.rs:62`）。
+- 响应头 `c`（c=1 时 content 为密文标记）与 `y`（服务端公钥）进 `decrypt_dh_content`（`dh.rs:98`）。
+- 请求 header（`dhcontent.rs:22`）：
+  `User-Agent: com.ss.android.article.news/13400 (Linux; U; Android 10; zh_CN; tb8788p1_64_bsp; Build/QQ3A.200805.001; Cronet/TTNetVersion:fc4cebd3 2024-12-10 QuicVersion:d9628e3d 2024-10-11)`，
+  `Accept-Encoding: gzip, deflate`，`y: <DH y>`。
+
+### A.5 c 域正文 `CHAPTER_BAG` 与 `chapter_envelope`（Maicy，源码）
+
+- `content.rs:17` `CHAPTER_BAG`：`iid=…&device_id=…&ac=wifi&channel=vivo_8662_64&aid=8662&app_name=novelread&version_code=74532&version_name=7.4.5.32&…`。
+- 正文 URL：`https://api5-normal-sinfonlinec.fqnovel.com/reading/reader/full/v/?{CHAPTER_BAG}&item_id={item_id}`（`content.rs:21`）；
+  批量：`…/batch_full/v?{CHAPTER_BAG}&item_ids={ids}&key_register_ts=0&book_id={book_id}&req_type=1`（:24）。
+- `chapter_envelope=true` 触发 `sign::v5::chapter_envelope_url`（`client.rs:422`、`v5.rs:1100`）。
+- 实测（maicy）旧 aid=1967 包回空/110，故改 aid=8662/7.4.5.32。
+
+### A.6 短剧 V5 签名（Maicy `sign/v5.rs`，源码）
+
+- 常量（`v5.rs:19-42`）：`APP_ID=8662`、`VERSION_CODE=74332`、`VERSION_NAME=7.4.3.32`、
+  `CHANNEL=vivo_8662_64`、`DEVICE_TYPE=PGT-AN10`、`LICENSE=646637794`、`ARGUS_LICENSE=1611921764`、
+  UA `com.phoenix.read/74332 (…)`；`MAGIC[16]`、`SIGN_KEY[32]`、`v5_tables::{HASH_TABLE,SBOX}`。
+- 函数：`sign_playback_v5`(:810)、`sign_playback_v5_get`(:853)、`sign_anonymous_playback_v5`(:925)、
+  `chapter_envelope_url`(:1100)。
+- 四道门（`video.rs`）：`AnonymousV5` / `V5Player`（`api5-normal-sinfonlinea` `/novel/player/multi_video_model/player/v1`）/
+  `VideoModel`（`api5-normal-sinfonlinec|b` `/novel/player/multi_video_model/v1/`）/
+  `video_tab`（`GET /reading/bookapi/video_tab/multi_video_model/v1/`，`sign_playback_v5_get`）。
+- 旧版：`POST /novel/player/video_model/v1/`（`api3-normal-sinfonlinea`，`video.rs:36,249-273`）、
+  `POST /novel/player/multi_video_detail/v1/`（`series_batch`，`video.rs:3025`）。
+
+### A.7 CENC 与 spade 密钥（Maicy `video.rs`，源码）
+
+- `encrypt_info{encrypt,kid,spade_a,encryption_method:"cenc-aes-ctr"}`（`video.rs:2311`）。
+- `SPADE_CONSTANTS[64]`（:28）、`decrypt_spade_url(value, key_seed)`（:2846）、`derive_spade_content_key(value)`（:2880）。
+- MP4 CENC-AES-CTR 解密：`mp4_needs_cenc_decrypt`(:4098)、`build_cenc_index`(:4151)、`apply_cenc_index`、
+  `cenc_index_for_file`(:3684)、key sidecar `write_key_sidecar/read_key_sidecar`(:3590/:3597)。
+
+### A.8 书旗加密口（源码）
+
+- host `https://ocean.shuqireader.com`；三端点：`POST /sqan/render/render/search/native_v3`、
+  `POST /sqan/sqapi/bff/api/v1/reader/titlepage`、`POST /sqan/sqapi/bff/api/v1/reader/chapterinfo`。
+- 固定 9 头（`upstream/shuqi/request.rs:91-101`）：`content-type: application/x-www-form-urlencoded`、
+  `user-agent: okhttp/3.12.13`、`x-sq-req-platform: an`、`x-sq-s-key: 23011413`、`x-sq-sv: 3.0`、
+  `x-sq-public: <xor_base64(public)>`、`x-sq-req-encrypt: sdk`、`x-sq-req-encrypt-param: x-sq-public`、`x-sq-api-encrypt: 1`。
+- 密钥：`GATEWAY_KEY="sq_app_gateway"`、`SG_APP_KEY="23011413"`、`SV="3.0"`、`KS_B64`（`crypto.rs:43`）；
+  `sign(row, SKEY)`（`crypto.rs:78`）、`enc18(uid, ts)`（:109）、`xor_base64`（:168）。
+- 公共参数 35 键（`params.rs:18-53`，`user_id=8158804976`、`ver=261013`、`appVer=12.7.0.268` 等）。
+
+### A.9 设备注册链加密（纯净阅读 `device/crypto.rs`，源码）
+
+- `TT_FIXED_STRING_B64`(:7)、`TT_MAGIC=[0x74,0x63,0x05,0x10,0x00,0x00]`(:9)、
+  `REGISTER_KEY_MASTER_HEX=ac25c67ddd8f38c1b37a2348828e222e`(:11)、
+  `REGISTER_KEY_REQ_KEY_B64=rCXGfd2POMGzeiNIgo4iLg==`(:12)；
+  `tt_encrypt(data, random32)`(:18)、`decrypt_register_key`(:58)、`encrypt_register_key_request`(:84)、
+  `reverse_hex`(:114)、`random_alnum`(:131)、`uuid_v4`(:150)、`rand_mac`(:163)。
+- 设备注册 `POST https://log.snssdk.com/service/2/device_register/`（`register.rs:288`），32 键 query（`register.rs:96-140`）。
+
+### A.10 linzj 的 Helios/Medusa（源码，未被本仓库采用）
+
+`linzj/fanqie-dl` 逆向 `libmetasec_ml.so`（v7.1.3.32）得到：服务端只校验 `X-Helios` + `X-Medusa`
+（`ISSUE.md:5-29`），核心是 dynarmic ARM64 JIT 模拟 SO + 内嵌 VM（`signer/emulator.rs:1804-2080`）；
+`X-Helios = base64(R(4) + vm_compute_helios(MD5(R+"1967"), "{ts}-1394812046-1967"))`；
+`X-Medusa` 用 AES-128 key = `MD5("1967"+[ab,7c,fe,85]+"1967")` = `059874c397db2a6594024f0aa1c288c4` 等。
+早期 `X-Argus` 的 SHA-256+AES 实现仅保留在 `signer/argus.rs`（`SIGN_KEY=ac1adaae…56c28c`），不在生产路径。
+本仓库签名栈用的是主文档的 argus/ladon/sm3/simon，56+ 端点已实测可用，无需 Helios/Medusa。
+
+---
+
+## B. 源码确认但未实测的端点（不收录进 scripts/endpoints）
+
+下列端点来自三份数据源源码，2026-12-21 用本仓库的签名客户端实测未通过（返回空响应 / PARAM_INVALID /
+110001 / 需登录），因此**没有脚本**，仅作线索记录：
+
+| 方法 | Host | Path | 说明 | 实测现象 |
+|---|---|---|---|---|
+| GET | reading.snssdk.com | `/reading/reader/full/v/` | 正文 single（c 域之外） | 200 空 body |
+| GET | api5-normal-sinfonlineb | `/reading/reader/batch_full/v` | 正文批量 | `code 110` |
+| GET | api5-normal-sinfonlinec | `/reading/reader/full/v/` | c 域正文（CHAPTER_BAG） | 200 空 body（需 v5 chapter_envelope） |
+| GET | api5-normal-sinfonlinec | `/reading/reader/full/v1/` | linzj 正文 v1 | 200 空 body |
+| GET | novel.snssdk.com | `/api/novel/book/reader/content/v1` | DH 正文 | `code 1101001`（需 DH `y` 头） |
+| POST | api5-normal-sinfonlineb | `/novel/commentapi/comment/list/{group_id}/v1/` | 旧通用评论/段评 | `Code 110001`（段评恒错，书评同） |
+| POST | api5-normal-sinfonlineb | `/novel/commentapi/comment/add/v1/` | 发评论 | 需登录 |
+| POST | api5-normal-sinfonlineb | `/novel/commentapi/reply/add/v1/` | 发回复 | 需登录 |
+| POST | api5-normal-sinfonlineb | `/reading/ugc/novel_comment/digg/v` | 点赞 | 需登录 |
+| POST | api5-normal-sinfonlineb | `/novel/player/multi_video_model/v1/` | 短剧视频模型 | 200 空 body（需 v5） |
+| POST | api3-normal-sinfonlinea | `/novel/player/video_model/v1/` | 旧短剧视频模型 | — |
+| POST | api5-normal-sinfonlinea | `/novel/player/multi_video_model/player/v1` | V5 播放门 | 需 v5 签名 |
+| GET | api5-normal-sinfonlineb | `/reading/bookapi/video_tab/multi_video_model/v1/` | video_tab 门 | 需 v5 GET 签名 |
+| POST | api5-normal-sinfonlineb | `/novel/player/multi_video_detail/v1/` | 短剧批量详情 | — |
+| POST | ocean.shuqireader.com | `/sqan/render/render/search/native_v3` | 书旗搜索 | 需书旗加密头 |
+| POST | ocean.shuqireader.com | `/sqan/sqapi/bff/api/v1/reader/titlepage` | 书旗详情 | 同上 |
+| POST | ocean.shuqireader.com | `/sqan/sqapi/bff/api/v1/reader/chapterinfo` | 书旗章节 | 同上 |
+| POST | api5-normal-sinfonlinec | `/reading/crypt/registerkey` | 注册解密密钥 | 需专属 body/头（linzj） |
+| GET | api5-normal-sinfonlinec | `/reading/bookapi/search/page/v1/` | linzj 测试用搜索 | `PARAM_INVALID`（需 `_rticket` + `sdk-version:2`） |
+| GET | novel.snssdk.com | `/api/novel/book/directory/list_v2/` | 仅 JNI 测试 URL | 404 |
+| GET | api5-normal-sinfonlineb | `/reading/bookapi/plan/v` | 相关推荐 series_related | `PARAM_INVALID`（需 series_id 短剧 id） |
+
+已实测通过并收录脚本的新端点 7 个：094 帖子详情、095 搜索联想词、
+096 UGC 信息流、097 **段评正文 `idea/comment_list/v`**、098 rank_list、099 `detail/v1`（c 域）、
+100 `directory/all_items/v1`（c 域）。

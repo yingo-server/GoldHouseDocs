@@ -33,6 +33,7 @@ METHOD = "GET"
 
 # 文档示例默认值（可用 --set k=v 覆盖）
 DEFAULT_PARAMS = {
+    "q": "十日终焉"
 }
 
 # 默认 JSON body（POST 用；--body 可覆盖）

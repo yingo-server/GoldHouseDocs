@@ -2,38 +2,51 @@
 
 番茄小说（Fanqie Novel）App / Web API 的逆向文档，加上一套能直接跑的 Python 脚本。
 
-仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 56 个实测能用的接口，抽屉里放的是能跑通的代码。
+仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 63 个实测能用的接口，抽屉里放的是能跑通的代码。
 
 所有签名都在 Python 里算（`x-argus` / `x-ladon` / `x-khronos` / `x-ss-stub` / `x-ss-req-ticket`），
 正文的 3072-bit DH 握手和 AES 解密也是。不需要登录账号，不需要第三方库，不需要开模拟器挂 frida。
 
 ```
-56 个端点，实测 code=0
-1 份单文件文档 docs/API.md（166KB）
+63 个端点，实测 code=0
+1 份单文件文档 docs/API.md（189KB）
 5 个签名头，纯 Python
 0 个第三方依赖
 ```
 
 ## 这里有什么
 
-- **56 个番茄官方端点**，每一个都实测过 `code=0`，脚本就是证据。我们筛掉了 404 占位、需登录、
+- **63 个番茄官方端点**，每一个都实测过 `code=0`，脚本就是证据。我们筛掉了 404 占位、需登录、
   需要加密注册体、服务端异常的条目，仓库里没有跑不了的脚本。
-- **文档只有一个文件** `docs/API.md`。签名算法写到每个 ProtoBuf 字段、每一轮 SIMON；
-  每个端点都给了实测的默认 Query、Body，和**实测返回的字段结构**。
+- **文档**：`docs/API.md` 是主文档（签名算法写到每个 ProtoBuf 字段、每一轮 SIMON；每个端点给实测的默认 Query、Body、返回结构）；
+  `docs/ALGORITHMS.md` 是附录（V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密，以及 21 个源码确认但未实测的端点）。
 - **零依赖**：标准库 + 系统 `curl`。拷走就能用。
 
 | 能力 | 数量 | 端点举例 |
 |---|---:|---|
-| 搜索 | 7 | channel 搜索、`search/tab/v`、`search/cue/v`、热搜、suggest、`rank_list` |
-| 书籍详情 / 分享 | 5 | `detail/v2`、`detail/v`、`excerpt/list`、`share/info`、`share/short_url` |
-| 目录 | 4 | `directory/all_items/v`、web 目录、`novel.snssdk.com` 目录 |
+| 搜索 | 9 | channel 搜索、`search/tab/v`、`search/cue/v`、热搜、suggest（v1/v2）、`rank_list`（v1/v2） |
+| 书籍详情 / 分享 | 6 | `detail/v2`、`detail/v`、`detail/v1`、`excerpt/list`、`share/info`、`share/short_url` |
+| 目录 | 5 | `directory/all_items/v`、`directory/all_items/v1`、web 目录、`novel.snssdk.com` 目录 |
 | 正文 | 2 | `full/mget/v1`（多章批量 + CM 解密）、`item_summary/mget` |
-| 书评 / 段评 / 楼中楼 | 8 | `novel_comment/book/v2`、`novel_comment/item/v2`、`idea/list`、`reply/list` |
-| 书城 / 分类 / 推荐 | 8 | `bookmall/homepage/v2`、`tab/v2`、`category/list/v2`、`new_category/front` |
+| 书评 / 段评 / 楼中楼 | 9 | `novel_comment/book/v2`、`novel_comment/item/v2`、`idea/list`、`reply/list`、**`idea/comment_list/v`（2.4.2 段评正文）** |
+| 书城 / 分类 / 推荐 | 9 | `bookmall/homepage/v2`、`tab/v2`、`category/list/v2`、`new_category/front`、`ugc/feed/cell_data/v` |
 | 有声 / 视频 | 8 | `audio/detail`、`toneinfo`、`playinfo`、`speech/text`、`video_model/mget` |
 | 用户 | 3 | `basic_info/get`、`person/bookshelf`、`privilege/add` |
 | 书架 / 进度 / 历史 | 9 | `bookshelf/list` v2/v1、`bookshelf/tab`、`topping/get`、`read_progress`、`read_history` |
 | 设备 / 风控 | 2 | `device_register`、`app_alert_check` |
+| 社区 / 帖子 | 1 | `ugc/postdata/detail/v` |
+
+## 数据源
+
+2026-12-21 重做本仓库时对照的三个源码仓库：
+
+| 数据源 | 类型 | 用到了什么 |
+|---|---|---|
+| [GodBook/fanqie-pure-reader](https://github.com/GodBook/fanqie-pure-reader) v2.4.2 | Flutter + Rust | 全部端点的最新配方；**2.4.2 新增段评正文 `GET /reading/ugc/idea/comment_list/v/`**（旧 `comment/list` 对段评恒 110001）；`server_channel=38` 段评 recipe；CM/DH 解密 |
+| [Maicy0609/fanqie-api-collection](https://github.com/Maicy0609/fanqie-api-collection) | Rust | 从 fqapp 移植的完整 HTTP 后端：`search/suggest/v`、`ugc/feed/cell_data/v`、短剧/视频 V5 签名、CENC 解密等与纯净阅读的差异点 |
+| [linzj/fanqie-dl](https://github.com/linzj/fanqie-dl) | Rust | libmetasec_ml.so 签名逆向（SHA-256 + AES）、`api5-normal-sinfonlinec` 的 detail/directory v1 变体 |
+
+每个源归纳后的笔记在 `../notes/source5_pure_242.md`、`source6_maicy.md`、`source7_linzj.md`（不在本仓库内）。
 
 ## 跑起来
 
@@ -50,7 +63,7 @@ python3 scripts/endpoints/010_get_fqnovel_reading_ugc_novel_comment_book_v2.py -
 # 正文（密文 + CM 解密）
 python3 scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py
 
-# 56 个全跑一遍
+# 63 个全跑一遍
 python3 scripts/endpoints/00_run_all.py
 ```
 
@@ -73,7 +86,7 @@ print(r['code'], len(r['data']['comment']))
 
 `docs/API.md`，166KB，分四部分：
 
-- **§0 总览**：56 个端点的 Host 分布、按能力分组的功能表
+- **§0 总览**：63 个端点的 Host 分布、按能力分组的功能表
 - **§1 签名与解密**：`x-argus` 的 25 个 ProtoBuf 字段、`x-ladon` 的 34 轮 ARX、
   SM3、SIMON-128/64、`x-ss-stub = md5(body)`；正文的 3072-bit MODP DH、握手格式、
   AES-128-CBC 解密流程；公共默认参数；怎么调用；已知的坑
@@ -96,7 +109,7 @@ docs/API.md           唯一文档（166KB）
 scripts/
   fqsign.py           签名 + SM3/Simon/protobuf + CM 解密
   fqclient.py         请求封装（curl）+ base724()
-  endpoints/          56 个实测通过的端点脚本 + README 总表 + 00_run_all.py
+  endpoints/          63 个实测通过的端点脚本 + README 总表 + 00_run_all.py
   README.md           脚本用法
 ```
 

@@ -1,4 +1,4 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（56 个 · 全部实测通过）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（63 个 · 全部实测通过）
 
 > 只保留**实测通过（code=0）**的 56 个番茄官方端点脚本（2026-12-20 实测）。
 > 31 个未通过（404 占位路径 / 需登录 / 服务端异常 / 已废弃通道等）的脚本已删除。
@@ -38,7 +38,7 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 签名型（fq） | `fqclient.request(url, params=fqclient.base724(**extra), body=..., method=...)`：`x-argus/x-ladon/x-khronos/x-ss-req-ticket`（+有 body 时的 `x-ss-stub`），curl 传输 |
 | 免签名（none） | `urllib.request` 直连 + 浏览器 UA；`fanqienovel.com` 需 `Referer: https://fanqienovel.com/` |
 
-## 总表（56 条，全部实测通过 2026-12-20）
+## 总表（63 条，全部实测通过 2026-12-20）
 
 | # | 脚本 | 方法 | Host | Path | 签名 | 实测 |
 |---|---|---|---|---|---|---|
@@ -98,4 +98,11 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 089 | [089_post_fqnovel_reading_distribution_bookshelf_folder_list_v1.py](089_post_fqnovel_reading_distribution_bookshelf_folder_list_v1.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/reading/distribution/bookshelf_folder/list/v1/` | 签名 | ✅ 实测通过 code=0，217B（2026-12-19 实跑） |
 | 091 | [091_get_fqnovel_reading_bookapi_bookshelf_topping_get_v1.py](091_get_fqnovel_reading_bookapi_bookshelf_topping_get_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/bookshelf/topping/get/v1/` | 签名 | ✅ 实测通过 code=0，56B（2026-12-19 实跑） |
 | 092 | [092_get_fqnovel_reading_bookapi_bookshelf_tab_v1.py](092_get_fqnovel_reading_bookapi_bookshelf_tab_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/bookshelf/tab/v1/` | 签名 | ✅ 实测通过 code=0，319B（2026-12-19 实跑） |
+| 094 | [094_reading_ugc_postdata_detail_v.py](094_reading_ugc_postdata_detail_v.py) | GET | api3-normal-sinfonlinea.fqnovel.com | `/reading/ugc/postdata/detail/v` | 签名 | ✅ 实测通过 code=0，58608B（帖子详情，post_id 用首页信息流里的真实帖子） |
+| 095 | [095_reading_bookapi_search_suggest_v.py](095_reading_bookapi_search_suggest_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/search/suggest/v` | 签名 | ✅ 实测通过 code=0，8602B（搜索联想词） |
+| 096 | [096_reading_ugc_feed_cell_data_v.py](096_reading_ugc_feed_cell_data_v.py) | GET | api5-normal-sinfonlinea.fqnovel.com | `/reading/ugc/feed/cell_data/v` | 免签 | ✅ 实测通过 code=0，66761B（UGC 短剧/社区信息流） |
+| 097 | [097_reading_ugc_idea_comment_list_v.py](097_reading_ugc_idea_comment_list_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/ugc/idea/comment_list/v/` | 免签 | ✅ 实测通过 code=0，328959B（纯净阅读 2.4.2 新增段评正文端点） |
+| 098 | [098_reading_bookapi_search_rank_list_v2.py](098_reading_bookapi_search_rank_list_v2.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/search/rank_list/v2/` | 签名 | ✅ 实测通过 code=0，21024B（热搜/榜单） |
+| 099 | [099_reading_bookapi_detail_v1.py](099_reading_bookapi_detail_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/bookapi/detail/v1/` | 签名 | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的详情 v1） |
+| 100 | [100_reading_bookapi_directory_all_items_v1.py](100_reading_bookapi_directory_all_items_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/bookapi/directory/all_items/v1/` | 签名 | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的目录 v1） |
 
