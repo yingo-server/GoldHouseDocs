@@ -1,6 +1,6 @@
 # scripts/endpoints/ —— 番茄官方端点逐脚本（56 个 · 全部实测通过）
 
-> 只保留**实测可运行**的 63 个番茄官方端点脚本（2026-12-21 复跑核验）。
+> 只保留**实测通过（code=0）**的 56 个番茄官方端点脚本（2026-12-20 实测）。
 > 31 个未通过（404 占位路径 / 需登录 / 服务端异常 / 已废弃通道等）的脚本已删除。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
@@ -105,4 +105,7 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 098 | [098_reading_bookapi_search_rank_list_v2.py](098_reading_bookapi_search_rank_list_v2.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/search/rank_list/v2/` | 签名 | ✅ 实测通过 code=0，21024B（热搜/榜单） |
 | 099 | [099_reading_bookapi_detail_v1.py](099_reading_bookapi_detail_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/bookapi/detail/v1/` | 签名 | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的详情 v1） |
 | 100 | [100_reading_bookapi_directory_all_items_v1.py](100_reading_bookapi_directory_all_items_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/bookapi/directory/all_items/v1/` | 签名 | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的目录 v1） |
+| 101 | [101_get_fanqienovel_passport_web_get_qrcode.py](101_get_fanqienovel_passport_web_get_qrcode.py) | GET | fanqienovel.com | `/passport/web/get_qrcode/` | 免签 | ✅ 实测通过：返回 data.token + qrcode(base64 PNG) + expire_time（2026-12-21） |
+| 102 | [102_get_fanqienovel_passport_web_check_qrconnect.py](102_get_fanqienovel_passport_web_check_qrconnect.py) | GET | fanqienovel.com | `/passport/web/check_qrconnect/` | 免签 | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
+| 103 | [103_get_fanqienovel_api_user_info_v2.py](103_get_fanqienovel_api_user_info_v2.py) | GET | fanqienovel.com | `/api/user/info/v2` | 免签 | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
 

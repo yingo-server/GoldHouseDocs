@@ -136,3 +136,22 @@
 已实测通过并收录脚本的新端点 7 个：094 帖子详情、095 搜索联想词、
 096 UGC 信息流、097 **段评正文 `idea/comment_list/v`**、098 rank_list、099 `detail/v1`（c 域）、
 100 `directory/all_items/v1`（c 域）。
+
+---
+
+## C. 登录：番茄网页扫码（2026-12-21 实测可用）
+
+来源：`MoYiC6/fanqie-desktop` `src-tauri/src/account.rs`、`hesan1232/fanqie.koplugin` `fanqie/qrlogin.lua`（两者均为字节 passport web 扫码流程）。
+
+1. `GET https://fanqienovel.com/main/writer/login` — 预热 `passport_csrf_token` cookie（浏览器 UA）。
+2. `GET https://fanqienovel.com/passport/web/get_qrcode/?passport_jssdk_version=3.0.16&passport_jssdk_type=normal&aid=2503&language=zh&account_sdk_source=web&need_logo=true&next=https://fanqienovel.com/`
+   → `data.token`、`data.qrcode`（base64 PNG，写 `/tmp/fanqie_qr.png`）、`data.expire_time`。脚本 **101**。
+3. 用已登录的番茄 App 扫码并在手机上确认。
+4. `GET https://fanqienovel.com/passport/web/check_qrconnect/?…&token=<token>&next=https://fanqienovel.com/` 轮询 → `data.status`：`new`（等待扫码）/ `scanned`（待确认）/ `expired`（过期）/ `success`（`data.redirect_url` 跟随重定向拿 `sessionid` / `sessionid_ss` / `sid_tt`）。脚本 **102**。
+5. 登录后：`GET https://fanqienovel.com/api/user/info/v2`（带 Cookie）→ `data.id/name/avatar/isVip`，未登录 `code=-1 请先登录`。脚本 **103**。
+6. 登出：`GET https://fanqienovel.com/passport/web/logout/?passport_jssdk_version=3.0.16&passport_jssdk_type=normal&aid=2503&language=zh&account_sdk_source=web`。
+
+拿到 Cookie 后可用于：
+- 8 个 `account_library` 端点（024 bookshelf/list/v2、084 read_history、085 bookshelf/list/v1、086 bookshelf/info、087/088 read_progress、089 bookshelf_folder/list、091 topping）——此前「无 Cookie 返回空」的 8 个。
+- 写操作：发评论 `comment/add/v1/`、回复 `reply/add/v1/`、点赞 `digg/v`（此前实测 103008/101030 均因未登录）。
+- `/api/user/info/v2` 与 `account/info/v2`（带 `sessionid` 的 passport 账号信息）。

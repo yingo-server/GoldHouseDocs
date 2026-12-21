@@ -1,21 +1,22 @@
-# 番茄官方 API 文档（实测通过 63 端点）
+# 番茄官方 API 文档（实测通过 66 端点）
 
-> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **63 个实测通过的脚本**逐条生成（脚本即事实来源）。
+> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **66 个实测通过的脚本**逐条生成（脚本即事实来源）。
 > 数据源（2026-12-21 重做）：GodBook/fanqie-pure-reader v2.4.2、Maicy0609/fanqie-api-collection、linzj/fanqie-dl。
 > 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。
+> 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。
 > 已删除旧的多文件端点文档与未通过脚本。
 
 ## 0. 总览
 
-- 端点数量：**63**（2026-12-21 连续两次复跑核验）
+- 端点数量：**66**（2026-12-21 连续两次复跑核验）
   - **52 个**无需登录即稳定返回非空业务数据（code=0 且 data 有实质内容）
-  - **8 个**依赖登录 Cookie（`account_library` 系列：024 / 084 / 085 / 086 / 087 / 088 / 089 / 091）：无 Cookie 时只返回空列表或元信息（`is_all`/`limit`/`server_time` 等），属账号态接口，接口本身可用
+  - **8 个**依赖登录 Cookie（`account_library` 系列：024 / 084 / 085 / 086 / 087 / 088 / 089 / 091）：无 Cookie 时只返回空列表或元信息（`is_all`/`limit`/`server_time` 等）。登录接口已收录（101 取二维码 → 番茄 App 扫码 → 102 轮询拿 sessionid cookie，见 §5），带上 Cookie 即可用
   - **3 个**默认参数下只返回状态消息或依赖具体数据：052 `excerpt/list` 对示例书无摘录（`excerpt_data: []`）、076 `app_alert_check` 只回 `message: success`、077 `privilege/add` 回「权益尚未过期,过期后方可领取」
 - 设备身份（脚本内置默认，已实测可用）：`device_id=4447944712936391`、`install_id=4447944712940487`、`openudid=eb14c4a8319ec729`、`uid=2165407966301368`
 - 运行：`python3 scripts/endpoints/NNN_*.py [--set k=v ...] [--body '<json>']`（`00_run_all.py` 可批量重跑）
 - 算法附录与未实测端点：[docs/ALGORITHMS.md](ALGORITHMS.md)（V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密等）
 
-### 功能一览（63 端点按能力分组）
+### 功能一览（66 端点按能力分组）
 
 - **搜索**：001 `GET /api/novel/channel/homepage/search/search/v1/`、022 `GET /reading/bookapi/search/hot-search/v2/`、023 `GET /reading/bookapi/search/suggest/v2/`、037 `GET /reading/bookapi/search/tab/v`、038 `GET /api/novel/channel/homepage/search/search/v1/`、039 `GET /reading/bookapi/search/cue/v`、040 `GET /reading/bookapi/search/rank_list/v2/`、095 `GET /reading/bookapi/search/suggest/v`、098 `GET /reading/bookapi/search/rank_list/v2/`
 - **书籍详情/分享**：004 `GET /reading/bookapi/detail/v2/`、045 `GET /reading/bookapi/detail/v`、051 `GET /reading/user/share/info/v`、052 `GET /reading/bookapi/excerpt/list/v`、053 `GET /reading/user/share/short_url/`、099 `GET /reading/bookapi/detail/v1/`
@@ -28,6 +29,7 @@
 - **书架/阅读进度/历史**：024 `GET /reading/bookapi/bookshelf/list/v2/`、084 `GET /reading/bookapi/read_history/list/v1/`、085 `GET /reading/bookapi/bookshelf/list/v1/`、086 `GET /reading/bookapi/bookshelf/info/v1/`、087 `GET /reading/bookapi/read_progress/list/v1/`、088 `POST /reading/bookapi/read_progress/get/v1/`、089 `POST /reading/distribution/bookshelf_folder/list/v1/`、091 `GET /reading/bookapi/bookshelf/topping/get/v1/`、092 `GET /reading/bookapi/bookshelf/tab/v1/`
 - **设备/风控**：075 `POST /service/2/device_register/`、076 `GET /service/2/app_alert_check/`
 - **社区/帖子**：094 `GET /reading/ugc/postdata/detail/v`
+- **登录（网页扫码）/ Cookie**：101 `GET /passport/web/get_qrcode/`、102 `GET /passport/web/check_qrconnect/`、103 `GET /api/user/info/v2`
 
 ### 主机分布
 
@@ -35,10 +37,10 @@
 |---|---|
 | `api5-normal-sinfonlineb.fqnovel.com` | 33 |
 | `api5-normal-sinfonlinea.fqnovel.com` | 15 |
+| `fanqienovel.com` | 4 |
 | `api5-normal-sinfonlinec.fqnovel.com` | 3 |
 | `novel.snssdk.com` | 2 |
 | `api-lf.fanqiesdk.com` | 1 |
-| `fanqienovel.com` | 1 |
 | `api.fanqiesdk.com` | 1 |
 | `novelfm-hl.snssdk.com` | 1 |
 | `api3-normal-sinfonlineb.fqnovel.com` | 1 |
@@ -108,7 +110,7 @@ CM():
 - **评论 v2 必须带 `aid=1967`**，缺了回 `code 101003 data:null`（看似不可解析）。
 - `comment_source` 参与 handler 选择：楼中楼 `reply/list` 需 `comment_source=5`。
 - **段评正文不要走 `comment/list`**：该接口对段评恒回 `Code=110001`（2026-12 实测）。改用 `GET /reading/ugc/idea/comment_list/v/`（NoSign，见 §2.5、097）。
-- `x-gorgon/x-helios/x-medusa` 当前 63 端点**都不需要**（不带也 200）。
+- `x-gorgon/x-helios/x-medusa` 当前 66 端点**都不需要**（不带也 200）。
 
 ### 1.6 公共默认参数（`fqclient.base724()` / `fqsign.BASE_724`，26 项）
 
@@ -310,6 +312,9 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 098 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/search/rank_list/v2/` | [098_reading_bookapi_search_rank_list_v2.py](../../scripts/endpoints/098_reading_bookapi_search_rank_list_v2.py) | ✅ 实测通过 code=0，21024B（热搜/榜单） |
 | 099 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/bookapi/detail/v1/` | [099_reading_bookapi_detail_v1.py](../../scripts/endpoints/099_reading_bookapi_detail_v1.py) | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的详情 v1） |
 | 100 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/bookapi/directory/all_items/v1/` | [100_reading_bookapi_directory_all_items_v1.py](../../scripts/endpoints/100_reading_bookapi_directory_all_items_v1.py) | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的目录 v1） |
+| 101 | GET | `fanqienovel.com` | `/passport/web/get_qrcode/` | [101_get_fanqienovel_passport_web_get_qrcode.py](../../scripts/endpoints/101_get_fanqienovel_passport_web_get_qrcode.py) | ✅ 实测通过：返回 data.token + qrcode(base64 PNG) + expire_time（2026-12-21） |
+| 102 | GET | `fanqienovel.com` | `/passport/web/check_qrconnect/` | [102_get_fanqienovel_passport_web_check_qrconnect.py](../../scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py) | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
+| 103 | GET | `fanqienovel.com` | `/api/user/info/v2` | [103_get_fanqienovel_api_user_info_v2.py](../../scripts/endpoints/103_get_fanqienovel_api_user_info_v2.py) | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
 
 ## 4. 逐端点详情
 
@@ -6368,4 +6373,34 @@ para_index=<段号>  count<=50  offset=<偏移>
    }
   }
   ```
+
+
+### 101. GET /passport/web/get_qrcode/
+
+- **URL**: `https://fanqienovel.com/passport/web/get_qrcode/`
+- **Host**: `fanqienovel.com`
+- **签名**: 免签名（Web passport，需浏览器 UA + 先 GET 登录页拿 passport_csrf_token cookie）
+- **脚本**: `scripts/endpoints/101_get_fanqienovel_passport_web_get_qrcode.py`
+- **实测**: ✅ 实测通过：返回 data.token + qrcode(base64 PNG) + expire_time（2026-12-21）
+- **Query 参数**: 无
+
+
+### 102. GET /passport/web/check_qrconnect/
+
+- **URL**: `https://fanqienovel.com/passport/web/check_qrconnect/`
+- **Host**: `fanqienovel.com`
+- **签名**: 免签名（Web passport；与 101 共用 /tmp/fanqie_cookies.txt）
+- **脚本**: `scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py`
+- **实测**: ✅ 实测通过：返回 data.status（new / scanned / expired / success）
+- **Query 参数**: 无
+
+
+### 103. GET /api/user/info/v2
+
+- **URL**: `https://fanqienovel.com/api/user/info/v2`
+- **Host**: `fanqienovel.com`
+- **签名**: 免签名（Web Cookie：sessionid / sessionid_ss / sid_tt）
+- **脚本**: `scripts/endpoints/103_get_fanqienovel_api_user_info_v2.py`
+- **实测**: ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar）
+- **Query 参数**: 无
 
