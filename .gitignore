@@ -9,3 +9,7 @@ fqdata/
 *.device.json
 # 工具链
 rust/target/
+
+# Python 缓存
+__pycache__/
+*.pyc

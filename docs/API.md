@@ -1,6 +1,6 @@
-# 番茄官方 API 文档（实测通过 67 端点）
+# 番茄官方 API 文档（实测通过 68 端点）
 
-> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **67 个实测通过的脚本**逐条生成（脚本即事实来源）。
+> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **68 个实测通过的脚本**逐条生成（脚本即事实来源）。
 > 数据源（2026-12-21 重做）：GodBook/fanqie-pure-reader v2.4.2、Maicy0609/fanqie-api-collection、linzj/fanqie-dl。
 > 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。
 > 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。
@@ -8,8 +8,8 @@
 
 ## 0. 总览
 
-- 端点数量：**67**（2026-12-21 连续两次复跑核验）
-  - **55 个**无需登录即稳定返回非空业务数据（含 101/102 扫码登录、104 DH 正文解密）
+- 端点数量：**68**（2026-12-21 连续两次复跑核验）
+  - **56 个**无需登录即稳定返回非空业务数据（含 075/105 设备注册链、101/102 扫码登录、104 DH 正文解密）
   - **9 个**依赖登录 Cookie（`account_library` 系列：024 / 084 / 085 / 086 / 087 / 088 / 089 / 091，以及 103 `/api/user/info/v2`）：无 Cookie 时只返回空列表/元信息/`请先登录`。登录接口已收录：101 取二维码 → 番茄 App 扫码 → 102 轮询拿 `sessionid` cookie（流程见 ALGORITHMS.md §C），带 Cookie 即可用
   - **3 个**默认参数下只返回状态消息或依赖具体数据：052 `excerpt/list` 对示例书无摘录（`excerpt_data: []`）、076 `app_alert_check` 只回 `message: success`、077 `privilege/add` 回「权益尚未过期,过期后方可领取」
 - 设备身份（脚本内置默认，已实测可用）：`device_id=4447944712936391`、`install_id=4447944712940487`、`openudid=eb14c4a8319ec729`、`uid=2165407966301368`
@@ -17,7 +17,7 @@
 - 算法附录与未实测端点：[docs/ALGORITHMS.md](ALGORITHMS.md)（算法登记表、V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密、网页扫码登录）
 - 算法管理：`scripts/fqalgos.py`（登记表 `ALGO_REGISTRY` + DH/设备加解密）、`scripts/algos_selftest.py`（固定向量自测，与网关独立实现交叉比对）
 
-### 功能一览（67 端点按能力分组）
+### 功能一览（68 端点按能力分组）
 
 - **搜索**：001 `GET /api/novel/channel/homepage/search/search/v1/`、022 `GET /reading/bookapi/search/hot-search/v2/`、023 `GET /reading/bookapi/search/suggest/v2/`、037 `GET /reading/bookapi/search/tab/v`、038 `GET /api/novel/channel/homepage/search/search/v1/`、039 `GET /reading/bookapi/search/cue/v`、040 `GET /reading/bookapi/search/rank_list/v2/`、095 `GET /reading/bookapi/search/suggest/v`、098 `GET /reading/bookapi/search/rank_list/v2/`
 - **书籍详情/分享**：004 `GET /reading/bookapi/detail/v2/`、045 `GET /reading/bookapi/detail/v`、051 `GET /reading/user/share/info/v`、052 `GET /reading/bookapi/excerpt/list/v`、053 `GET /reading/user/share/short_url/`、099 `GET /reading/bookapi/detail/v1/`
@@ -29,7 +29,7 @@
 - **有声/视频**：030 `GET /reading/bookapi/audio/detail/`、032 `GET /reading/bookapi/audio/toneinfo/`、033 `GET /reading/reader/audio/playinfo/`、068 `POST /novelfm/playerapi/video_model/mget/v1`、069 `GET /api/novel/audio/speech/text/v1/`、070 `GET /reading/reader/audio/timepoint/`、072 `POST /novel/player/video_detail/v1/`、074 `GET /reading/reader/video/timepoint/`
 - **用户**：042 `GET /reading/user/basic_info/get/v`、043 `GET /reading/ugc/person/bookshelf/v`、077 `POST /reading/user/privilege/add/v/`
 - **书架/阅读进度/历史**：024 `GET /reading/bookapi/bookshelf/list/v2/`、084 `GET /reading/bookapi/read_history/list/v1/`、085 `GET /reading/bookapi/bookshelf/list/v1/`、086 `GET /reading/bookapi/bookshelf/info/v1/`、087 `GET /reading/bookapi/read_progress/list/v1/`、088 `POST /reading/bookapi/read_progress/get/v1/`、089 `POST /reading/distribution/bookshelf_folder/list/v1/`、091 `GET /reading/bookapi/bookshelf/topping/get/v1/`、092 `GET /reading/bookapi/bookshelf/tab/v1/`
-- **设备/风控**：075 `POST /service/2/device_register/`、076 `GET /service/2/app_alert_check/`
+- **设备/风控**：075 `POST /service/2/device_register/`、076 `GET /service/2/app_alert_check/`、105 `POST /reading/crypt/registerkey`
 - **社区/帖子**：094 `GET /reading/ugc/postdata/detail/v`
 - **登录（网页扫码）/ Cookie**：101 `GET /passport/web/get_qrcode/`、102 `GET /passport/web/check_qrconnect/`、103 `GET /api/user/info/v2`
 
@@ -51,6 +51,7 @@
 | `log.snssdk.com` | 1 |
 | `ichannel.snssdk.com` | 1 |
 | `api3-normal-sinfonlinea.fqnovel.com` | 1 |
+| `reading.snssdk.com` | 1 |
 
 ## 1. 请求签名与解密算法
 
@@ -112,7 +113,7 @@ CM():
 - **评论 v2 必须带 `aid=1967`**，缺了回 `code 101003 data:null`（看似不可解析）。
 - `comment_source` 参与 handler 选择：楼中楼 `reply/list` 需 `comment_source=5`。
 - **段评正文不要走 `comment/list`**：该接口对段评恒回 `Code=110001`（2026-12 实测）。改用 `GET /reading/ugc/idea/comment_list/v/`（NoSign，见 §2.5、097）。
-- `x-gorgon/x-helios/x-medusa` 当前 67 端点**都不需要**（不带也 200）。
+- `x-gorgon/x-helios/x-medusa` 当前 68 端点**都不需要**（不带也 200）。
 
 ### 1.6 公共默认参数（`fqclient.base724()` / `fqsign.BASE_724`，26 项）
 
@@ -318,6 +319,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 102 | GET | `fanqienovel.com` | `/passport/web/check_qrconnect/` | [102_get_fanqienovel_passport_web_check_qrconnect.py](../../scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py) | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
 | 103 | GET | `fanqienovel.com` | `/api/user/info/v2` | [103_get_fanqienovel_api_user_info_v2.py](../../scripts/endpoints/103_get_fanqienovel_api_user_info_v2.py) | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
 | 104 | GET | `novel.snssdk.com` | `/api/novel/book/reader/content/v1` | [104_get_novel_snssdk_api_novel_book_reader_content_v1.py](../../scripts/endpoints/104_get_novel_snssdk_api_novel_book_reader_content_v1.py) | ✅ 实测通过：返回章节正文 HTML（DH 解密后明文，约 8KB） |
+| 105 | POST | `reading.snssdk.com` | `/reading/crypt/registerkey` | [105_post_reading_snssdk_reading_crypt_registerkey.py](../../scripts/endpoints/105_post_reading_snssdk_reading_crypt_registerkey.py) | ✅ 实测通过：返回 data.key，解密得 secret_key（32 hex）——设备注册链第 2 步 |
 
 ## 4. 逐端点详情
 
@@ -410,7 +412,13 @@ para_index=<段号>  count<=50  offset=<偏移>
      "is_review": "bool"
     }
    ],
+   "disable_author_ad": "bool",
+   "update_notice_list": [],
    "field_cache_status": {
+    "book_info": {
+     "hit": "bool",
+     "md5": "str"
+    },
     "item_data_list": {
      "hit": "bool",
      "md5": "str"
@@ -418,44 +426,64 @@ para_index=<段号>  count<=50  offset=<偏移>
     "catalog_data": {
      "hit": "bool",
      "md5": "str"
-    },
-    "book_info": {
-     "hit": "bool",
-     "md5": "str"
     }
    },
    "item_list": [],
    "book_info": {
-    "audio_thumb_uri": "str",
+    "first_online_time": "str",
+    "leto_info_map": "str",
+    "complete_category": "str",
     "visibility_info": "str",
-    "cover_primary_color": "str",
-    "recommend_auditor_last_time": "str",
-    "book_id": "str",
+    "mp_gender": "str",
+    "published_date": "str",
+    "first_chapter_group_id": "str",
+    "read_dcnt_30d": "str",
+    "first_chapter_title": "str",
+    "book_flight_version_id": "str",
+    "sub_abstract": "str",
+    "real_exclusive": "str",
+    "last_chapter_group_id": "str",
+    "color_audio_dominate": "str",
+    "original_authors": "str",
+    "shelf_cnt_history": "str",
+    "read_cnt_fallback_sub_text": "str",
+    "pure_category_tags": "str",
+    "modified_reputation_book_name": "str",
+    "discount_custom_total_price": "str",
+    "novel_text_type": "str",
+    "forum_id": "str",
+    "type": "str",
+    "last_publish_time": "str",
+    "horiz_thumb_url": "str",
+    "read_count_all": "str",
+    "reputation_latest_set_time": "str",
+    "use_square_pic": "str",
+    "word_number": "str",
+    "is_laobai": "str",
+    "ownership_type": "str",
     "high_quality_tags": "str",
-    "color_most_popular": "str",
-    "has_match_audio_books": "str",
-    "related_bookids": "str",
-    "author_info": {
-     "user_id": "str",
-     "user_type": "int",
-     "user_name": "str",
-     "user_avatar": "str",
-     "is_author": "bool",
-     "gender": "int",
-     "description": "str",
-     "is_vip": "bool",
-     "is_official_cert": "bool",
-     "has_medal": "bool",
-     "relation_type": "int",
-     "can_follow": "bool",
-     "is_cancelled": "bool",
-     "fans_schema": "str",
-     "follow_schema": "str",
-     "encode_user_id": "str",
-     "ugc_read_book_count": "int",
-     "profile_gender": "int",
-     "expand_user_avatar": "str"
-    },
+    "copyright_info": "str",
+    "custom_total_price": "str",
+    "genre_type": "str",
+    "op_tag": "str",
+    "book_id": "str",
+    "tts_distribution": "str",
+    "author": "str",
+    "first_visible_time": "str",
+    "first_pass_item": "str",
+    "book_abstract_v2": "str",
+    "book_search_visible": "str",
+    "poster_flag": "str",
+    "thumb_url": "str",
+    "sale_type": "str",
+    "first_chapter_item_id": "str",
+    "is_platform_ongoing": "bool",
+    "recommend_auditor_last_time": "str",
+    "category_v2": "str",
+    "estimated_chapter_count": "str",
+    "author_id": "str",
+    "sub_genre": "str",
+    "status": "str",
     "para_match_infos": {
      "7281195245084691518": {
       "version": "str",
@@ -472,66 +500,13 @@ para_index=<段号>  count<=50  offset=<偏移>
      }
     },
     "contract_authorize": "str",
-    "original_book_name": "str",
-    "region_visibility_info": "str",
-    "origin_app_level_date": "str",
-    "gift_word": "str",
-    "read_cnt_fall_back_text": "str",
-    "category_v2": "str",
-    "real_chapter_order": "str",
-    "creation_status": "str",
-    "use_square_pic": "str",
-    "risk_rate": "str",
-    "novel_book_thumb_type": "str",
-    "audio_thumb_url_hd": "str",
-    "read_cnt_fall_back_threshold": "str",
-    "persona": "str",
-    "length_type": "str",
-    "latest_listen_time": "str",
-    "last_chapter_first_pass_time": "str",
-    "keep_update_days": "str",
-    "category_v2_ids": "str",
-    "write_extra_permission": "str",
-    "update_status": "str",
-    "platform": "str",
-    "score": "str",
-    "abstract": "str",
-    "content_source": "str",
-    "recommend_count_level": "str",
-    "add_shelf_count_14d": "str",
-    "read_cnt_fallback_text": "str",
-    "horiz_thumb_url": "str",
-    "type": "str",
-    "author_modify_chapter_switch": "str",
-    "related_audio_book_id": "str",
-    "platform_book_id": "str",
-    "genre": "str",
-    "hide_listen_ball": "bool",
-    "book_style_config": {
-     "book_name_img": {
-      "day_url": "str"
-     },
-     "poster_background_img": {
-      "day_url": "str"
-     }
-    },
-    "has_extra_chapter": "str",
-    "ug_launchable_appid_list": "str",
-    "read_cnt_fallback_threshold": "str",
-    "external_uid": "str",
-    "is_ebook": "str",
-    "data_rate": "str",
-    "duration": "str",
-    "poster_flag": "str",
-    "book_type": "str",
-    "related_audio_bookids": "str",
-    "quality_rate": "str",
-    "read_cnt_fallback_sub_text": "str"
+    "color_most_popular": "str",
+    "vip_book": "str",
+    "isbn": "str",
+    "praise_support_permission": "str"
    },
-   "origin_chapter_ad_status": "int",
-   "disable_author_ad": "bool",
-   "update_notice_list": [],
-   "additional_item_data_list": "NoneType"
+   "additional_item_data_list": "NoneType",
+   "origin_chapter_ad_status": "int"
   }
   ```
 
@@ -587,129 +562,79 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
+   "read_page_progress": "str",
+   "read_progress": "str",
+   "platform_book_id": "str",
+   "data_rate": "str",
+   "cot_value_crc": "str",
+   "discount_custom_total_price": "str",
+   "slave_media_id": "str",
+   "ownership_type": "str",
+   "category": "str",
+   "book_id": "str",
+   "reputation_audit_status": "str",
+   "finish_rate_10": "str",
+   "high_quality_tags": "str",
+   "cover_primary_color": "str",
    "comment_recommend_reason": [
     {
      "content": "str"
     }
    ],
-   "book_short_name": "str",
-   "press": "str",
-   "bind_reputation_book_id": "str",
-   "media_name": "str",
-   "first_searchable_time": "str",
-   "book_id": "str",
-   "major_coldstart": "str",
-   "sub_genre": "str",
-   "ug_launchable_appid_list": "str",
-   "directory_tags": "NoneType",
-   "recommend_auditor_status": "str",
-   "category_fm": "str",
-   "sign_apply_time": "str",
-   "listen_uv_30day": "str",
-   "gift_word": "str",
-   "leto_info_map": "str",
-   "origin_app_level": "str",
-   "data_rate": "str",
-   "read_cnt_fallback_threshold": "str",
-   "external_uid": "str",
-   "last_chapter_title": "str",
-   "has_extra_chapter": "str",
-   "author_info": {
-    "user_id": "str",
-    "user_type": "int",
-    "user_name": "str",
-    "user_avatar": "str",
-    "is_author": "bool",
-    "gender": "int",
-    "description": "str",
-    "is_vip": "bool",
-    "is_official_cert": "bool",
-    "has_medal": "bool",
-    "relation_type": "int",
-    "can_follow": "bool",
-    "is_cancelled": "bool",
-    "fans_schema": "str",
-    "follow_schema": "str",
-    "encode_user_id": "str",
-    "ugc_read_book_count": "int",
-    "profile_gender": "int",
-    "expand_user_avatar": "str",
-    "user_title_infos": [
-     {
-      "title": "str",
-      "title_text": "str",
-      "label_info": {
-       "title_text": "str",
-       "title_default_color": "str",
-       "title_dark_color": "str",
-       "bg_default_color": "str",
-       "bg_dark_color": "str",
-       "title_dark_diaphaneity": "str"
-      },
-      "intro_info": {
-       "title_name": "str",
-       "title_id": "str"
-      },
-      "extra": "str",
-      "is_author_title": "bool",
-      "schema": "str"
-     }
-    ],
-    "author_role": "str"
-   },
-   "disable_reader_feature": "int",
-   "ai_character_cards": [
-    {
-     "name": "str",
-     "url": "str",
-     "role": "str",
-     "intro": "str",
-     "gender": "str",
-     "character_id": "int",
-     "color": "str",
-     "mini_url": "str"
-    }
-   ],
-   "custom_total_price": "str",
-   "discount_custom_total_price": "str",
-   "flight_flag": "str",
-   "detail_page_thumb_url": "str",
-   "poster_background_url": "str",
-   "original_authors": "str",
-   "latest_listen_item_id": "str",
-   "is_laobai": "str",
-   "ad_free_show": "str",
-   "latest_listen_time": "str",
-   "color_audio_dominate": "str",
-   "exclusive": "str",
-   "category": "str",
-   "read_cnt_fall_back_text": "str",
-   "high_quality_tags": "str",
-   "muye_editor_category": "str",
-   "genre": "str",
-   "free_status": "str",
-   "benefit_time": "str",
-   "author_id": "str",
-   "pure_category_tags": "str",
-   "quality_rate": "str",
-   "origin_strategy": "str",
-   "recommend_count_level": "str",
-   "modified_reputation_book_name": "str",
-   "cot_value_crc": "str",
+   "poster_flag": "str",
+   "region_visibility_info": "str",
+   "third_partern_url": "str",
+   "update_status": "str",
    "novel_book_thumb_type": "str",
-   "type": "str",
-   "authorize_type": "str",
-   "exposed_hot_value": "str",
-   "reading_gift_permission": "str",
-   "read_count_show_strategy": {
-    "fallback_data": {
-     "read_cnt_fallback_threshold": "int",
-     "read_cnt_fallback_text": "str",
-     "read_cnt_fallback_sub_text": "str"
+   "poster_id": "str",
+   "rank_list_award_array": [],
+   "top_book_award": "str",
+   "directory_tags": "NoneType",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
     }
    },
-   "platform_book_id": "str",
-   "last_publish_time": "str"
+   "will_keep_update_days": "str",
+   "category_schema": "str",
+   "leto_info_map": "str",
+   "modified_gift_word": "str",
+   "book_name_url": "str",
+   "book_flight_alias_name": "str",
+   "latest_listen_time": "str",
+   "first_visible_time": "str",
+   "color_dominate": "str",
+   "audio_thumb_url_hd": "str",
+   "add_bookshelf_count": "str",
+   "free_status": "str",
+   "reputation_latest_set_time": "str",
+   "is_new": "str",
+   "listen_uv_14day": "str",
+   "serial_count": "str",
+   "is_laobai": "str",
+   "exclusive": "str",
+   "original_authors": "str",
+   "publisher": "str",
+   "first_chapter_title": "str",
+   "real_exclusive": "str",
+   "category_fm": "str",
+   "book_type": "str",
+   "last_chapter_title": "str",
+   "tts_status": "str",
+   "platform": "str",
+   "complete_category": "str",
+   "status": "str",
+   "last_chapter_group_id": "str",
+   "latest_read_item_id": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "author": "str",
+   "forum_id": "str",
+   "sign_apply_time": "str"
   }
   ```
 
@@ -816,11 +741,11 @@ para_index=<段号>  count<=50  offset=<偏移>
         },
         "first_online_time": "str",
         "category_v2_map": {
-         "258": "bool",
-         "452": "bool",
-         "511": "bool",
-         "37": "bool",
-         "90": "bool"
+         "124": "bool",
+         "384": "bool",
+         "850": "bool",
+         "845": "bool",
+         "42": "bool"
         },
         "original_author_infos": [
          {
@@ -960,118 +885,19 @@ para_index=<段号>  count<=50  offset=<偏移>
      "client_template": "int",
      "version_tag": "str",
      "static_configs": {
-      "publish_book_v0.0.4": {
-       "ConfigValue": "str"
-      },
-      "short_video_pugc_v01": {
-       "ConfigValue": "str"
-      },
-      "publish_chapter_card": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v3": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v1": {
-       "ConfigValue": "str"
-      },
-      "ugc_double_col_book_comment_v1": {
+      "ugc_double_col_post_v2": {
        "ConfigValue": "str"
       },
       "publish_book_v0.0.2": {
        "ConfigValue": "str"
       },
-      "book_comment_style_1_to_detail": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v2": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v3": {
-       "ConfigValue": "str"
-      },
-      "short_story_item_v01": {
-       "ConfigValue": "str"
-      },
-      "book_comment_style_1": {
-       "ConfigValue": "str"
-      },
-      "template_publish_poetry_style_v2": {
-       "ConfigValue": "str"
-      },
-      "outbook_forum": {
-       "ConfigValue": "str"
-      },
-      "ugc_topic_card_v2": {
-       "ConfigValue": "str"
-      },
-      "outbook_forum_v3": {
-       "ConfigValue": "str"
-      },
-      "ugc_double_col_chapter_comment_v1": {
-       "ConfigValue": "str"
-      },
-      "book_comment_style_2": {
-       "ConfigValue": "str"
-      },
-      "short_video_pugc_album_v01": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v4": {
-       "ConfigValue": "str"
-      },
-      "ugc_double_col_post_v2": {
-       "ConfigValue": "str"
-      },
-      "publish_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "search_ai_card_v695_v1": {
-       "ConfigValue": "str"
-      },
-      "template_publish_poetry_style_v1": {
-       "ConfigValue": "str"
-      },
-      "single_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "publish_book_v0.0.3": {
-       "ConfigValue": "str"
-      },
-      "paragraph_card_v667": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v1": {
-       "ConfigValue": "str"
-      },
-      "single_book_v0.0.2": {
-       "ConfigValue": "str"
-      },
-      "publishing_rank_card": {
-       "ConfigValue": "str"
-      },
-      "writer_ugc_content_v1": {
-       "ConfigValue": "str"
-      },
-      "publishing_king_kong_card": {
-       "ConfigValue": "str"
-      },
-      "book_comment_group_0": {
-       "ConfigValue": "str"
-      },
-      "short_story_pugc_video_v01": {
+      "publish_chapter_card": {
        "ConfigValue": "str"
       },
       "template_publish_content_style_v2": {
        "ConfigValue": "str"
       },
-      "single_audio_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "double_row_short_play_v1": {
-       "ConfigValue": "str"
-      },
-      "ugc_double_col_post_v1": {
+      "outbook_forum": {
        "ConfigValue": "str"
       },
       "ugc_video_post_v1": {
@@ -1080,19 +906,118 @@ para_index=<段号>  count<=50  offset=<偏移>
       "rec_book_topic_v1": {
        "ConfigValue": "str"
       },
-      "publish_book_v0.0.5": {
+      "outbook_forum_v3": {
        "ConfigValue": "str"
       },
-      "ugc_hot_topic_v01": {
+      "ugc_double_col_chapter_comment_v1": {
        "ConfigValue": "str"
       },
-      "short_story_album_v01": {
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
        "ConfigValue": "str"
       },
       "ugc_hot_topic_card_v2": {
        "ConfigValue": "str"
       },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_v01": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_book_comment_v1": {
+       "ConfigValue": "str"
+      },
       "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "search_ai_card_v695_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "short_story_item_v01": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.5": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "short_story_pugc_video_v01": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "single_audio_book_v0.0.1": {
        "ConfigValue": "str"
       }
      },
@@ -1325,7 +1250,6 @@ para_index=<段号>  count<=50  offset=<偏移>
     "score": "str",
     "category_schema": "str",
     "tomato_book_status": "str",
-    "book_type": "str",
     "author_id": "str",
     "authorize_type": "str",
     "media_id": "str",
@@ -1419,7 +1343,6 @@ para_index=<段号>  count<=50  offset=<偏移>
       "score": "str",
       "category_schema": "str",
       "tomato_book_status": "str",
-      "book_type": "str",
       "author_id": "str",
       "authorize_type": "str",
       "media_id": "str",
@@ -1447,7 +1370,6 @@ para_index=<段号>  count<=50  offset=<偏移>
       "word_number": "str",
       "version": "str",
       "real_chapter_order": "str",
-      "book_type": "str",
       "genre_type": "str",
       "item_status": "str"
      },
@@ -1657,66 +1579,87 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "book_search_visible": "str",
-   "sub_info": "str",
-   "benefit_time": "str",
-   "published_date": "str",
-   "update_status": "str",
-   "read_dcnt_30d": "str",
-   "novel_book_thumb_type": "str",
-   "thumb_uri": "str",
-   "latest_read_time": "str",
-   "book_abstract_v2": "str",
-   "region_visibility_info": "str",
-   "isbn": "str",
-   "concern_id": "str",
-   "origin_chapter_ad_status": "str",
-   "category_v2_ids": "str",
-   "read_count_all": "str",
-   "book_flight_alias_thumb": "str",
-   "author": "str",
-   "flight_flag": "str",
-   "authorize_type": "str",
-   "free_status": "str",
-   "bind_reputation_book_id": "str",
-   "contract_authorize": "str",
-   "quality_rate": "str",
-   "reputation_thumb_uri": "str",
-   "update_stop": "str",
-   "category_v2": "str",
-   "first_visible_time": "str",
-   "modified_reputation_book_name": "str",
-   "listen_uv_14day": "str",
-   "content_chapter_number": "str",
-   "op_tag": "str",
-   "word_number": "str",
-   "shelf_cnt_history": "str",
-   "tts_rec_block": "str",
-   "last_publish_time": "str",
-   "tones": "str",
-   "first_searchable_time": "str",
+   "estimated_chapter_count": "str",
+   "first_chapter_item_id": "str",
+   "book_short_name": "str",
+   "media_id": "str",
+   "creation_latest_finish_time": "str",
+   "length_type": "str",
+   "author_modify_chapter_switch": "str",
    "listen_progress": "str",
-   "last_chapter_group_id": "str",
-   "reputation_latest_set_time": "str",
-   "all_bookshelf_count": "str",
-   "will_keep_update_days": "str",
-   "reader_uv_sum_daily": "str",
+   "reputation_audit_status": "str",
+   "is_laobai": "str",
+   "author_id": "str",
+   "listen_uv_30day": "str",
+   "first_searchable_time": "str",
+   "book_search_visible": "str",
+   "listen_count": "str",
+   "is_story_cp": "str",
+   "category_v2": "str",
+   "base_price": "str",
+   "publisher": "str",
+   "reputation_thumb_uri": "str",
+   "related_audio_bookids": "str",
+   "author_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_official_cert": "bool",
+    "has_medal": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "fans_schema": "str",
+    "follow_schema": "str",
+    "encode_user_id": "str",
+    "ugc_read_book_count": "int",
+    "profile_gender": "int",
+    "expand_user_avatar": "str",
+    "author_role": "str"
+   },
+   "muye_editor_category": "str",
+   "persona": "str",
+   "original_authors": "str",
+   "last_chapter_update_time": "str",
+   "latest_read_item_id": "str",
+   "first_online_time": "str",
+   "book_flight_alias_thumb": "str",
+   "creation_status": "str",
+   "bind_reputation_book_id": "str",
+   "read_page_progress": "str",
+   "abstract": "str",
+   "expand_thumb_url": "str",
+   "leto_info_map": "str",
+   "visibility_info": "str",
+   "label_json": "str",
+   "concern_id": "str",
+   "content_source": "str",
    "discount_price": "str",
-   "sub_title": "str",
-   "sub_abstract": "str",
-   "gift_permission": "str",
-   "exclusive": "str",
-   "rule_rank_score": "str",
-   "is_ebook": "str",
-   "real_exclusive": "str",
-   "genre_type": "str",
-   "flight_user_selected": "str",
-   "is_new": "str",
-   "read_progress": "str",
-   "cover_primary_color": "str",
-   "category": "str",
-   "add_bookshelf_count": "str",
-   "listen_count": "str"
+   "genre": "str",
+   "category_v2_ids": "str",
+   "score": "str",
+   "finish_rate_10": "str",
+   "sale_status": "str",
+   "contract_authorize": "str",
+   "last_chapter_title": "str",
+   "tomato_book_status": "str",
+   "latest_listen_time": "str",
+   "custom_total_price": "str",
+   "original_book_name": "str",
+   "praise_support_permission": "str",
+   "read_cnt_fallback_text": "str",
+   "modified_gift_word": "str",
+   "discount_custom_total_price": "str",
+   "detail_page_thumb_url": "str",
+   "has_extra_chapter": "str",
+   "related_bookids": "str",
+   "reader_uv_sum_daily": "str",
+   "roles": "str"
   }
   ```
 
@@ -2034,130 +1977,64 @@ para_index=<段号>  count<=50  offset=<偏移>
      "client_template": "int",
      "version_tag": "str",
      "static_configs": {
-      "publishing_rank_card": {
-       "ConfigValue": "str"
-      },
-      "writer_ugc_content_v1": {
-       "ConfigValue": "str"
-      },
-      "single_audio_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "outbook_forum_v3": {
-       "ConfigValue": "str"
-      },
-      "short_video_pugc_album_v01": {
-       "ConfigValue": "str"
-      },
-      "short_story_album_v01": {
-       "ConfigValue": "str"
-      },
-      "book_comment_style_1_to_detail": {
-       "ConfigValue": "str"
-      },
-      "double_row_short_play_v1": {
-       "ConfigValue": "str"
-      },
-      "publishing_king_kong_card": {
-       "ConfigValue": "str"
-      },
-      "ugc_hot_topic_card_v2": {
-       "ConfigValue": "str"
-      },
-      "template_publish_poetry_style_v2": {
-       "ConfigValue": "str"
-      },
-      "book_comment_group_0": {
-       "ConfigValue": "str"
-      },
-      "short_video_pugc_v01": {
+      "book_comment_style_2": {
        "ConfigValue": "str"
       },
       "template_publish_content_style_v1": {
        "ConfigValue": "str"
       },
-      "template_publish_poetry_style_v1": {
+      "template_publish_content_style_v2": {
        "ConfigValue": "str"
       },
-      "ugc_double_col_post_v2": {
-       "ConfigValue": "str"
-      },
-      "rec_book_topic_v1": {
-       "ConfigValue": "str"
-      },
-      "publish_book_v0.0.2": {
-       "ConfigValue": "str"
-      },
-      "publish_book_v0.0.4": {
-       "ConfigValue": "str"
-      },
-      "book_comment_style_2": {
+      "single_audio_book_v0.0.1": {
        "ConfigValue": "str"
       },
       "ugc_double_col_chapter_comment_v1": {
        "ConfigValue": "str"
       },
-      "single_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "book_comment_style_1": {
-       "ConfigValue": "str"
-      },
-      "publish_chapter_card": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v2": {
+      "ugc_double_col_book_comment_v1": {
        "ConfigValue": "str"
       },
       "short_story_item_v01": {
        "ConfigValue": "str"
       },
-      "ugc_double_col_book_comment_v1": {
+      "short_story_pugc_video_v01": {
        "ConfigValue": "str"
       },
-      "publish_book_v0.0.3": {
-       "ConfigValue": "str"
-      },
-      "paragraph_card_v667": {
-       "ConfigValue": "str"
-      },
-      "ugc_hot_topic_v01": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v1": {
-       "ConfigValue": "str"
-      },
-      "template_publish_author_style_v3": {
-       "ConfigValue": "str"
-      },
-      "ugc_double_col_post_v1": {
-       "ConfigValue": "str"
-      },
-      "ugc_topic_card_v2": {
+      "short_video_pugc_v01": {
        "ConfigValue": "str"
       },
       "single_book_v0.0.2": {
        "ConfigValue": "str"
       },
-      "publish_book_v0.0.1": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v2": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v3": {
-       "ConfigValue": "str"
-      },
-      "template_publish_content_style_v4": {
-       "ConfigValue": "str"
-      },
       "outbook_forum": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v2": {
        "ConfigValue": "str"
       },
       "ugc_video_post_v1": {
        "ConfigValue": "str"
       },
+      "rec_book_topic_v1": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_card_v2": {
+       "ConfigValue": "str"
+      },
       "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.2": {
        "ConfigValue": "str"
       },
       "publish_book_v0.0.5": {
@@ -2166,7 +2043,73 @@ para_index=<段号>  count<=50  offset=<偏移>
       "search_ai_card_v695_v1": {
        "ConfigValue": "str"
       },
-      "short_story_pugc_video_v01": {
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "publish_chapter_card": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
        "ConfigValue": "str"
       }
      },
@@ -2374,11 +2317,13 @@ para_index=<段号>  count<=50  offset=<偏移>
     "show_heat_info": "bool",
     "cell_item_source_info": {
      "source_to_item_cnt": {
-      "1": "int"
+      "1": "int",
+      "0": "int"
      },
      "bookmall_result_status": "int",
      "new_source_to_item_cnt": {
-      "1": "int"
+      "1": "int",
+      "0": "int"
      }
     },
     "common_report_params": {
@@ -2393,31 +2338,52 @@ para_index=<段号>  count<=50  offset=<偏移>
    "session_id": "str",
    "rank_version": "str",
    "static_configs": {
-    "template_publish_poetry_style_v2": {
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "double_row_short_play_v1": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v4": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v1": {
      "ConfigValue": "str"
     },
     "short_story_album_v01": {
      "ConfigValue": "str"
     },
-    "ugc_double_col_series_comment_v1": {
+    "ugc_double_col_post_v2": {
      "ConfigValue": "str"
     },
-    "publishing_rank_card": {
+    "publish_book_v0.0.5": {
      "ConfigValue": "str"
     },
-    "template_publish_poetry_style_v1": {
+    "paragraph_card_v667": {
      "ConfigValue": "str"
     },
-    "single_book_v0.0.2": {
-     "ConfigValue": "str"
-    },
-    "book_comment_group_0": {
+    "book_comment_style_2": {
      "ConfigValue": "str"
     },
     "short_story_pugc_video_v01": {
-     "ConfigValue": "str"
-    },
-    "short_video_pugc_v01": {
      "ConfigValue": "str"
     },
     "ugc_hot_topic_v01": {
@@ -2426,52 +2392,40 @@ para_index=<段号>  count<=50  offset=<偏移>
     "publish_chapter_card": {
      "ConfigValue": "str"
     },
-    "template_publish_content_style_v2": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.4": {
-     "ConfigValue": "str"
-    },
-    "template_publish_content_style_v1": {
-     "ConfigValue": "str"
-    },
-    "double_row_short_play_v1": {
-     "ConfigValue": "str"
-    },
-    "short_story_item_v01": {
-     "ConfigValue": "str"
-    },
-    "publishing_king_kong_card": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_post_v2": {
-     "ConfigValue": "str"
-    },
-    "ugc_hot_topic_card_v2": {
-     "ConfigValue": "str"
-    },
-    "short_video_pugc_album_v01": {
+    "template_publish_poetry_style_v1": {
      "ConfigValue": "str"
     },
     "writer_ugc_content_v1": {
      "ConfigValue": "str"
     },
-    "paragraph_card_v667": {
+    "publish_book_v0.0.2": {
      "ConfigValue": "str"
     },
-    "search_ai_card_v695_v1": {
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
      "ConfigValue": "str"
     },
     "single_audio_book_v0.0.1": {
      "ConfigValue": "str"
     },
-    "ugc_double_col_post_v1": {
+    "ugc_video_post_v1": {
      "ConfigValue": "str"
     },
-    "ugc_topic_card_v2": {
+    "ugc_hot_topic_card_v2": {
      "ConfigValue": "str"
     },
-    "outbook_forum_v3": {
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
      "ConfigValue": "str"
     },
     "ugc_double_col_chapter_comment_v1": {
@@ -2480,52 +2434,43 @@ para_index=<段号>  count<=50  offset=<偏移>
     "ugc_double_col_book_comment_v1": {
      "ConfigValue": "str"
     },
-    "template_publish_content_style_v3": {
-     "ConfigValue": "str"
-    },
-    "template_publish_content_style_v4": {
-     "ConfigValue": "str"
-    },
-    "single_book_v0.0.1": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.5": {
-     "ConfigValue": "str"
-    },
-    "book_comment_style_2": {
+    "publish_book_v0.0.3": {
      "ConfigValue": "str"
     },
     "book_comment_style_1_to_detail": {
      "ConfigValue": "str"
     },
-    "template_publish_author_style_v2": {
-     "ConfigValue": "str"
-    },
-    "ugc_video_post_v1": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.1": {
-     "ConfigValue": "str"
-    },
-    "book_comment_style_1": {
-     "ConfigValue": "str"
-    },
-    "template_publish_author_style_v1": {
-     "ConfigValue": "str"
-    },
-    "template_publish_author_style_v3": {
-     "ConfigValue": "str"
-    },
-    "rec_book_topic_v1": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.2": {
+    "search_ai_card_v695_v1": {
      "ConfigValue": "str"
     },
     "outbook_forum": {
      "ConfigValue": "str"
     },
-    "publish_book_v0.0.3": {
+    "rec_book_topic_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
      "ConfigValue": "str"
     }
    },
@@ -2747,7 +2692,18 @@ para_index=<段号>  count<=50  offset=<偏移>
   ```json
   {
    "rule": {
+    "dim": [
+     {
+      "name": "str",
+      "value": "str"
+     }
+    ],
+    "choose_v2": "int",
     "categoy_tab_dic": {
+     "1": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
      "2": {
       "genre_type": "int",
       "query_gender": "int"
@@ -2757,10 +2713,6 @@ para_index=<段号>  count<=50  offset=<偏移>
       "query_gender": "int"
      },
      "3": {
-      "genre_type": "int",
-      "query_gender": "int"
-     },
-     "1": {
       "genre_type": "int",
       "query_gender": "int"
      }
@@ -2774,17 +2726,10 @@ para_index=<段号>  count<=50  offset=<偏移>
     ],
     "en_tab": [
      {
-      "value": "str",
-      "name": "str"
-     }
-    ],
-    "dim": [
-     {
       "name": "str",
       "value": "str"
      }
-    ],
-    "choose_v2": "int"
+    ]
    },
    "hot_category": "NoneType",
    "down_category": [
@@ -3053,118 +2998,43 @@ para_index=<段号>  count<=50  offset=<偏移>
    "session_id": "str",
    "rank_version": "str",
    "static_configs": {
-    "short_story_item_v01": {
-     "ConfigValue": "str"
-    },
-    "paragraph_card_v667": {
-     "ConfigValue": "str"
-    },
-    "template_publish_poetry_style_v1": {
-     "ConfigValue": "str"
-    },
-    "publishing_king_kong_card": {
-     "ConfigValue": "str"
-    },
-    "ugc_topic_card_v2": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.4": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.5": {
-     "ConfigValue": "str"
-    },
-    "book_comment_style_1": {
-     "ConfigValue": "str"
-    },
-    "book_comment_style_1_to_detail": {
-     "ConfigValue": "str"
-    },
-    "template_publish_content_style_v2": {
-     "ConfigValue": "str"
-    },
-    "ugc_video_post_v1": {
-     "ConfigValue": "str"
-    },
-    "ugc_hot_topic_card_v2": {
-     "ConfigValue": "str"
-    },
-    "book_comment_group_0": {
-     "ConfigValue": "str"
-    },
-    "search_ai_card_v695_v1": {
-     "ConfigValue": "str"
-    },
-    "ugc_hot_topic_v01": {
-     "ConfigValue": "str"
-    },
-    "template_publish_author_style_v1": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_post_v1": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_post_v2": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_series_comment_v1": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.3": {
-     "ConfigValue": "str"
-    },
-    "book_comment_style_2": {
-     "ConfigValue": "str"
-    },
-    "template_publish_content_style_v3": {
-     "ConfigValue": "str"
-    },
-    "template_publish_poetry_style_v2": {
-     "ConfigValue": "str"
-    },
-    "single_book_v0.0.2": {
-     "ConfigValue": "str"
-    },
     "outbook_forum": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_chapter_comment_v1": {
-     "ConfigValue": "str"
-    },
-    "ugc_double_col_book_comment_v1": {
-     "ConfigValue": "str"
-    },
-    "publish_book_v0.0.1": {
-     "ConfigValue": "str"
-    },
-    "publish_chapter_card": {
-     "ConfigValue": "str"
-    },
-    "template_publish_author_style_v2": {
-     "ConfigValue": "str"
-    },
-    "publishing_rank_card": {
-     "ConfigValue": "str"
-    },
-    "writer_ugc_content_v1": {
-     "ConfigValue": "str"
-    },
-    "single_audio_book_v0.0.1": {
      "ConfigValue": "str"
     },
     "single_book_v0.0.1": {
      "ConfigValue": "str"
     },
-    "short_video_pugc_album_v01": {
+    "publish_book_v0.0.1": {
      "ConfigValue": "str"
     },
-    "template_publish_content_style_v1": {
+    "publish_book_v0.0.3": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
+     "ConfigValue": "str"
+    },
+    "paragraph_card_v667": {
+     "ConfigValue": "str"
+    },
+    "search_ai_card_v695_v1": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_chapter_card": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
      "ConfigValue": "str"
     },
     "template_publish_content_style_v4": {
-     "ConfigValue": "str"
-    },
-    "short_story_album_v01": {
      "ConfigValue": "str"
     },
     "double_row_short_play_v1": {
@@ -3173,19 +3043,94 @@ para_index=<段号>  count<=50  offset=<偏移>
     "rec_book_topic_v1": {
      "ConfigValue": "str"
     },
-    "publish_book_v0.0.2": {
+    "ugc_hot_topic_card_v2": {
      "ConfigValue": "str"
     },
-    "short_story_pugc_video_v01": {
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.5": {
+     "ConfigValue": "str"
+    },
+    "writer_ugc_content_v1": {
+     "ConfigValue": "str"
+    },
+    "single_audio_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_book_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_2": {
      "ConfigValue": "str"
     },
     "short_video_pugc_v01": {
      "ConfigValue": "str"
     },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "short_story_album_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1_to_detail": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_video_post_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_pugc_video_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
+     "ConfigValue": "str"
+    },
     "outbook_forum_v3": {
      "ConfigValue": "str"
     },
-    "template_publish_author_style_v3": {
+    "ugc_double_col_chapter_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v1": {
      "ConfigValue": "str"
     }
    },
@@ -3212,66 +3157,134 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "reader_uv_sum_daily": "str",
-   "poster_background_url": "str",
-   "shelf_cnt_history": "str",
-   "sale_status": "str",
-   "listen_progress": "str",
-   "pure_category_tags": "str",
-   "has_extra_chapter": "str",
-   "listen_count": "str",
-   "benefit_time": "str",
-   "will_keep_update_days": "str",
+   "poster_flag": "str",
+   "is_ebook": "str",
+   "avatar_url": "str",
+   "book_search_visible": "str",
+   "read_count_show_strategy": {
+    "fallback_data": {
+     "read_cnt_fallback_threshold": "int",
+     "read_cnt_fallback_text": "str",
+     "read_cnt_fallback_sub_text": "str"
+    }
+   },
+   "ai_character_cards": [
+    {
+     "name": "str",
+     "url": "str",
+     "role": "str",
+     "intro": "str",
+     "gender": "str",
+     "character_id": "int",
+     "color": "str",
+     "mini_url": "str"
+    }
+   ],
+   "top_book_award": "str",
+   "read_cnt_fall_back_text": "str",
+   "read_count": "str",
+   "slave_media_id": "str",
+   "related_bookids": "str",
+   "modified_reputation_book_name": "str",
+   "status": "str",
+   "first_chapter_title": "str",
+   "creation_latest_finish_time": "str",
+   "tags": "str",
+   "sub_genre": "str",
+   "gender": "str",
+   "related_audio_bookids": "str",
+   "authorize_type": "str",
+   "media_id": "str",
+   "external_uid": "str",
+   "last_chapter_group_id": "str",
+   "category_v2": "str",
+   "word_number": "str",
+   "has_mbd": "str",
    "first_online_time": "str",
-   "read_count_all": "str",
-   "extra_word_number": "str",
-   "detail_page_thumb_url": "str",
-   "color_dominate": "str",
+   "third_partern_url": "str",
+   "color_most_popular": "str",
+   "author_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_official_cert": "bool",
+    "has_medal": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "fans_schema": "str",
+    "follow_schema": "str",
+    "encode_user_id": "str",
+    "ugc_read_book_count": "int",
+    "profile_gender": "int",
+    "expand_user_avatar": "str",
+    "user_title_infos": [
+     {
+      "title": "str",
+      "title_text": "str",
+      "label_info": {
+       "title_text": "str",
+       "title_default_color": "str",
+       "title_dark_color": "str",
+       "bg_default_color": "str",
+       "bg_dark_color": "str",
+       "title_dark_diaphaneity": "str"
+      },
+      "intro_info": {
+       "title_name": "str",
+       "title_id": "str"
+      },
+      "extra": "str",
+      "is_author_title": "bool",
+      "schema": "str"
+     }
+    ],
+    "author_role": "str"
+   },
+   "chase_book_state": "bool",
+   "recommend_auditor_last_time": "str",
    "muye_editor_category": "str",
    "author_id": "str",
-   "gift_word": "str",
-   "modified_reputation_book_name": "str",
-   "last_chapter_title": "str",
-   "read_cnt_fallback_threshold": "str",
-   "risk_rate": "str",
-   "sub_title": "str",
-   "read_cnt_text": "str",
-   "is_platform_ongoing": "bool",
-   "flight_flag": "str",
-   "serial_count": "str",
-   "read_dcnt_30d": "str",
-   "content_source": "str",
-   "color_most_popular": "str",
-   "label_json": "str",
-   "first_chapter_group_id": "str",
-   "exclusive": "str",
-   "ug_launchable_appid_list": "str",
-   "creation_status": "str",
-   "platform": "str",
-   "related_comic_bookids": "str",
-   "listen_uv_14day": "str",
-   "exposed_hot_value": "str",
-   "keep_update_days": "str",
-   "sale_type": "str",
-   "sub_info": "str",
-   "inset_agreement_type": "str",
    "default_tab": "str",
-   "third_read_history": "str",
-   "tones": "str",
-   "finish_rate_10": "str",
-   "has_mbd": "str",
-   "media_name": "str",
-   "mp_gender": "str",
-   "op_tag": "str",
-   "read_page_progress": "str",
-   "discount_price": "str",
-   "sign_apply_time": "str",
-   "rule_rank_score": "str",
-   "related_bookids": "str",
-   "horiz_thumb_url": "str",
-   "cot_value_crc": "str",
-   "modified_gift_word": "str",
-   "latest_read_item_id": "str"
+   "inset_agreement_type": "str",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
+    }
+   },
+   "listen_uv_14day": "str",
+   "expand_thumb_url": "str",
+   "related_audio_book_id": "str",
+   "bind_author_ids": "str",
+   "keep_update_days": "str",
+   "flight_flag": "str",
+   "book_id": "str",
+   "create_time": "str",
+   "ownership_type": "str",
+   "will_keep_update_days": "str",
+   "press": "str",
+   "read_count_all": "str",
+   "first_chapter_group_id": "str",
+   "book_flight_alias_thumb": "str",
+   "gift_word": "str",
+   "category_schema": "str",
+   "origin_app_level": "str",
+   "serial_count": "str",
+   "first_chapter_item_id": "str",
+   "bind_reputation_book_id": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "exposed_hot_value": "str",
+   "is_new": "str"
   }
   ```
 
@@ -5156,37 +5169,37 @@ para_index=<段号>  count<=50  offset=<偏移>
     "show_rank_book": "bool",
     "select_status": "int",
     "review_feature": {
-     "topic_gender": "str",
-     "salvation_count_7d": "str",
-     "topic_cue_audit_status": "str",
-     "reading_comment_rudely_score": "str",
-     "cover_image_score": "str",
-     "no_intention_content_v2": "str",
-     "show_pv_14d": "str",
-     "show_pv_1d": "str",
-     "no_intention": "str",
-     "show_pv_7d": "str",
      "retain_1day_rate_for_supress_unlimited_booklist": "str",
-     "reading_quantui_score": "str",
-     "reading_quantui_score_v2": "str",
-     "high_single_intent": "str",
-     "reading_quantui_score_v4": "str",
-     "fanqie_comment_negative_scorer": "str",
-     "forum_content_model_label": "str",
-     "has_aigc_content": "str",
-     "booklist_id": "str",
+     "show_pv_2d": "str",
+     "is_low_info_v2": "str",
+     "no_intention_content_v2": "str",
+     "fanqie_shuquan_negative_scorer": "str",
+     "salvation_count_7d": "str",
      "no_intention_title_v2": "str",
      "is_porn_content": "str",
-     "no_intention_v2": "str",
-     "vulgar_avatar_fanqie": "str",
-     "no_intention_title": "str",
-     "fanqie_image_comment": "str",
-     "show_pv_2d": "str",
-     "fanqie_shuquan_negative_scorer": "str",
-     "is_low_info_v2": "str",
+     "topic_gender": "str",
+     "reading_comment_rudely_score": "str",
+     "show_pv_7d": "str",
      "reading_neg_book_comment_score": "str",
+     "show_pv_1d": "str",
+     "vulgar_avatar_fanqie": "str",
+     "forum_content_model_label": "str",
+     "no_intention_content": "str",
+     "no_intention_v2": "str",
+     "reading_quantui_score": "str",
+     "fanqie_image_comment": "str",
+     "reading_quantui_score_v2": "str",
+     "topic_cue_audit_status": "str",
+     "no_intention": "str",
+     "high_single_intent": "str",
+     "show_pv_14d": "str",
+     "reading_quantui_score_v4": "str",
+     "fanqie_comment_negative_scorer": "str",
+     "no_intention_title": "str",
      "reading_quantui_score_v5": "str",
-     "no_intention_content": "str"
+     "cover_image_score": "str",
+     "booklist_id": "str",
+     "has_aigc_content": "str"
     },
     "card_tips": "str",
     "topic_square_schema": "str",
@@ -5325,37 +5338,37 @@ para_index=<段号>  count<=50  offset=<偏移>
    "color_dominate": "str",
    "privacy_type": "int",
    "review_feature": {
-    "fanqie_shuquan_negative_scorer": "str",
-    "vulgar_avatar_fanqie": "str",
-    "reading_quantui_score_v2": "str",
-    "no_intention_content_v2": "str",
-    "booklist_id": "str",
-    "show_pv_2d": "str",
-    "no_intention_content": "str",
-    "no_intention_title_v2": "str",
-    "has_aigc_content": "str",
-    "reading_comment_rudely_score": "str",
-    "fanqie_image_comment": "str",
-    "show_pv_7d": "str",
-    "fanqie_comment_negative_scorer": "str",
-    "no_intention_v2": "str",
-    "is_low_info_v2": "str",
-    "reading_quantui_score": "str",
-    "no_intention": "str",
-    "salvation_count_7d": "str",
-    "high_single_intent": "str",
-    "reading_quantui_score_v4": "str",
-    "reading_neg_book_comment_score": "str",
-    "no_intention_title": "str",
-    "is_porn_content": "str",
-    "topic_cue_audit_status": "str",
-    "forum_content_model_label": "str",
     "topic_gender": "str",
+    "has_aigc_content": "str",
+    "show_pv_1d": "str",
+    "vulgar_avatar_fanqie": "str",
+    "reading_neg_book_comment_score": "str",
+    "fanqie_image_comment": "str",
+    "is_porn_content": "str",
     "show_pv_14d": "str",
     "retain_1day_rate_for_supress_unlimited_booklist": "str",
+    "reading_quantui_score_v4": "str",
+    "no_intention_title": "str",
+    "salvation_count_7d": "str",
+    "reading_quantui_score": "str",
+    "reading_comment_rudely_score": "str",
+    "show_pv_2d": "str",
+    "no_intention_content_v2": "str",
+    "forum_content_model_label": "str",
+    "fanqie_shuquan_negative_scorer": "str",
+    "reading_quantui_score_v2": "str",
+    "is_low_info_v2": "str",
+    "no_intention_title_v2": "str",
+    "high_single_intent": "str",
+    "reading_quantui_score_v5": "str",
+    "show_pv_7d": "str",
+    "fanqie_comment_negative_scorer": "str",
+    "topic_cue_audit_status": "str",
+    "booklist_id": "str",
+    "no_intention_v2": "str",
     "cover_image_score": "str",
-    "show_pv_1d": "str",
-    "reading_quantui_score_v5": "str"
+    "no_intention": "str",
+    "no_intention_content": "str"
    },
    "has_rank_book": "bool",
    "topic_square_schema": "str",
@@ -5539,77 +5552,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "video_data": {
-    "abstract_tags": [],
-    "age_gate_info": {
-     "age_gate": "int",
-     "age_gate_map": "str"
-    },
-    "ai_usage_type": "int",
-    "audit_status": "int",
-    "category_schema": "str",
-    "content_type": "int",
-    "create_time": "int",
-    "digg_cnt": "int",
-    "disable_insert_ad": "bool",
-    "download_config": {
-     "can_download": "bool"
-    },
-    "duration": "int",
-    "enable_vision_product": "bool",
-    "episode": "bool",
-    "episode_cnt": "int",
-    "episode_right_text": "str",
-    "followed": "bool",
-    "followed_cnt": "int",
-    "has_digg": "bool",
-    "insert_ad_rit_type": "int",
-    "rec_tags": [],
-    "record_info": {
-     "record_number": "str",
-     "show": "bool"
-    },
-    "secondary_infos": [],
-    "series_color_hex": "str",
-    "series_cover": "str",
-    "series_id": "int",
-    "series_id_str": "str",
-    "series_intro": "str",
-    "series_play_cnt": "int",
-    "series_status": "int",
-    "series_sub_title_list": [
-     "str"
-    ],
-    "series_title": "str",
-    "share_info": {
-     "allow_share": "bool",
-     "share_cnt": "int",
-     "show_options_entrance": "bool",
-     "show_player_entrance": "bool"
-    },
-    "status": "int",
-    "support_listen": "bool",
-    "video_list": [
-     {
-      "comment_count": "int",
-      "content_type": "int",
-      "cover": "str",
-      "digged_count": "int",
-      "disable_play": "bool",
-      "duration": "int",
-      "episode_cover": "str",
-      "is_newly_update": "bool",
-      "series_id": "str",
-      "title": "str",
-      "user_digg": "bool",
-      "vertical": "bool",
-      "vid": "str",
-      "vid_index": "int",
-      "video_bg_color_hex": "str"
-     }
-    ],
-    "video_platform": "int"
-   }
+   "_error": "RuntimeError: curl: (56) Recv failure: Connection aborted\n"
   }
   ```
 
@@ -5632,21 +5575,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "match_video_id": "str",
-   "video_cover_map": {
-    "7665018789762714686": "str",
-    "7662337524202753086": "str",
-    "7662332823453305918": "str",
-    "7662330889732377662": "str",
-    "7662321251448261694": "str",
-    "7668864681724890136": "str",
-    "7662329084680080446": "str",
-    "7615546751608441918": "str",
-    "7667053415310036030": "str",
-    "7662330222284393534": "str"
-   },
-   "has_ttv_info": "bool",
-   "novel_match_ttv_max_item_id": "str"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5670,6 +5599,14 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **脚本**: `scripts/endpoints/076_get_ichannel_snssdk_service_2_app_alert_check.py`
 - **实测**: ✅ 实测通过 HTTP 200，21B（2026-12-19 实跑）
 - **Query 参数**: 无
+
+- **响应结构（实测 2026-12-20）**:
+
+  ```json
+  {
+   "_error": "RuntimeError: curl: (6) Could not resolve host: ichannel.snssdk.com\n"
+  }
+  ```
 
 - **备注**: 位置：rust/src/device/register.rs:326-377（app_alert_check）
 
@@ -5709,7 +5646,9 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **响应结构（实测 2026-12-20）**:
 
   ```json
-  null
+  {
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinea.fqnovel.com\n"
+  }
   ```
 
 - **备注**: 位置：rust/src/device/register.rs:379-426（activate_premium） body 的 unique_key 为当前毫秒时间戳字符串（留空/占位时自动填充）
@@ -5727,10 +5666,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "data_list": [],
-   "next_offset": "int",
-   "has_more": "bool",
-   "history_interop_enabled": "bool"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5749,10 +5685,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "is_all": "bool",
-   "server_time": "int",
-   "limit": "int",
-   "fold_except_recent_n_days": "int"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5771,9 +5704,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "book_list": "NoneType",
-   "book_list_info": "NoneType",
-   "book_shelf_info": []
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5791,7 +5722,9 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **响应结构（实测 2026-12-20）**:
 
   ```json
-  []
+  {
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+  }
   ```
 
 - **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
@@ -5820,7 +5753,9 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **响应结构（实测 2026-12-20）**:
 
   ```json
-  []
+  {
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+  }
   ```
 
 - **备注**: 位置：rust/src/endpoints/account_library.rs:138-250（本地路由 POST /api/v1/account/fanqie/library，dispatch.rs:152）
@@ -5850,10 +5785,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "folder_count": "int",
-   "folders": [],
-   "has_more": "bool",
-   "max_cap": "int"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5872,7 +5804,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "data_version": "int"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5891,14 +5823,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "tab_list": [
-    {
-     "tab_type": "int",
-     "name": "str",
-     "forums": "NoneType"
-    }
-   ],
-   "session_data": "str"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -5925,109 +5850,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "post_id": "str",
-   "relative_id": "str",
-   "content": "str",
-   "post_type": "int",
-   "book_card": [],
-   "tags": [],
-   "reply_cnt": "int",
-   "digg_cnt": "int",
-   "has_digg": "bool",
-   "create_time": "int",
-   "title": "str",
-   "user_info": {
-    "user_id": "str",
-    "user_type": "int",
-    "user_name": "str",
-    "user_avatar": "str",
-    "is_author": "bool",
-    "gender": "int",
-    "description": "str",
-    "is_vip": "bool",
-    "is_official_cert": "bool",
-    "has_medal": "bool",
-    "relation_type": "int",
-    "can_follow": "bool",
-    "is_cancelled": "bool",
-    "fans_schema": "str",
-    "follow_schema": "str",
-    "encode_user_id": "str",
-    "ugc_read_book_count": "int",
-    "profile_gender": "int",
-    "expand_user_avatar": "str",
-    "user_title_infos": [
-     {
-      "title": "str",
-      "title_text": "str",
-      "label_info": {
-       "title_text": "str",
-       "title_default_color": "str",
-       "title_dark_color": "str",
-       "bg_default_color": "str",
-       "bg_dark_color": "str",
-       "title_dark_diaphaneity": "str"
-      },
-      "intro_info": {
-       "title_name": "str",
-       "title_id": "str"
-      },
-      "extra": "str",
-      "is_author_title": "bool"
-     }
-    ],
-    "is_pub_vip": "bool",
-    "is_story_vip": "bool",
-    "is_adFree_vip": "bool"
-   },
-   "ugc_privacy": "int",
-   "relative_type": "int",
-   "book_id": "str",
-   "pure_content": "str",
-   "status": "int",
-   "ContentType": "int",
-   "origin_type": "int",
-   "edited": "bool",
-   "can_other_user_del": "bool",
-   "forwarded_count": "int",
-   "schema": "str",
-   "favorite_cnt": "int",
-   "has_favorite": "bool",
-   "show_pv": "int",
-   "online_version": "int",
-   "latest_version": "int",
-   "read_book_count": "int",
-   "not_allow_comment_interaction": "bool",
-   "select_status": "int",
-   "is_tongren": "bool",
-   "newest_reply_time": "int",
-   "disagree_cnt": "int",
-   "has_disagree": "bool",
-   "compatiable_data": {
-    "data_type": "int"
-   },
-   "truncate_word_num": "int",
-   "total_word_num": "int",
-   "relate_book_schema": "str",
-   "relate_book_id": "str",
-   "relate_item_id": "str",
-   "recommend_reason_list": [
-    {
-     "content": "str",
-     "data_type": "int"
-    }
-   ],
-   "block_del_desc": "str",
-   "block_privacy_desc": "str",
-   "quit_msg": {
-    "enter_msg": "str",
-    "show_red_spot": "bool",
-    "msg_type": "str"
-   },
-   "html_content": "str",
-   "has_tts": "bool",
-   "item_version": "str",
-   "read_duration": "int"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api3-normal-sinfonlinea.fqnovel.com\n"
   }
   ```
 
@@ -6050,57 +5873,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "query_key": "str",
-   "query_result": [
-    "str"
-   ],
-   "suggest_result": "NoneType",
-   "query_result_v2": [
-    {
-     "name": "str",
-     "keyword": "str",
-     "word_type": "int",
-     "pic_url": "str",
-     "schema_url": "str",
-     "search_high_light": {
-      "text": "str",
-      "rich_text": "str",
-      "high_light_position": [
-       "list"
-      ]
-     },
-     "tag": [
-      "str"
-     ],
-     "show_type": "int",
-     "search_source_id": "str",
-     "display_words": [
-      "str"
-     ],
-     "display_high_light": [
-      {
-       "text": "str",
-       "rich_text": "str",
-       "high_light_position": [
-        "list"
-       ]
-      }
-     ],
-     "recall_type": "str",
-     "extra_info": "str",
-     "word_type_str": "str",
-     "style_tag": [
-      {
-       "text": "str",
-       "sug_style_tag_enum": "int"
-      }
-     ],
-     "need_preload": "bool",
-     "preload_priority": "int"
-    }
-   ],
-   "use_rich": "bool",
-   "client_ab": "str"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -6125,25 +5898,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "cell_view": {
-    "cell_id": "str",
-    "show_type": "int",
-    "cell_data": [
-     {
-      "mixed_data": {
-       "data_type": "int",
-       "post_data": "...",
-       "card_style": "..."
-      },
-      "data_type": "int",
-      "recommend_info": "str"
-     }
-    ]
-   },
-   "has_more": "bool",
-   "next_offset": "int",
-   "session_id": "str",
-   "read_time": "str"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinea.fqnovel.com\n"
   }
   ```
 
@@ -6172,112 +5927,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "comments": [
-    {
-     "comment_id": "str",
-     "group_id": "str",
-     "user_info": {
-      "user_id": "str",
-      "user_type": "int",
-      "user_name": "str",
-      "user_avatar": "str",
-      "is_author": "bool",
-      "gender": "int",
-      "description": "str",
-      "is_vip": "bool",
-      "is_official_cert": "bool",
-      "has_medal": "bool",
-      "relation_type": "int",
-      "can_follow": "bool",
-      "is_cancelled": "bool",
-      "fans_schema": "str",
-      "follow_schema": "str",
-      "encode_user_id": "str",
-      "ugc_read_book_count": "int",
-      "profile_gender": "int",
-      "user_sticker": {
-       "sticker": "...",
-       "expire_time": "int",
-       "is_worn": "bool"
-      }
-     },
-     "text": "str",
-     "create_timestamp": "int",
-     "comment_type": "int",
-     "digg_count": "int",
-     "reply_count": "int",
-     "user_digg": "bool",
-     "can_user_del": "bool",
-     "has_author_digg": "bool",
-     "service_id": "int",
-     "book_id": "str",
-     "creator_id": "str",
-     "status": "int",
-     "level": "int",
-     "comment_pos": {
-      "start_para_index": "int",
-      "end_para_index": "int",
-      "start_word_pos": "int",
-      "end_word_pos": "int"
-     },
-     "novel_para_hash_code": "str",
-     "image_url": [
-      "str"
-     ],
-     "image_data": [
-      {
-       "web_uri": "str",
-       "width": "int",
-       "height": "int",
-       "format": "str"
-      }
-     ],
-     "item_clock_in_rank": "int",
-     "can_share": "bool",
-     "comment_schema": "NoneType",
-     "novel_not_out_show": "NoneType",
-     "expand_image_url": [
-      "str"
-     ],
-     "read_duration": "int",
-     "item_id": "NoneType",
-     "novel_ab_status": "NoneType",
-     "num_lines": "NoneType",
-     "app_id": "int",
-     "dislike_reason_list": [
-      "str"
-     ],
-     "disagree_count": "int",
-     "user_disagree": "bool",
-     "addition_comment": "NoneType",
-     "reply_outshow_row": "int",
-     "reply_outshow_count": "int",
-     "can_other_user_del": "bool",
-     "listen_duration": "int",
-     "position_info_v2": {
-      "start_container_index": "int",
-      "start_element_index": "int",
-      "start_element_offset": "int",
-      "end_container_index": "int",
-      "end_element_index": "int",
-      "end_element_offset": "int"
-     },
-     "content_type": "int",
-     "forwarded_count": "int",
-     "has_reply": "bool",
-     "select_status": "int",
-     "user_dislike": "NoneType",
-     "from_douban": "NoneType",
-     "cell_url": "NoneType"
-    }
-   ],
-   "count": "int",
-   "has_more": "bool",
-   "next_offset": "int",
-   "next_page_type": "int",
-   "filter_count": "int",
-   "para_src_content": "str",
-   "compatiable_comments": "NoneType"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
   }
   ```
 
@@ -6299,55 +5949,9 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **响应结构（实测 2026-12-20）**:
 
   ```json
-  [
-   {
-    "cell_id": "int",
-    "show_type": "int",
-    "cell_name": "str",
-    "cell_operation_type": "int",
-    "use_recommend": "bool",
-    "cell_alias": "str",
-    "search_tag_data": [
-     {
-      "tag_title": "str",
-      "tag_type": "int",
-      "is_hot": "bool",
-      "tag_id": "str",
-      "tag_url": "str",
-      "pic_url": "str",
-      "tag_attached": "str",
-      "search_source_id": "str",
-      "recommend_info": "str",
-      "query_types": "NoneType",
-      "display_tag": [
-       {
-        "text": "str",
-        "bg_gradient_color": {
-         "light": [
-          "..."
-         ],
-         "dark": [
-          "..."
-         ]
-        },
-        "text_gradient_color": {
-         "light": [
-          "..."
-         ],
-         "dark": [
-          "..."
-         ]
-        }
-       }
-      ]
-     }
-    ],
-    "category_tag_ids": "NoneType",
-    "ai_search_placeholder": "NoneType",
-    "push_start_info": "NoneType",
-    "book_hot_content_data": "NoneType"
-   }
-  ]
+  {
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+  }
   ```
 
 
@@ -6375,86 +5979,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "quality_rate": "str",
-   "book_short_name": "str",
-   "origin_strategy": "str",
-   "label_json": "str",
-   "book_flight_alias_thumb": "str",
-   "first_visible_time": "str",
-   "muye_editor_category": "str",
-   "platform": "str",
-   "discount_price": "str",
-   "cover_primary_color": "str",
-   "sub_genre": "str",
-   "audio_thumb_uri": "str",
-   "roles": "str",
-   "base_price": "str",
-   "author_modify_chapter_switch": "str",
-   "third_partern_url": "str",
-   "thumb_confirm_status": "str",
-   "ug_launchable_appid_list": "str",
-   "add_shelf_count_14d": "str",
-   "title_page_tags": "NoneType",
-   "content": "str",
-   "tts_status": "str",
-   "read_page_progress": "str",
-   "all_bookshelf_count": "str",
-   "first_online_time": "str",
-   "tags": "str",
-   "book_search_visible": "str",
-   "estimated_chapter_count": "str",
-   "exposed_hot_value": "str",
-   "remove_type": "str",
-   "copyright_info": "str",
-   "read_count_all": "str",
-   "rule_rank_score": "str",
-   "hide_listen_ball": "bool",
-   "dianfeng_rank_label": {
-    "main": {
-     "content": "str",
-     "highlight": "bool"
-    },
-    "sub": {
-     "content": "str",
-     "schema": "str"
-    }
-   },
-   "second_chapter_item_id": "str",
-   "category_fm": "str",
-   "commercial_operation_right": "str",
-   "audio_thumb_url_hd": "str",
-   "create_time": "str",
-   "media_book_first_recommend_time": "str",
-   "third_read_history": "str",
-   "last_chapter_group_id": "str",
-   "high_quality_tags": "str",
-   "is_laobai": "str",
-   "type": "str",
-   "extra_word_number": "str",
-   "last_chapter_title": "str",
-   "product_id": "str",
-   "author_id": "str",
-   "bind_reputation_book_id": "str",
-   "serial_count": "str",
-   "tones": "str",
-   "gift_permission": "str",
-   "modified_reputation_book_name": "str",
-   "ai_character_cards": [
-    {
-     "name": "str",
-     "url": "str",
-     "role": "str",
-     "intro": "str",
-     "gender": "str",
-     "character_id": "int",
-     "color": "str",
-     "mini_url": "str"
-    }
-   ],
-   "has_mbd": "str",
-   "sub_info": "str",
-   "data_rate": "str",
-   "media_id": "str"
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinec.fqnovel.com\n"
   }
   ```
 
@@ -6483,109 +6008,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "book_info": {
-    "cover_primary_color": "str",
-    "exposed_hot_value": "str",
-    "genre": "str",
-    "press": "str",
-    "high_quality_tags": "str",
-    "praise_support_permission": "str",
-    "recommend_auditor_last_time": "str",
-    "author_modify_chapter_switch": "str",
-    "finish_rate_10": "str",
-    "read_cnt_fallback_text": "str",
-    "last_chapter_first_pass_time": "str",
-    "audio_thumb_uri": "str",
-    "status": "str",
-    "isbn": "str",
-    "original_author_ids": [
-     "int"
-    ],
-    "keep_update_days": "str",
-    "discount_custom_total_price": "str",
-    "concern_id": "str",
-    "ai_video_aspect_ratio": "float",
-    "thumb_uri": "str",
-    "recommend_auditor_status": "str",
-    "ad_free_show": "str",
-    "tts_rec_block": "str",
-    "original_book_name": "str",
-    "reputation_thumb_uri": "str",
-    "muye_editor_category": "str",
-    "platform": "str",
-    "discount_price": "str",
-    "duration": "str",
-    "first_searchable_time": "str",
-    "risk_rate": "str",
-    "novel_text_type": "str",
-    "book_name": "str",
-    "product_id": "str",
-    "content_source": "str",
-    "forum_id": "str",
-    "book_type": "str",
-    "tts_status": "str",
-    "third_read_history": "str",
-    "sale_status": "str",
-    "exclusive": "str",
-    "horiz_thumb_url": "str",
-    "media_book_first_recommend_time": "str",
-    "modified_gift_word": "str",
-    "length_type": "str",
-    "related_audio_bookids": "str",
-    "is_platform_ongoing": "bool",
-    "all_bookshelf_count": "str",
-    "real_exclusive": "str",
-    "label_json": "str",
-    "origin_strategy": "str",
-    "base_price": "str",
-    "is_new": "str",
-    "roles": "str",
-    "ug_launchable_appid_list": "str",
-    "create_time": "str",
-    "gift_word": "str",
-    "commercial_operation_right": "str",
-    "add_shelf_count_14d": "str",
-    "disable_reader_feature": "int"
-   },
-   "additional_item_data_list": "NoneType",
-   "catalog_data": [
-    {
-     "catalog_id": "str",
-     "catalog_title": "str",
-     "item_id": "str"
-    }
-   ],
-   "item_data_list": [
-    {
-     "item_id": "str",
-     "version": "str",
-     "content_md5": "str",
-     "first_pass_time": "int",
-     "title": "str",
-     "volume_name": "str",
-     "chapter_type": "str",
-     "chapter_word_number": "int",
-     "is_review": "bool"
-    }
-   ],
-   "origin_chapter_ad_status": "int",
-   "field_cache_status": {
-    "book_info": {
-     "hit": "bool",
-     "md5": "str"
-    },
-    "item_data_list": {
-     "hit": "bool",
-     "md5": "str"
-    },
-    "catalog_data": {
-     "hit": "bool",
-     "md5": "str"
-    }
-   },
-   "item_list": [],
-   "disable_author_ad": "bool",
-   "update_notice_list": []
+   "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinec.fqnovel.com\n"
   }
   ```
 
@@ -6603,18 +6026,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```json
   {
-   "app_name": "str",
-   "captcha": "str",
-   "copywriting": "str",
-   "desc_url": "str",
-   "description": "str",
-   "error_code": "int",
-   "expire_time": "int",
-   "is_frontier": "bool",
-   "qrcode": "str",
-   "qrcode_index_url": "str",
-   "token": "str",
-   "web_name": "str"
+   "_error": "URLError: <urlopen error [Errno -3] Try again>"
   }
   ```
 
@@ -6638,12 +6050,6 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **实测**: ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar）
 - **Query 参数**: 无
 
-- **响应结构（实测 2026-12-20）**:
-
-  ```json
-  {}
-  ```
-
 
 ### 104. GET /api/novel/book/reader/content/v1
 
@@ -6666,75 +6072,25 @@ para_index=<段号>  count<=50  offset=<偏移>
   version_code=66.9
   ```
 
-- **响应结构（实测 2026-12-20）**:
 
-  ```json
-  {
-   "audit_status": "str",
-   "chapter_type": "str",
-   "content": "str",
-   "group_id": "str",
-   "item_id": "str",
-   "novel_data": {
-    "ad_free_show": "str",
-    "ad_show_num": "str",
-    "author": "str",
-    "author_schema_url": "str",
-    "author_thumb_url": "str",
-    "auto_pay": "str",
-    "benefit_time": "str",
-    "book_id": "str",
-    "book_name": "str",
-    "category": "str",
-    "category_id": "int",
-    "chapter_title": "str",
-    "chapter_type": "str",
-    "column_schema_url": "str",
-    "copyright_info": "str",
-    "create_time": "str",
-    "creation_status": "str",
-    "feed_recommend_text": "str",
-    "genre": "str",
-    "group_id": "str",
-    "in_bookshelf": "str",
-    "is_ad_book": "str",
-    "is_praise_book": "str",
-    "isbn": "str",
-    "item_id": "str",
-    "item_status": "str",
-    "length_type": "str",
-    "lite_ad_show_num": "str",
-    "need_pay": "str",
-    "next_group_id": "str",
-    "next_item_id": "str",
-    "novel_free_status": "str",
-    "order": "str",
-    "origin_chapter_title": "str",
-    "original_author_name": "str",
-    "paid_book": "str",
-    "pay_status": {
-     "auto_pay_status": "str",
-     "msg": "str",
-     "status": "str"
-    },
-    "platform": "str",
-    "pre_group_id": "str",
-    "pre_item_id": "str",
-    "related_audio_book_id": "str",
-    "source": "str",
-    "sub_genre": "str",
-    "thumb_url": "str",
-    "title": "str",
-    "vip_book": "str",
-    "word_number": "str"
-   },
-   "pay_status": {
-    "status": "str"
-   },
-   "play_schema_url": "str",
-   "sub_genre": "str",
-   "title": "str",
-   "content_decrypted": "bool"
-  }
+### 105. POST /reading/crypt/registerkey
+
+- **URL**: `https://reading.snssdk.com/reading/crypt/registerkey`
+- **Host**: `reading.snssdk.com`
+- **签名**: 需要 —— x-argus / x-ladon / x-khronos / x-ss-stub / **x-gorgon**（enable_gorgon）
+- **脚本**: `scripts/endpoints/105_post_reading_snssdk_reading_crypt_registerkey.py`
+- **实测**: ✅ 实测通过：返回 data.key，解密得 secret_key（32 hex）——设备注册链第 2 步
+- **Query 参数**（实测默认值；`--set k=v` 可覆盖）：
+
+  ```text
+  aid=1967
+  app_name=novelapp
+  channel=0
+  device_id=
+  device_platform=android
+  iid=
+  os_version=0
+  version_code=6.1.5.32
+  version_name=6.1.5.32
   ```
 

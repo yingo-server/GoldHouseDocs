@@ -21,7 +21,7 @@
 | CM 正文握手 | pure `upstream/cm.rs` | `fqsign.CM` | ✅ 057 实测 |
 | **DH 正文握手** | pure `upstream/dh.rs:10-143` | `fqalgos.dh_generate_y / dh_decrypt_content` | ✅ 自测 + **104 实测解密正文** |
 | tt_encrypt（注册体） | pure `device/crypto.rs:18-56` | `fqalgos.tt_encrypt` | ✅ 快照 + 回环（075 实测） |
-| registerkey | pure `device/crypto.rs:58-126` | `fqalgos.encrypt_register_key_request / decrypt_register_key` | ✅ rust 向量 `reverse_hex` + 回环 |
+| registerkey | pure `device/crypto.rs:58-126` | `fqalgos.encrypt_register_key_request / decrypt_register_key` | ✅ 自测 + **105 实测拿 secret_key** |
 | decrypt_upstream | pure `crypto.rs:196-224` | `fqalgos.decrypt_upstream` | ✅ 回环（明文 / gzip） |
 | 短剧 V5 签名 | maicy `sign/v5.rs` + `v5_tables.rs` | 未移植 | ⏳ 见 §A.6 |
 | 书旗加密口 | maicy/pure `upstream/shuqi/*` | 未移植 | ⏳ 见 §A.8 |
@@ -128,7 +128,7 @@
 `X-Helios = base64(R(4) + vm_compute_helios(MD5(R+"1967"), "{ts}-1394812046-1967"))`；
 `X-Medusa` 用 AES-128 key = `MD5("1967"+[ab,7c,fe,85]+"1967")` = `059874c397db2a6594024f0aa1c288c4` 等。
 早期 `X-Argus` 的 SHA-256+AES 实现仅保留在 `signer/argus.rs`（`SIGN_KEY=ac1adaae…56c28c`），不在生产路径。
-本仓库签名栈用的是主文档的 argus/ladon/sm3/simon，56+ 端点已实测可用，无需 Helios/Medusa。
+本仓库签名栈用的是主文档的 argus/ladon/sm3/simon + gorgon，68 个端点脚本已实测可用，无需 Helios/Medusa。
 
 ---
 
@@ -155,14 +155,14 @@
 | POST | ocean.shuqireader.com | `/sqan/render/render/search/native_v3` | 书旗搜索 | 需书旗加密头 |
 | POST | ocean.shuqireader.com | `/sqan/sqapi/bff/api/v1/reader/titlepage` | 书旗详情 | 同上 |
 | POST | ocean.shuqireader.com | `/sqan/sqapi/bff/api/v1/reader/chapterinfo` | 书旗章节 | 同上 |
-| POST | api5-normal-sinfonlinec | `/reading/crypt/registerkey` | 注册解密密钥 | 需专属 body/头（linzj） |
 | GET | api5-normal-sinfonlinec | `/reading/bookapi/search/page/v1/` | linzj 测试用搜索 | `PARAM_INVALID`（需 `_rticket` + `sdk-version:2`） |
 | GET | novel.snssdk.com | `/api/novel/book/directory/list_v2/` | 仅 JNI 测试 URL | 404 |
 | GET | api5-normal-sinfonlineb | `/reading/bookapi/plan/v` | 相关推荐 series_related | `PARAM_INVALID`（需 series_id 短剧 id） |
 
-已实测通过并收录脚本的新端点 7 个：094 帖子详情、095 搜索联想词、
-096 UGC 信息流、097 **段评正文 `idea/comment_list/v`**、098 rank_list、099 `detail/v1`（c 域）、
-100 `directory/all_items/v1`（c 域）。
+已实测通过并收录脚本的新端点 12 个：094 帖子详情、095 搜索联想词、096 UGC 信息流、
+097 **段评正文 `idea/comment_list/v`**、098 rank_list、099 `detail/v1`（c 域）、100 `directory/all_items/v1`（c 域）、
+101–103 网页扫码登录（get_qrcode / check_qrconnect / user info v2）、
+104 **DH 正文** `novel/book/reader/content/v1`、105 **registerkey**（设备注册链第 2 步，返回 secret_key）。
 
 ---
 

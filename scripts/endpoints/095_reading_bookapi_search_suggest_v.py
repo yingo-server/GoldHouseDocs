@@ -66,4 +66,4 @@ def main(argv):
     return 0 if code in (0, 200) else 1
 
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main(sys.argv))

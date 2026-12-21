@@ -1,19 +1,19 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（56 个 · 全部实测通过）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（68 个 · 实测可运行）
 
-> 只保留**实测通过（code=0）**的 56 个番茄官方端点脚本（2026-12-20 实测）。
-> 31 个未通过（404 占位路径 / 需登录 / 服务端异常 / 已废弃通道等）的脚本已删除。
+> 共 **68 个**实测可运行的番茄官方端点脚本（2026-12-21 复跑核验）。
+> 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
 ## 目录
 
 ```
 scripts/endpoints/
-├── README.md   # 本文件：判定规则 + 56 行总表
+├── README.md   # 本文件：判定规则 + 68 行总表
 ├── 00_run_all.py  # 依次运行全部脚本，末尾汇总「通过 N / 失败 M」
 ├── NNN_*.py    # 每个 (method, host, path) 一个脚本，编号沿用旧编号（有跳号）
 ```
 
-依赖：`scripts/fqsign.py` / `scripts/fqclient.py`（签名型端点，`sys.path` 自动上溯到 `scripts/`）、
+依赖：`scripts/fqsign.py` / `scripts/fqalgos.py` / `scripts/fqclient.py`（签名型端点，`sys.path` 自动上溯到 `scripts/`）、
 系统 `curl`（签名型端点传输）、Python 3 标准库（免签名端点 `urllib`）。
 
 ## 运行
@@ -38,7 +38,7 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 签名型（fq） | `fqclient.request(url, params=fqclient.base724(**extra), body=..., method=...)`：`x-argus/x-ladon/x-khronos/x-ss-req-ticket`（+有 body 时的 `x-ss-stub`），curl 传输 |
 | 免签名（none） | `urllib.request` 直连 + 浏览器 UA；`fanqienovel.com` 需 `Referer: https://fanqienovel.com/` |
 
-## 总表（56 条，全部实测通过 2026-12-20）
+## 总表（68 条，2026-12-21 复跑核验）
 
 | # | 脚本 | 方法 | Host | Path | 签名 | 实测 |
 |---|---|---|---|---|---|---|
@@ -109,4 +109,5 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 102 | [102_get_fanqienovel_passport_web_check_qrconnect.py](102_get_fanqienovel_passport_web_check_qrconnect.py) | GET | fanqienovel.com | `/passport/web/check_qrconnect/` | 免签 | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
 | 103 | [103_get_fanqienovel_api_user_info_v2.py](103_get_fanqienovel_api_user_info_v2.py) | GET | fanqienovel.com | `/api/user/info/v2` | 免签 | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
 | 104 | [104_get_novel_snssdk_api_novel_book_reader_content_v1.py](104_get_novel_snssdk_api_novel_book_reader_content_v1.py) | GET | novel.snssdk.com | `/api/novel/book/reader/content/v1` | 签名 | ✅ 实测通过：返回章节正文 HTML（DH 解密后明文，约 8KB） |
+| 105 | [105_post_reading_snssdk_reading_crypt_registerkey.py](105_post_reading_snssdk_reading_crypt_registerkey.py) | POST | reading.snssdk.com | `/reading/crypt/registerkey` | 签名 | ✅ 实测通过：返回 data.key，解密得 secret_key（32 hex）——设备注册链第 2 步 |
 

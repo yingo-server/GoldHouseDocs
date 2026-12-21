@@ -1,0 +1,4259 @@
+{
+ "001": {
+  "_status": 200,
+  "code": 0,
+  "data": {
+   "exactly_match": "bool",
+   "has_more": "bool",
+   "offset": "int",
+   "ret_data": [
+    {
+     "abstract": "str",
+     "add_bookshelf_count": "str",
+     "audio_thumb_uri": "str",
+     "author": "str",
+     "book_id": "str",
+     "category": "str",
+     "creation_status": "str",
+     "genre": "str",
+     "item_schema_url": "str",
+     "page_url": "str",
+     "score": "str",
+     "thumb_url": "str",
+     "title": "str",
+     "toutiao_click_rate": "str"
+    }
+   ],
+   "search_id": "str"
+  }
+ },
+ "002": {
+  "code": 0,
+  "data": {
+   "catalog_data": [
+    {
+     "catalog_id": "str",
+     "catalog_title": "str",
+     "item_id": "str"
+    }
+   ],
+   "item_data_list": [
+    {
+     "item_id": "str",
+     "version": "str",
+     "content_md5": "str",
+     "first_pass_time": "int",
+     "title": "str",
+     "volume_name": "str",
+     "chapter_type": "str",
+     "chapter_word_number": "int",
+     "is_review": "bool"
+    }
+   ],
+   "disable_author_ad": "bool",
+   "update_notice_list": [],
+   "field_cache_status": {
+    "book_info": {
+     "hit": "bool",
+     "md5": "str"
+    },
+    "item_data_list": {
+     "hit": "bool",
+     "md5": "str"
+    },
+    "catalog_data": {
+     "hit": "bool",
+     "md5": "str"
+    }
+   },
+   "item_list": [],
+   "book_info": {
+    "first_online_time": "str",
+    "leto_info_map": "str",
+    "complete_category": "str",
+    "visibility_info": "str",
+    "mp_gender": "str",
+    "published_date": "str",
+    "first_chapter_group_id": "str",
+    "read_dcnt_30d": "str",
+    "first_chapter_title": "str",
+    "book_flight_version_id": "str",
+    "sub_abstract": "str",
+    "real_exclusive": "str",
+    "last_chapter_group_id": "str",
+    "color_audio_dominate": "str",
+    "original_authors": "str",
+    "shelf_cnt_history": "str",
+    "read_cnt_fallback_sub_text": "str",
+    "pure_category_tags": "str",
+    "modified_reputation_book_name": "str",
+    "discount_custom_total_price": "str",
+    "novel_text_type": "str",
+    "forum_id": "str",
+    "type": "str",
+    "last_publish_time": "str",
+    "horiz_thumb_url": "str",
+    "read_count_all": "str",
+    "reputation_latest_set_time": "str",
+    "use_square_pic": "str",
+    "word_number": "str",
+    "is_laobai": "str",
+    "ownership_type": "str",
+    "high_quality_tags": "str",
+    "copyright_info": "str",
+    "custom_total_price": "str",
+    "genre_type": "str",
+    "op_tag": "str",
+    "book_id": "str",
+    "tts_distribution": "str",
+    "author": "str",
+    "first_visible_time": "str",
+    "first_pass_item": "str",
+    "book_abstract_v2": "str",
+    "book_search_visible": "str",
+    "poster_flag": "str",
+    "thumb_url": "str",
+    "sale_type": "str",
+    "first_chapter_item_id": "str",
+    "is_platform_ongoing": "bool",
+    "recommend_auditor_last_time": "str",
+    "category_v2": "str",
+    "estimated_chapter_count": "str",
+    "author_id": "str",
+    "sub_genre": "str",
+    "status": "str",
+    "para_match_infos": {
+     "7281195245084691518": {
+      "version": "str",
+      "max_text_item_idx": "int",
+      "max_text_item_id": "str",
+      "start_para_index": "int",
+      "start_para_offset": "int",
+      "end_para_index": "int",
+      "end_para_offset": "int",
+      "positionInfoV2": "...",
+      "max_audio_item_idx": "int",
+      "max_audio_item_id": "str",
+      "timepoint": "int"
+     }
+    },
+    "contract_authorize": "str",
+    "color_most_popular": "str",
+    "vip_book": "str",
+    "isbn": "str",
+    "praise_support_permission": "str"
+   },
+   "additional_item_data_list": "NoneType",
+   "origin_chapter_ad_status": "int"
+  }
+ },
+ "003": {
+  "_status": 200,
+  "code": 0,
+  "data": {
+   "allItemIds": [
+    "str"
+   ],
+   "volumeNameList": [
+    "str"
+   ],
+   "chapterListWithVolume": [
+    "list"
+   ]
+  }
+ },
+ "004": {
+  "code": 0,
+  "data": {
+   "read_page_progress": "str",
+   "read_progress": "str",
+   "platform_book_id": "str",
+   "data_rate": "str",
+   "cot_value_crc": "str",
+   "discount_custom_total_price": "str",
+   "slave_media_id": "str",
+   "ownership_type": "str",
+   "category": "str",
+   "book_id": "str",
+   "reputation_audit_status": "str",
+   "finish_rate_10": "str",
+   "high_quality_tags": "str",
+   "cover_primary_color": "str",
+   "comment_recommend_reason": [
+    {
+     "content": "str"
+    }
+   ],
+   "poster_flag": "str",
+   "region_visibility_info": "str",
+   "third_partern_url": "str",
+   "update_status": "str",
+   "novel_book_thumb_type": "str",
+   "poster_id": "str",
+   "rank_list_award_array": [],
+   "top_book_award": "str",
+   "directory_tags": "NoneType",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
+    }
+   },
+   "will_keep_update_days": "str",
+   "category_schema": "str",
+   "leto_info_map": "str",
+   "modified_gift_word": "str",
+   "book_name_url": "str",
+   "book_flight_alias_name": "str",
+   "latest_listen_time": "str",
+   "first_visible_time": "str",
+   "color_dominate": "str",
+   "audio_thumb_url_hd": "str",
+   "add_bookshelf_count": "str",
+   "free_status": "str",
+   "reputation_latest_set_time": "str",
+   "is_new": "str",
+   "listen_uv_14day": "str",
+   "serial_count": "str",
+   "is_laobai": "str",
+   "exclusive": "str",
+   "original_authors": "str",
+   "publisher": "str",
+   "first_chapter_title": "str",
+   "real_exclusive": "str",
+   "category_fm": "str",
+   "book_type": "str",
+   "last_chapter_title": "str",
+   "tts_status": "str",
+   "platform": "str",
+   "complete_category": "str",
+   "status": "str",
+   "last_chapter_group_id": "str",
+   "latest_read_item_id": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "author": "str",
+   "forum_id": "str",
+   "sign_apply_time": "str"
+  }
+ },
+ "007": {
+  "code": 0,
+  "data": [
+   {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_url": "str",
+    "main_index": "int",
+    "cell_id_str": "str",
+    "cell_data": [
+     {
+      "cell_id": "int",
+      "show_type": "int",
+      "cell_name": "str",
+      "cell_operation_type": "int",
+      "use_recommend": "bool",
+      "cell_url": "str",
+      "cell_alias": "str",
+      "book_data": [
+       {
+        "abstract": "str",
+        "author": "str",
+        "book_id": "str",
+        "book_name": "str",
+        "category": "str",
+        "copyright_info": "str",
+        "create_time": "str",
+        "creation_status": "str",
+        "first_chapter_item_id": "str",
+        "genre": "str",
+        "platform": "str",
+        "read_count": "str",
+        "recommend_group_id": "str",
+        "recommend_info": "str",
+        "source": "str",
+        "tags": "str",
+        "thumb_url": "str",
+        "total_price": "str",
+        "type": "str",
+        "tts_status": "str",
+        "genre_type": "str",
+        "word_number": "str",
+        "score": "str",
+        "rank_score": "str",
+        "exclusive": "str",
+        "role": "str",
+        "category_schema": "str",
+        "tomato_book_status": "str",
+        "related_audio_bookids": "str",
+        "book_type": "str",
+        "gender": "str",
+        "is_ebook": "str",
+        "listen_count": "str",
+        "sub_info": "str",
+        "last_publish_time": "str",
+        "authorize_type": "str",
+        "media_id": "str",
+        "original_book_name": "str",
+        "length_type": "str",
+        "op_tag": "str",
+        "keep_publish_days": "str",
+        "thumb_uri": "str",
+        "horiz_thumb_url": "str",
+        "audio_thumb_uri": "str",
+        "data_rate": "str",
+        "all_bookshelf_count": "str",
+        "pure_category_tags": "str",
+        "visibility_info": "str",
+        "is_laobai": "str",
+        "original_author_ids": [
+         "int"
+        ],
+        "show_vip_tag": "NoneType",
+        "color_dominate": "str",
+        "read_count_all": "str",
+        "shelf_cnt_history": "str",
+        "long_press_action": {
+         "type": "int"
+        },
+        "first_online_time": "str",
+        "category_v2_map": {
+         "124": "bool",
+         "384": "bool",
+         "850": "bool",
+         "845": "bool",
+         "42": "bool"
+        },
+        "original_author_infos": [
+         {
+          "AuthorId": "int",
+          "AuthorName": "str"
+         }
+        ],
+        "reading_gift_permission": "str",
+        "book_short_name": "str"
+       }
+      ],
+      "category_tag_ids": "NoneType",
+      "ai_search_placeholder": "NoneType",
+      "push_start_info": "NoneType",
+      "book_hot_content_data": "NoneType"
+     }
+    ],
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "show_heat_info": "bool",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   }
+  ]
+ },
+ "008": {
+  "code": 0,
+  "data": {
+   "tab_index": "int",
+   "tab_item": [
+    {
+     "tab_type": "int",
+     "client_tab_type": "int",
+     "title": "str",
+     "cell_data": [
+      {
+       "cell_id": "int",
+       "show_type": "int",
+       "cell_name": "str",
+       "cell_operation_type": "int",
+       "use_recommend": "bool",
+       "cell_abstract": "str",
+       "cell_url": "str",
+       "cell_alias": "str",
+       "cell_id_str": "str",
+       "cell_data": [
+        {
+         "cell_id": "int",
+         "show_type": "int",
+         "cell_name": "str",
+         "cell_operation_type": "int",
+         "use_recommend": "bool",
+         "book_data": [
+          "..."
+         ],
+         "category_tag_ids": "NoneType",
+         "group_id_type": "int",
+         "cell_long_press_action": "...",
+         "cell_item_source_info": "...",
+         "common_report_params": "...",
+         "ai_search_placeholder": "NoneType",
+         "push_start_info": "NoneType",
+         "book_hot_content_data": "NoneType"
+        }
+       ],
+       "algo": "int",
+       "cell_operation_type_text": "str",
+       "more_button_position": "int",
+       "category_tag_ids": "NoneType",
+       "rank_with_category_data": {
+        "rank_algo_list": [
+         "..."
+        ],
+        "category_list": [
+         "..."
+        ],
+        "first_show": "bool",
+        "local_category_list": [],
+        "sub_info_list": [
+         "..."
+        ]
+       },
+       "style": {
+        "cover_size": "int",
+        "interval_type": "int",
+        "use_wide_item_space": "bool",
+        "use_new_booklist_style": "bool",
+        "with_favorite_button": "bool",
+        "show_more_book_abstract": "bool",
+        "candidate_postion": "int",
+        "jump_to_page": "int",
+        "topic_square_with_book": "bool",
+        "use_aweme_sdk": "bool",
+        "use_new_one_to_one_point_four_ratio_style": "bool",
+        "hide_tab_selector": "bool",
+        "rank_list_3line_style": "int",
+        "audio_both_jump_player": "bool",
+        "show_username": "bool",
+        "use_selector_v2": "bool",
+        "rank_list_page_style": "...",
+        "rank_list_outside_style": "...",
+        "rank_sub_info_use_cell_alias": "bool"
+       },
+       "square_pic_style": "int",
+       "show_heat_info": "bool",
+       "cell_exchange_text": "str",
+       "cell_item_source_info": {
+        "source_to_item_cnt": "...",
+        "bookmall_result_status": "int",
+        "new_source_to_item_cnt": "..."
+       },
+       "ai_search_placeholder": "NoneType",
+       "push_start_info": "NoneType",
+       "book_hot_content_data": "NoneType"
+      }
+     ],
+     "bottom_unlimited": "bool",
+     "bookstore_id": "int",
+     "session_id": "str",
+     "next_offset": "int",
+     "has_more": "bool",
+     "client_template": "int",
+     "version_tag": "str",
+     "static_configs": {
+      "ugc_double_col_post_v2": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "publish_chapter_card": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v2": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum": {
+       "ConfigValue": "str"
+      },
+      "ugc_video_post_v1": {
+       "ConfigValue": "str"
+      },
+      "rec_book_topic_v1": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum_v3": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_chapter_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_v01": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_book_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "search_ai_card_v695_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "short_story_item_v01": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.5": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "short_story_pugc_video_v01": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "single_audio_book_v0.0.1": {
+       "ConfigValue": "str"
+      }
+     },
+     "biz_config_ctx_infos": "str",
+     "nps_insert_rank": {
+      "1": "int",
+      "3": "int",
+      "2": "int",
+      "4": "int"
+     }
+    }
+   ],
+   "order_data": {
+    "enable_self_sort": "bool"
+   },
+   "cold_start_info": {
+    "cold_start_attributes_user_tag": [
+     "str"
+    ],
+    "book_id": "str",
+    "start_type": "str",
+    "operation": "str",
+    "kol_words_info": "str",
+    "cold_start_strategy": "str"
+   }
+  }
+ },
+ "009": {
+  "code": 0,
+  "data": [
+   {
+    "id": "int",
+    "name": "str"
+   }
+  ]
+ },
+ "010": {
+  "code": 0,
+  "data": {
+   "user_comment": "NoneType",
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "mark_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "owner_type": "int",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "score": "str",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "NoneType",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "content_type": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "detail_reply_list": [
+      {
+       "reply_id": "str",
+       "reply_to_comment_id": "str",
+       "group_id": "str",
+       "text": "str",
+       "create_timestamp": "int",
+       "user_info": {
+        "user_id": "str",
+        "user_type": "int",
+        "user_name": "str",
+        "user_avatar": "str",
+        "is_author": "bool",
+        "gender": "int",
+        "description": "str",
+        "is_vip": "bool",
+        "is_official_cert": "bool",
+        "has_medal": "bool",
+        "relation_type": "int",
+        "can_follow": "bool",
+        "is_cancelled": "bool",
+        "fans_schema": "str",
+        "follow_schema": "str",
+        "encode_user_id": "str",
+        "ugc_read_book_count": "int",
+        "profile_gender": "int",
+        "expand_user_avatar": "str",
+        "is_pub_vip": "bool",
+        "is_story_vip": "bool",
+        "is_adFree_vip": "bool",
+        "profile_cover_url": "str",
+        "profile_cover_url_color": "str"
+       },
+       "reply_to_reply_id": "str",
+       "digg_count": "int",
+       "user_digg": "bool",
+       "has_author_digg": "bool",
+       "reply_cnt": "int",
+       "can_user_del": "bool",
+       "book_id": "str",
+       "creator_id": "str",
+       "status": "int",
+       "service_id": "int",
+       "level": "int",
+       "item_id": "NoneType",
+       "comment_type": "int",
+       "dislike_reason_list": [
+        "str"
+       ],
+       "can_other_user_del": "bool",
+       "disagree_count": "NoneType",
+       "user_disagree": "NoneType"
+      }
+     ],
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "score_cnt": "int",
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "novel_topics": [],
+   "next_page_type": "int",
+   "context": "str",
+   "style": "int",
+   "filter_count": "int",
+   "session_id": "str",
+   "highlight_tags": "NoneType",
+   "show_style": "NoneType",
+   "book_name_limit_width": "NoneType",
+   "book_info": {
+    "abstract": "str",
+    "author": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "category": "str",
+    "creation_status": "str",
+    "first_chapter_item_id": "str",
+    "genre": "str",
+    "platform": "str",
+    "read_count": "str",
+    "serial_count": "str",
+    "tags": "str",
+    "thumb_url": "str",
+    "genre_type": "str",
+    "word_number": "str",
+    "score": "str",
+    "category_schema": "str",
+    "tomato_book_status": "str",
+    "author_id": "str",
+    "authorize_type": "str",
+    "media_id": "str",
+    "avatar_url": "str",
+    "audio_thumb_uri": "str",
+    "pure_category_tags": "str",
+    "visibility_info": "str",
+    "show_vip_tag": "NoneType",
+    "color_dominate": "str",
+    "book_short_name": "str",
+    "top_right_icon": "NoneType",
+    "sub_title_extra_list": "NoneType",
+    "read_cnt_text": "str"
+   },
+   "second_highlight_tags": "NoneType",
+   "ignore_reader_info": "NoneType"
+  }
+ },
+ "011": {
+  "code": 0,
+  "data": {
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "book_info": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "creation_status": "str",
+      "first_chapter_item_id": "str",
+      "genre": "str",
+      "platform": "str",
+      "read_count": "str",
+      "serial_count": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "genre_type": "str",
+      "word_number": "str",
+      "score": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "author_id": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "avatar_url": "str",
+      "audio_thumb_uri": "str",
+      "pure_category_tags": "str",
+      "visibility_info": "str",
+      "show_vip_tag": "NoneType",
+      "color_dominate": "str",
+      "book_short_name": "str",
+      "top_right_icon": "NoneType",
+      "sub_title_extra_list": "NoneType",
+      "read_cnt_text": "str"
+     },
+     "item_info": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "creation_status": "str",
+      "item_id": "str",
+      "next_group_id": "str",
+      "thumb_url": "str",
+      "title": "str",
+      "word_number": "str",
+      "version": "str",
+      "real_chapter_order": "str",
+      "genre_type": "str",
+      "item_status": "str"
+     },
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "int",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "app_id": "int",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "tips": "str",
+   "tip_color": "str",
+   "novel_topics": [
+    {
+     "topic_id": "str",
+     "title": "str",
+     "topic_schema": "str",
+     "user_info": {
+      "user_id": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "profile_gender": "int"
+     },
+     "topic_type_str": "str",
+     "has_follow": "NoneType",
+     "highlight_tags": "NoneType"
+    }
+   ],
+   "show_comment_cnt": "int",
+   "next_page_type": "int",
+   "short_tips": "str",
+   "filter_count": "int",
+   "mixed_data_cnt": "int"
+  }
+ },
+ "022": {
+  "code": 0,
+  "data": [
+   {
+    "data": "str",
+    "tag_title": "str",
+    "tag_type": "int",
+    "is_hot": "int",
+    "tag_id": "str"
+   }
+  ]
+ },
+ "023": {
+  "code": 0,
+  "data": {
+   "query_key": "str",
+   "query_result": [
+    "str"
+   ],
+   "suggest_result": "NoneType",
+   "query_result_v2": [
+    {
+     "name": "str",
+     "keyword": "str",
+     "word_type": "int",
+     "pic_url": "str",
+     "schema_url": "str",
+     "search_high_light": {
+      "text": "str",
+      "rich_text": "str",
+      "high_light_position": [
+       "list"
+      ]
+     },
+     "tag": [
+      "str"
+     ],
+     "show_type": "int",
+     "search_source_id": "str",
+     "display_words": [
+      "str"
+     ],
+     "display_high_light": [
+      {
+       "text": "str",
+       "rich_text": "str",
+       "high_light_position": [
+        "list"
+       ]
+      }
+     ],
+     "recall_type": "str",
+     "extra_info": "str",
+     "word_type_str": "str",
+     "style_tag": [
+      {
+       "text": "str",
+       "sug_style_tag_enum": "int"
+      }
+     ],
+     "need_preload": "bool",
+     "preload_priority": "int"
+    }
+   ],
+   "use_rich": "bool",
+   "client_ab": "str"
+  }
+ },
+ "024": {
+  "code": 0,
+  "data": {
+   "is_all": "bool",
+   "server_time": "int",
+   "limit": "int",
+   "fold_except_recent_n_days": "int"
+  }
+ },
+ "030": {
+  "code": 0,
+  "data": {
+   "estimated_chapter_count": "str",
+   "first_chapter_item_id": "str",
+   "book_short_name": "str",
+   "media_id": "str",
+   "creation_latest_finish_time": "str",
+   "length_type": "str",
+   "author_modify_chapter_switch": "str",
+   "listen_progress": "str",
+   "reputation_audit_status": "str",
+   "is_laobai": "str",
+   "author_id": "str",
+   "listen_uv_30day": "str",
+   "first_searchable_time": "str",
+   "book_search_visible": "str",
+   "listen_count": "str",
+   "is_story_cp": "str",
+   "category_v2": "str",
+   "base_price": "str",
+   "publisher": "str",
+   "reputation_thumb_uri": "str",
+   "related_audio_bookids": "str",
+   "author_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_official_cert": "bool",
+    "has_medal": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "fans_schema": "str",
+    "follow_schema": "str",
+    "encode_user_id": "str",
+    "ugc_read_book_count": "int",
+    "profile_gender": "int",
+    "expand_user_avatar": "str",
+    "author_role": "str"
+   },
+   "muye_editor_category": "str",
+   "persona": "str",
+   "original_authors": "str",
+   "last_chapter_update_time": "str",
+   "latest_read_item_id": "str",
+   "first_online_time": "str",
+   "book_flight_alias_thumb": "str",
+   "creation_status": "str",
+   "bind_reputation_book_id": "str",
+   "read_page_progress": "str",
+   "abstract": "str",
+   "expand_thumb_url": "str",
+   "leto_info_map": "str",
+   "visibility_info": "str",
+   "label_json": "str",
+   "concern_id": "str",
+   "content_source": "str",
+   "discount_price": "str",
+   "genre": "str",
+   "category_v2_ids": "str",
+   "score": "str",
+   "finish_rate_10": "str",
+   "sale_status": "str",
+   "contract_authorize": "str",
+   "last_chapter_title": "str",
+   "tomato_book_status": "str",
+   "latest_listen_time": "str",
+   "custom_total_price": "str",
+   "original_book_name": "str",
+   "praise_support_permission": "str",
+   "read_cnt_fallback_text": "str",
+   "modified_gift_word": "str",
+   "discount_custom_total_price": "str",
+   "detail_page_thumb_url": "str",
+   "has_extra_chapter": "str",
+   "related_bookids": "str",
+   "reader_uv_sum_daily": "str",
+   "roles": "str"
+  }
+ },
+ "032": {
+  "code": 0,
+  "data": {
+   "relate_novel_bookid": "int",
+   "req_book_genre_type": "int",
+   "tts_tones": [
+    {
+     "id": "int",
+     "title": "str",
+     "need_guide": "bool",
+     "is_multi_tone": "bool",
+     "parent_tone_id": "int",
+     "description": "str",
+     "badge": "str",
+     "tone_gender": "int"
+    }
+   ],
+   "audio_tones": [
+    {
+     "abook_id": "int",
+     "title": "str",
+     "icon_url": "str"
+    }
+   ],
+   "novel_book_status": "int",
+   "book_infos": [
+    {
+     "abstract": "str",
+     "author": "str",
+     "book_id": "str",
+     "book_name": "str",
+     "copyright_info": "str",
+     "create_time": "str",
+     "creation_status": "str",
+     "first_chapter_group_id": "str",
+     "first_chapter_item_id": "str",
+     "first_chapter_title": "str",
+     "genre": "str",
+     "last_chapter_group_id": "str",
+     "last_chapter_item_id": "str",
+     "last_chapter_title": "str",
+     "last_chapter_update_time": "str",
+     "latest_read_item_id": "str",
+     "platform": "str",
+     "read_count": "str",
+     "read_progress": "str",
+     "serial_count": "str",
+     "source": "str",
+     "thumb_url": "str",
+     "total_price": "str",
+     "type": "str",
+     "tts_status": "str",
+     "genre_type": "str",
+     "update_status": "str",
+     "word_number": "str",
+     "exclusive": "str",
+     "tomato_book_status": "str",
+     "related_audio_bookids": "str",
+     "book_type": "str",
+     "gender": "str",
+     "is_ebook": "str",
+     "last_publish_time": "str",
+     "authorize_type": "str",
+     "media_id": "str",
+     "original_book_name": "str",
+     "latest_listen_item_id": "str",
+     "length_type": "str",
+     "op_tag": "str",
+     "keep_publish_days": "str",
+     "thumb_uri": "str",
+     "horiz_thumb_url": "str",
+     "use_square_pic": "str",
+     "audio_thumb_uri": "str",
+     "data_rate": "str",
+     "related_comic_bookids": "str",
+     "visibility_info": "str",
+     "show_vip_tag": "NoneType",
+     "color_dominate": "str",
+     "first_online_time": "str",
+     "reading_gift_permission": "str",
+     "product_id": "str",
+     "book_short_name": "str",
+     "platform_book_id": "str",
+     "poster_id": "str",
+     "latest_read_time": "str",
+     "latest_listen_time": "str",
+     "sub_genre": "str"
+    }
+   ],
+   "relate_novel_bookid_str": "str",
+   "recommend_tone": "int",
+   "offline_tts_tones": [
+    {
+     "id": "int",
+     "title": "str",
+     "need_guide": "bool",
+     "description": "str"
+    }
+   ],
+   "ignore_audio_guide": "bool",
+   "tone_decision_info": {
+    "multi_tone_force_tones": "NoneType",
+    "multi_tone_default_tones": "NoneType",
+    "single_tone_force_tones": "NoneType",
+    "single_tone_default_tones": "NoneType",
+    "global_tone_id": "int",
+    "parent_global_tone_id": "int",
+    "force_tones": "NoneType"
+   }
+  }
+ },
+ "033": {
+  "code": 0,
+  "data": [
+   {
+    "main_url": "str",
+    "is_encrypt": "bool",
+    "encryption_key": "str",
+    "backup_url": "str",
+    "item_id": "str",
+    "quality": "int",
+    "video_model": "str",
+    "indate": "int",
+    "vid": "str"
+   }
+  ]
+ },
+ "034": {
+  "code": 0,
+  "data": {
+   "tab_index": "int",
+   "tab_item": [
+    {
+     "tab_type": "int",
+     "client_tab_type": "int",
+     "title": "str",
+     "cell_data": [
+      {
+       "cell_id": "int",
+       "show_type": "int",
+       "cell_name": "str",
+       "cell_operation_type": "int",
+       "use_recommend": "bool",
+       "cell_abstract": "str",
+       "cell_url": "str",
+       "cell_alias": "str",
+       "cell_id_str": "str",
+       "cell_data": [
+        {
+         "cell_id": "int",
+         "show_type": "int",
+         "cell_name": "str",
+         "cell_operation_type": "int",
+         "use_recommend": "bool",
+         "book_data": [
+          "..."
+         ],
+         "category_tag_ids": "NoneType",
+         "group_id_type": "int",
+         "cell_long_press_action": "...",
+         "cell_item_source_info": "...",
+         "common_report_params": "...",
+         "ai_search_placeholder": "NoneType",
+         "push_start_info": "NoneType",
+         "book_hot_content_data": "NoneType"
+        }
+       ],
+       "algo": "int",
+       "cell_operation_type_text": "str",
+       "more_button_position": "int",
+       "category_tag_ids": "NoneType",
+       "rank_with_category_data": {
+        "rank_algo_list": [
+         "..."
+        ],
+        "category_list": [
+         "..."
+        ],
+        "first_show": "bool",
+        "local_category_list": [],
+        "sub_info_list": [
+         "..."
+        ]
+       },
+       "style": {
+        "cover_size": "int",
+        "interval_type": "int",
+        "use_wide_item_space": "bool",
+        "use_new_booklist_style": "bool",
+        "with_favorite_button": "bool",
+        "show_more_book_abstract": "bool",
+        "candidate_postion": "int",
+        "jump_to_page": "int",
+        "topic_square_with_book": "bool",
+        "use_aweme_sdk": "bool",
+        "use_new_one_to_one_point_four_ratio_style": "bool",
+        "hide_tab_selector": "bool",
+        "rank_list_3line_style": "int",
+        "audio_both_jump_player": "bool",
+        "show_username": "bool",
+        "use_selector_v2": "bool",
+        "rank_list_page_style": "...",
+        "rank_list_outside_style": "...",
+        "rank_sub_info_use_cell_alias": "bool"
+       },
+       "square_pic_style": "int",
+       "show_heat_info": "bool",
+       "cell_exchange_text": "str",
+       "cell_item_source_info": {
+        "source_to_item_cnt": "...",
+        "bookmall_result_status": "int",
+        "new_source_to_item_cnt": "..."
+       },
+       "ai_search_placeholder": "NoneType",
+       "push_start_info": "NoneType",
+       "book_hot_content_data": "NoneType"
+      }
+     ],
+     "bottom_unlimited": "bool",
+     "bookstore_id": "int",
+     "session_id": "str",
+     "next_offset": "int",
+     "has_more": "bool",
+     "client_template": "int",
+     "version_tag": "str",
+     "static_configs": {
+      "book_comment_style_2": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v2": {
+       "ConfigValue": "str"
+      },
+      "single_audio_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_chapter_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_book_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "short_story_item_v01": {
+       "ConfigValue": "str"
+      },
+      "short_story_pugc_video_v01": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_v01": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_video_post_v1": {
+       "ConfigValue": "str"
+      },
+      "rec_book_topic_v1": {
+       "ConfigValue": "str"
+      },
+      "outbook_forum_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v2": {
+       "ConfigValue": "str"
+      },
+      "publishing_rank_card": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_series_comment_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.2": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.5": {
+       "ConfigValue": "str"
+      },
+      "search_ai_card_v695_v1": {
+       "ConfigValue": "str"
+      },
+      "short_video_pugc_album_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v2": {
+       "ConfigValue": "str"
+      },
+      "short_story_album_v01": {
+       "ConfigValue": "str"
+      },
+      "double_row_short_play_v1": {
+       "ConfigValue": "str"
+      },
+      "ugc_double_col_post_v1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.4": {
+       "ConfigValue": "str"
+      },
+      "book_comment_group_0": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1": {
+       "ConfigValue": "str"
+      },
+      "publish_chapter_card": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_poetry_style_v1": {
+       "ConfigValue": "str"
+      },
+      "writer_ugc_content_v1": {
+       "ConfigValue": "str"
+      },
+      "publishing_king_kong_card": {
+       "ConfigValue": "str"
+      },
+      "ugc_topic_card_v2": {
+       "ConfigValue": "str"
+      },
+      "single_book_v0.0.1": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.3": {
+       "ConfigValue": "str"
+      },
+      "paragraph_card_v667": {
+       "ConfigValue": "str"
+      },
+      "book_comment_style_1_to_detail": {
+       "ConfigValue": "str"
+      },
+      "ugc_hot_topic_v01": {
+       "ConfigValue": "str"
+      },
+      "template_publish_author_style_v1": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v3": {
+       "ConfigValue": "str"
+      },
+      "template_publish_content_style_v4": {
+       "ConfigValue": "str"
+      },
+      "publish_book_v0.0.1": {
+       "ConfigValue": "str"
+      }
+     },
+     "biz_config_ctx_infos": "str",
+     "nps_insert_rank": {
+      "1": "int",
+      "3": "int",
+      "2": "int",
+      "4": "int"
+     }
+    }
+   ],
+   "order_data": {
+    "enable_self_sort": "bool"
+   },
+   "cold_start_info": {
+    "cold_start_attributes_user_tag": [
+     "str"
+    ],
+    "book_id": "str",
+    "start_type": "str",
+    "operation": "str",
+    "kol_words_info": "str",
+    "cold_start_strategy": "str"
+   }
+  }
+ },
+ "035": {
+  "code": 0,
+  "data": {
+   "cell_view": {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_url": "str",
+    "cell_alias": "str",
+    "cell_id_str": "str",
+    "book_data": [
+     {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "copyright_info": "str",
+      "create_time": "str",
+      "creation_status": "str",
+      "first_chapter_group_id": "str",
+      "first_chapter_item_id": "str",
+      "first_chapter_title": "str",
+      "genre": "str",
+      "in_bookshelf": "str",
+      "last_chapter_group_id": "str",
+      "last_chapter_item_id": "str",
+      "last_chapter_title": "str",
+      "last_chapter_update_time": "str",
+      "latest_read_item_id": "str",
+      "platform": "str",
+      "read_count": "str",
+      "recommend_group_id": "str",
+      "recommend_info": "str",
+      "read_progress": "str",
+      "serial_count": "str",
+      "source": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "total_price": "str",
+      "type": "str",
+      "tts_status": "str",
+      "genre_type": "str",
+      "update_status": "str",
+      "word_number": "str",
+      "score": "str",
+      "rank_score": "str",
+      "exclusive": "str",
+      "role": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "related_audio_bookids": "str",
+      "book_type": "str",
+      "gender": "str",
+      "is_ebook": "str",
+      "listen_count": "str",
+      "sub_info": "str",
+      "last_publish_time": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "original_book_name": "str",
+      "length_type": "str",
+      "op_tag": "str",
+      "keep_publish_days": "str",
+      "thumb_uri": "str",
+      "horiz_thumb_url": "str",
+      "audio_thumb_uri": "str",
+      "secondary_info_list": [
+       {
+        "content": "str",
+        "highlight": "bool",
+        "data_type": "int",
+        "line_idx": "int"
+       }
+      ],
+      "data_rate": "str",
+      "all_bookshelf_count": "str",
+      "pure_category_tags": "str",
+      "visibility_info": "str"
+     }
+    ],
+    "algo": "int",
+    "cell_operation_type_text": "str",
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "rank_with_category_data": {
+     "rank_algo_list": [
+      {
+       "rank_algo": "int",
+       "rank_name": "str",
+       "use_local_category": "bool",
+       "is_strategy_rank_list": "bool"
+      }
+     ],
+     "category_list": [
+      {
+       "category_id": "int",
+       "category_name": "str",
+       "pic_url": "str"
+      }
+     ],
+     "first_show": "bool",
+     "local_category_list": [],
+     "sub_info_list": [
+      {
+       "info_type": "int",
+       "info_id": "int",
+       "info_name": "str",
+       "pic_url": "str",
+       "default_background_color": "bool",
+       "recommend_info": "str"
+      }
+     ]
+    },
+    "style": {
+     "cover_size": "int",
+     "interval_type": "int",
+     "use_wide_item_space": "bool",
+     "use_new_booklist_style": "bool",
+     "with_favorite_button": "bool",
+     "show_more_book_abstract": "bool",
+     "candidate_postion": "int",
+     "jump_to_page": "int",
+     "topic_square_with_book": "bool",
+     "use_aweme_sdk": "bool",
+     "use_new_one_to_one_point_four_ratio_style": "bool",
+     "hide_tab_selector": "bool",
+     "audio_both_jump_player": "bool",
+     "show_username": "bool",
+     "use_selector_v2": "bool",
+     "rank_list_page_style": {
+      "show_style_type": "int",
+      "top_rank_list_name": "str"
+     },
+     "rank_list_outside_style": {
+      "height_compress_style": "int"
+     }
+    },
+    "show_heat_info": "bool",
+    "cell_item_source_info": {
+     "source_to_item_cnt": {
+      "1": "int",
+      "0": "int"
+     },
+     "bookmall_result_status": "int",
+     "new_source_to_item_cnt": {
+      "1": "int",
+      "0": "int"
+     }
+    },
+    "common_report_params": {
+     "content_category_name": "str"
+    },
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   },
+   "has_more": "bool",
+   "next_offset": "int",
+   "session_id": "str",
+   "rank_version": "str",
+   "static_configs": {
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "double_row_short_play_v1": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v4": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_album_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.5": {
+     "ConfigValue": "str"
+    },
+    "paragraph_card_v667": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_2": {
+     "ConfigValue": "str"
+    },
+    "short_story_pugc_video_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_chapter_card": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v1": {
+     "ConfigValue": "str"
+    },
+    "writer_ugc_content_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
+     "ConfigValue": "str"
+    },
+    "single_audio_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "ugc_video_post_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_chapter_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_book_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.3": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1_to_detail": {
+     "ConfigValue": "str"
+    },
+    "search_ai_card_v695_v1": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum": {
+     "ConfigValue": "str"
+    },
+    "rec_book_topic_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
+     "ConfigValue": "str"
+    }
+   },
+   "biz_config_ctx_infos": "str"
+  }
+ },
+ "037": {
+  "code": 0
+ },
+ "038": {
+  "code": 0,
+  "data": {
+   "exactly_match": "bool",
+   "has_more": "bool",
+   "offset": "int",
+   "ret_data": [
+    {
+     "abstract": "str",
+     "add_bookshelf_count": "str",
+     "audio_thumb_uri": "str",
+     "author": "str",
+     "book_id": "str",
+     "category": "str",
+     "creation_status": "str",
+     "genre": "str",
+     "item_schema_url": "str",
+     "page_url": "str",
+     "score": "str",
+     "thumb_url": "str",
+     "title": "str",
+     "toutiao_click_rate": "str"
+    }
+   ],
+   "search_id": "str"
+  }
+ },
+ "039": {
+  "code": 0,
+  "data": {
+   "text": "str",
+   "is_default": "bool",
+   "default_search_info": "str",
+   "search_source_id": "str",
+   "book_id": "str",
+   "word_type": "int",
+   "display_text": "str",
+   "recommend_group_id": "str",
+   "query_types": [
+    "str"
+   ]
+  }
+ },
+ "040": {
+  "code": 0,
+  "data": [
+   {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_alias": "str",
+    "search_tag_data": [
+     {
+      "tag_title": "str",
+      "tag_type": "int",
+      "is_hot": "bool",
+      "tag_id": "str",
+      "tag_url": "str",
+      "pic_url": "str",
+      "tag_attached": "str",
+      "search_source_id": "str",
+      "recommend_info": "str",
+      "query_types": "NoneType",
+      "display_tag": [
+       {
+        "text": "str",
+        "bg_gradient_color": {
+         "light": [
+          "..."
+         ],
+         "dark": [
+          "..."
+         ]
+        },
+        "text_gradient_color": {
+         "light": [
+          "..."
+         ],
+         "dark": [
+          "..."
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "category_tag_ids": "NoneType",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   }
+  ]
+ },
+ "041": {
+  "code": 0,
+  "data": {
+   "rule": {
+    "dim": [
+     {
+      "name": "str",
+      "value": "str"
+     }
+    ],
+    "choose_v2": "int",
+    "categoy_tab_dic": {
+     "1": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "2": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "4": {
+      "genre_type": "int",
+      "query_gender": "int"
+     },
+     "3": {
+      "genre_type": "int",
+      "query_gender": "int"
+     }
+    },
+    "choose": "int",
+    "tab": [
+     {
+      "name": "str",
+      "value": "str"
+     }
+    ],
+    "en_tab": [
+     {
+      "name": "str",
+      "value": "str"
+     }
+    ]
+   },
+   "hot_category": "NoneType",
+   "down_category": [
+    {
+     "id": "int",
+     "name": "str",
+     "book_num": "int",
+     "top": [
+      {}
+     ],
+     "description": "str",
+     "tag": "int",
+     "dim": "str",
+     "cover": "str",
+     "genre_type": "int",
+     "top_mark": "str",
+     "book_type": "int",
+     "recommend_group_id": "str",
+     "recommend_info": "str"
+    }
+   ]
+  }
+ },
+ "042": {
+  "code": 0,
+  "data": {
+   "user_id": "str",
+   "user_type": "int",
+   "user_name": "str",
+   "user_avatar": "str",
+   "is_author": "bool",
+   "gender": "int",
+   "description": "str",
+   "read_book_time": "int",
+   "read_book_num": "int",
+   "recv_digg_num": "int",
+   "is_vip": "bool",
+   "is_cp": "bool",
+   "is_official_cert": "bool",
+   "has_medal": "bool",
+   "author_type": "int",
+   "fans_num": "int",
+   "follow_user_num": "int",
+   "relation_type": "int",
+   "can_follow": "bool",
+   "is_cancelled": "bool",
+   "fans_schema": "str",
+   "follow_schema": "str",
+   "encode_user_id": "str",
+   "ugc_read_book_count": "int",
+   "ugc_savior_comment_count": "int",
+   "profile_gender": "int",
+   "expand_user_avatar": "str",
+   "author_desc": "str",
+   "is_pub_vip": "bool",
+   "is_story_vip": "bool",
+   "is_adFree_vip": "bool",
+   "user_read_time_tag": {
+    "read_time_this_month": "str",
+    "read_time_this_month_rank": "str",
+    "schema": "str",
+    "read_minute_total": "int"
+   }
+  }
+ },
+ "043": {
+  "code": 0,
+  "data": {
+   "total": "int",
+   "has_more": "bool",
+   "items": [
+    {
+     "relative_type": "int",
+     "book": {
+      "abstract": "str",
+      "author": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "creation_status": "str",
+      "first_chapter_item_id": "str",
+      "genre": "str",
+      "platform": "str",
+      "read_count": "str",
+      "serial_count": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "genre_type": "str",
+      "word_number": "str",
+      "score": "str",
+      "category_schema": "str",
+      "tomato_book_status": "str",
+      "book_type": "str",
+      "author_id": "str",
+      "authorize_type": "str",
+      "media_id": "str",
+      "avatar_url": "str",
+      "audio_thumb_uri": "str",
+      "pure_category_tags": "str",
+      "visibility_info": "str",
+      "show_vip_tag": "NoneType",
+      "color_dominate": "str",
+      "top_right_icon": "NoneType",
+      "sub_title_extra_list": "NoneType",
+      "read_cnt_text": "str"
+     },
+     "booklist": "NoneType"
+    }
+   ],
+   "bookshelf_tab": [
+    {
+     "tab_name": "str",
+     "count": "int"
+    }
+   ],
+   "style": "int"
+  }
+ },
+ "044": {
+  "code": 0,
+  "data": {
+   "cell_view": {
+    "cell_id": "int",
+    "show_type": "int",
+    "cell_name": "str",
+    "cell_operation_type": "int",
+    "use_recommend": "bool",
+    "cell_abstract": "str",
+    "cell_id_str": "str",
+    "cell_data": [
+     {
+      "cell_id": "int",
+      "show_type": "int",
+      "cell_name": "str",
+      "cell_operation_type": "int",
+      "use_recommend": "bool",
+      "video_data": [
+       {
+        "vid": "str",
+        "cover": "str",
+        "duration": "int",
+        "series_id": "str",
+        "recommend_info": "str",
+        "recommend_group_id": "str",
+        "disable_play": "bool",
+        "video_detail": "...",
+        "create_time": "str",
+        "recommend_reason_list": "str"
+       }
+      ],
+      "category_tag_ids": "NoneType",
+      "style": {
+       "cover_size": "int",
+       "interval_type": "int",
+       "use_wide_item_space": "bool",
+       "use_new_booklist_style": "bool",
+       "with_favorite_button": "bool",
+       "show_more_book_abstract": "bool",
+       "candidate_postion": "int",
+       "jump_to_page": "int",
+       "topic_square_with_book": "bool",
+       "use_aweme_sdk": "bool",
+       "use_new_one_to_one_point_four_ratio_style": "bool",
+       "hide_tab_selector": "bool",
+       "audio_both_jump_player": "bool",
+       "show_username": "bool",
+       "use_selector_v2": "bool",
+       "episode_list_text": "str"
+      },
+      "group_id_type": "int",
+      "ai_search_placeholder": "NoneType",
+      "push_start_info": "NoneType",
+      "book_hot_content_data": "NoneType",
+      "cell_extra_data": {
+       "rec_filter_info": "..."
+      }
+     }
+    ],
+    "more_button_position": "int",
+    "category_tag_ids": "NoneType",
+    "is_empty_preference_data": "bool",
+    "ai_search_placeholder": "NoneType",
+    "push_start_info": "NoneType",
+    "book_hot_content_data": "NoneType"
+   },
+   "has_more": "bool",
+   "next_offset": "int",
+   "session_id": "str",
+   "rank_version": "str",
+   "static_configs": {
+    "outbook_forum": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.3": {
+     "ConfigValue": "str"
+    },
+    "book_comment_group_0": {
+     "ConfigValue": "str"
+    },
+    "paragraph_card_v667": {
+     "ConfigValue": "str"
+    },
+    "search_ai_card_v695_v1": {
+     "ConfigValue": "str"
+    },
+    "publishing_rank_card": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_v01": {
+     "ConfigValue": "str"
+    },
+    "publish_chapter_card": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v4": {
+     "ConfigValue": "str"
+    },
+    "double_row_short_play_v1": {
+     "ConfigValue": "str"
+    },
+    "rec_book_topic_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_hot_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "ugc_topic_card_v2": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.5": {
+     "ConfigValue": "str"
+    },
+    "writer_ugc_content_v1": {
+     "ConfigValue": "str"
+    },
+    "single_audio_book_v0.0.1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_book_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_album_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v2": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_2": {
+     "ConfigValue": "str"
+    },
+    "short_video_pugc_v01": {
+     "ConfigValue": "str"
+    },
+    "single_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "short_story_album_v01": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_post_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_series_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.4": {
+     "ConfigValue": "str"
+    },
+    "book_comment_style_1_to_detail": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v3": {
+     "ConfigValue": "str"
+    },
+    "template_publish_poetry_style_v1": {
+     "ConfigValue": "str"
+    },
+    "ugc_video_post_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_pugc_video_v01": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_content_style_v1": {
+     "ConfigValue": "str"
+    },
+    "short_story_item_v01": {
+     "ConfigValue": "str"
+    },
+    "publishing_king_kong_card": {
+     "ConfigValue": "str"
+    },
+    "outbook_forum_v3": {
+     "ConfigValue": "str"
+    },
+    "ugc_double_col_chapter_comment_v1": {
+     "ConfigValue": "str"
+    },
+    "publish_book_v0.0.2": {
+     "ConfigValue": "str"
+    },
+    "template_publish_author_style_v1": {
+     "ConfigValue": "str"
+    }
+   },
+   "biz_config_ctx_infos": "str"
+  }
+ },
+ "045": {
+  "code": 0,
+  "data": {
+   "poster_flag": "str",
+   "is_ebook": "str",
+   "avatar_url": "str",
+   "book_search_visible": "str",
+   "read_count_show_strategy": {
+    "fallback_data": {
+     "read_cnt_fallback_threshold": "int",
+     "read_cnt_fallback_text": "str",
+     "read_cnt_fallback_sub_text": "str"
+    }
+   },
+   "ai_character_cards": [
+    {
+     "name": "str",
+     "url": "str",
+     "role": "str",
+     "intro": "str",
+     "gender": "str",
+     "character_id": "int",
+     "color": "str",
+     "mini_url": "str"
+    }
+   ],
+   "top_book_award": "str",
+   "read_cnt_fall_back_text": "str",
+   "read_count": "str",
+   "slave_media_id": "str",
+   "related_bookids": "str",
+   "modified_reputation_book_name": "str",
+   "status": "str",
+   "first_chapter_title": "str",
+   "creation_latest_finish_time": "str",
+   "tags": "str",
+   "sub_genre": "str",
+   "gender": "str",
+   "related_audio_bookids": "str",
+   "authorize_type": "str",
+   "media_id": "str",
+   "external_uid": "str",
+   "last_chapter_group_id": "str",
+   "category_v2": "str",
+   "word_number": "str",
+   "has_mbd": "str",
+   "first_online_time": "str",
+   "third_partern_url": "str",
+   "color_most_popular": "str",
+   "author_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_official_cert": "bool",
+    "has_medal": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "fans_schema": "str",
+    "follow_schema": "str",
+    "encode_user_id": "str",
+    "ugc_read_book_count": "int",
+    "profile_gender": "int",
+    "expand_user_avatar": "str",
+    "user_title_infos": [
+     {
+      "title": "str",
+      "title_text": "str",
+      "label_info": {
+       "title_text": "str",
+       "title_default_color": "str",
+       "title_dark_color": "str",
+       "bg_default_color": "str",
+       "bg_dark_color": "str",
+       "title_dark_diaphaneity": "str"
+      },
+      "intro_info": {
+       "title_name": "str",
+       "title_id": "str"
+      },
+      "extra": "str",
+      "is_author_title": "bool",
+      "schema": "str"
+     }
+    ],
+    "author_role": "str"
+   },
+   "chase_book_state": "bool",
+   "recommend_auditor_last_time": "str",
+   "muye_editor_category": "str",
+   "author_id": "str",
+   "default_tab": "str",
+   "inset_agreement_type": "str",
+   "dianfeng_rank_label": {
+    "main": {
+     "content": "str",
+     "highlight": "bool"
+    },
+    "sub": {
+     "content": "str",
+     "schema": "str"
+    }
+   },
+   "listen_uv_14day": "str",
+   "expand_thumb_url": "str",
+   "related_audio_book_id": "str",
+   "bind_author_ids": "str",
+   "keep_update_days": "str",
+   "flight_flag": "str",
+   "book_id": "str",
+   "create_time": "str",
+   "ownership_type": "str",
+   "will_keep_update_days": "str",
+   "press": "str",
+   "read_count_all": "str",
+   "first_chapter_group_id": "str",
+   "book_flight_alias_thumb": "str",
+   "gift_word": "str",
+   "category_schema": "str",
+   "origin_app_level": "str",
+   "serial_count": "str",
+   "first_chapter_item_id": "str",
+   "bind_reputation_book_id": "str",
+   "read_cnt_fallback_sub_text": "str",
+   "exposed_hot_value": "str",
+   "is_new": "str"
+  }
+ },
+ "046": {
+  "code": 0,
+  "data": {
+   "ab_config": {},
+   "ad_config": {
+    "novel_pre_ad": "NoneType",
+    "novel_page_ad": "NoneType",
+    "banner_ad": "NoneType",
+    "novel_durn_exciting_ad": "NoneType"
+   },
+   "book_info": {
+    "abstract": "str",
+    "ad_free_show": "str",
+    "add_bookshelf_count": "str",
+    "audio_thumb_uri": "str",
+    "author": "str",
+    "author_modify_chapter_switch": "str",
+    "author_url": "str",
+    "authorize_type": "str",
+    "ban_city": "str",
+    "base_price": "str",
+    "benefit_time": "str",
+    "bind_author_ids": "str",
+    "bind_reputation_book_id": "str",
+    "book_flight_alias_name": "str",
+    "book_flight_alias_thumb": "str",
+    "book_flight_version_id": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "book_search_visible": "str",
+    "book_short_name": "str",
+    "book_type": "str",
+    "category": "str",
+    "category_fm": "str",
+    "category_id": "int",
+    "category_tags": [
+     {
+      "category_id": "int",
+      "category_name": "str",
+      "dim": "str",
+      "gender": "int",
+      "category_url": "str"
+     }
+    ],
+    "category_v2": "str",
+    "category_v2_ids": "str",
+    "color_audio_dominate": "str",
+    "color_dominate": "str",
+    "color_most_popular": "str",
+    "commercial_operation_right": "str",
+    "complete_category": "str",
+    "concern_id": "str",
+    "content_chapter_number": "str",
+    "content_source": "str",
+    "contract_authorize": "str",
+    "copyright_info": "str",
+    "cot_value_crc": "str",
+    "cover_primary_color": "str",
+    "create_time": "str",
+    "creation_latest_finish_time": "str",
+    "creation_status": "str",
+    "custom_total_price": "str",
+    "data_rate": "str",
+    "discount_custom_total_price": "str",
+    "discount_price": "str",
+    "duration": "str",
+    "estimated_chapter_count": "str",
+    "exclusive": "str",
+    "external_uid": "str",
+    "extra_word_number": "str",
+    "first_chapter_group_id": "str",
+    "first_chapter_item_id": "str",
+    "first_chapter_title": "str",
+    "first_pass_item": "str",
+    "first_searchable_time": "str",
+    "first_visible_time": "str",
+    "flight_flag": "str",
+    "flight_user_selected": "str",
+    "forum_id": "str"
+   },
+   "has_tones": "bool",
+   "item_list": [
+    "str"
+   ],
+   "retain_strategy": {
+    "active_guidance": "bool",
+    "revisit": "NoneType",
+    "add_shelf": "NoneType",
+    "add_shelf_with_guidance": "NoneType",
+    "add_shelf_suc": "NoneType",
+    "add_shelf_suc_vip": "NoneType",
+    "un_target": "bool",
+    "revisit_add_bookshelf": "NoneType",
+    "channel_forward": "NoneType",
+    "channel_force_forward": "bool"
+   },
+   "tts_tones": [
+    {
+     "id": "int",
+     "title": "str"
+    }
+   ]
+  }
+ },
+ "048": {
+  "code": 0,
+  "data": {
+   "cell_data": [
+    {
+     "cell_id": "int",
+     "show_type": "int",
+     "cell_name": "str",
+     "cell_operation_type": "int",
+     "use_recommend": "bool",
+     "cell_abstract": "str",
+     "cell_id_str": "str",
+     "book_data": [
+      {
+       "abstract": "str",
+       "author": "str",
+       "book_id": "str",
+       "book_name": "str",
+       "category": "str",
+       "copyright_info": "str",
+       "create_time": "str",
+       "creation_status": "str",
+       "first_chapter_group_id": "str",
+       "first_chapter_item_id": "str",
+       "first_chapter_title": "str",
+       "genre": "str",
+       "in_bookshelf": "str",
+       "last_chapter_group_id": "str",
+       "last_chapter_item_id": "str",
+       "last_chapter_title": "str",
+       "last_chapter_update_time": "str",
+       "latest_read_item_id": "str",
+       "platform": "str",
+       "read_count": "str",
+       "recommend_group_id": "str",
+       "recommend_info": "str",
+       "read_progress": "str",
+       "serial_count": "str",
+       "source": "str",
+       "tags": "str",
+       "thumb_url": "str",
+       "total_price": "str",
+       "type": "str",
+       "tts_status": "str",
+       "genre_type": "str",
+       "update_status": "str",
+       "word_number": "str",
+       "score": "str",
+       "role": "str",
+       "category_schema": "str",
+       "tomato_book_status": "str",
+       "related_audio_bookids": "str",
+       "related_novel_bookid": "str",
+       "book_type": "str",
+       "gender": "str",
+       "is_ebook": "str",
+       "listen_count": "str",
+       "sub_info": "str",
+       "chapter_number": "str",
+       "last_publish_time": "str",
+       "authorize_type": "str",
+       "media_id": "str",
+       "original_book_name": "str",
+       "length_type": "str",
+       "op_tag": "str",
+       "keep_publish_days": "str",
+       "thumb_uri": "str",
+       "horiz_thumb_url": "str",
+       "use_square_pic": "str",
+       "audio_thumb_uri": "str",
+       "secondary_info_list": [
+        {
+         "content": "str",
+         "data_type": "int"
+        }
+       ],
+       "data_rate": "str",
+       "all_bookshelf_count": "str",
+       "pure_category_tags": "str"
+      }
+     ],
+     "more_button_position": "int",
+     "category_tag_ids": "NoneType",
+     "ai_search_placeholder": "NoneType",
+     "push_start_info": "NoneType",
+     "book_hot_content_data": "NoneType"
+    }
+   ],
+   "next_offset": "int",
+   "has_more": "bool",
+   "use_new_style": "bool",
+   "wish_list": {
+    "title": "str",
+    "sub_title": "str",
+    "wish_data_list": [
+     {
+      "title": "str",
+      "sub_title": "str",
+      "user_info": [
+       {
+        "user_id": "str",
+        "base_info": "...",
+        "user_stat": "NoneType",
+        "user_tag": "NoneType",
+        "user_relation": "NoneType",
+        "expand_extra": "NoneType",
+        "user_expand": "NoneType"
+       }
+      ],
+      "wish_num": "int",
+      "target_num": "int",
+      "wish_status": "bool",
+      "wish_type": "int",
+      "book_id": "str"
+     }
+    ]
+   }
+  }
+ },
+ "049": {
+  "code": 0,
+  "data": {
+   "mix_data": "NoneType",
+   "item_related_count": "int",
+   "forum_data": {
+    "title": "str",
+    "cover": "str",
+    "user_info": "NoneType",
+    "join_count": "int",
+    "post_count": "int",
+    "topic_count": "int",
+    "forum_id": "str",
+    "relative_id": "str",
+    "relative_type": "int",
+    "topic": "NoneType",
+    "schema": "str",
+    "deleted": "bool",
+    "not_allowed_add_book": "bool"
+   },
+   "has_more": "bool",
+   "user_infos": [
+    {
+     "user_avatar": "str",
+     "is_author": "bool",
+     "gender": "int",
+     "profile_gender": "int"
+    }
+   ],
+   "has_hot_comment": "bool"
+  }
+ },
+ "050": {
+  "_status": 200,
+  "code": 0,
+  "data": [
+   {
+    "abstract": "str",
+    "ad_free_show": "str",
+    "add_bookshelf_count": "str",
+    "audit_status": "str",
+    "author": "str",
+    "author_modify_chapter_switch": "str",
+    "authorize_type": "str",
+    "ban_city": "str",
+    "base_price": "str",
+    "benefit_time": "str",
+    "bind_author_ids": "str",
+    "bind_reputation_book_id": "str",
+    "book_flight_alias_name": "str",
+    "book_flight_alias_thumb": "str",
+    "book_flight_version_id": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "book_short_name": "str",
+    "category": "str",
+    "category_fm": "str",
+    "category_v2": "str",
+    "category_v2_ids": "str",
+    "chapter_audio_thumb_url": "str",
+    "chapter_thumb_uri": "str",
+    "chapter_thumb_url": "str",
+    "chapter_type": "str",
+    "chapter_word_number": "str",
+    "color_audio_dominate": "str",
+    "color_dominate": "str",
+    "color_most_popular": "str",
+    "commercial_operation_right": "str",
+    "complete_category": "str",
+    "concern_id": "str",
+    "content_chapter_number": "str",
+    "content_source": "str",
+    "contract_authorize": "str",
+    "copyright_info": "str",
+    "cot_value_crc": "str",
+    "cover_primary_color": "str",
+    "create_time": "str",
+    "creation_latest_finish_time": "str",
+    "creation_status": "str",
+    "custom_total_price": "str",
+    "data_rate": "str",
+    "discount_custom_total_price": "str",
+    "discount_price": "str",
+    "duration": "str",
+    "estimated_chapter_count": "str",
+    "exclusive": "str",
+    "external_uid": "str",
+    "extra_word_number": "str",
+    "first_online_time": "str",
+    "first_pass_item": "str",
+    "first_pass_time": "str",
+    "first_searchable_time": "str",
+    "first_visible_time": "str",
+    "flight_flag": "str",
+    "forum_id": "str",
+    "free_status": "str",
+    "gender": "str"
+   }
+  ]
+ },
+ "051": {
+  "code": 0,
+  "data": {
+   "share_url": "str",
+   "unique_share_id": "str",
+   "schema": "str",
+   "book_info": {
+    "book_id": "str",
+    "book_name": "str",
+    "abstract": "str",
+    "thumb_url": "str",
+    "author": "str",
+    "tags": "str",
+    "category": "str",
+    "score": "str",
+    "score_cnt": "int",
+    "word_number": "str",
+    "read_count": "str",
+    "creation_status": "str",
+    "book_short_name": "str",
+    "read_count_show_strategy": {
+     "fallback_data": {
+      "read_cnt_fallback_threshold": "int",
+      "read_cnt_fallback_text": "str",
+      "read_cnt_fallback_sub_text": "str"
+     }
+    },
+    "serial_count": "int",
+    "genre": "str",
+    "book_type": "str",
+    "first_online_time": "str",
+    "op_tag": "str",
+    "sub_genre": "str",
+    "duration": "str"
+   },
+   "text": "str",
+   "sub_text": "str",
+   "detail_opt_share_url": "str",
+   "dislike": {
+    "type": "int",
+    "long_press_action_card_v2_type": "int"
+   },
+   "disliked_before": "bool",
+   "dislike_content_type": "str",
+   "copy_link_text": "str"
+  }
+ },
+ "052": {
+  "code": 0,
+  "data": {
+   "excerpt_data": [],
+   "excerpt_type": "int",
+   "has_more": "bool",
+   "count": "int",
+   "next_offset": "int"
+  }
+ },
+ "053": {
+  "code": 0
+ },
+ "057": {
+  "code": 0,
+  "data": {
+   "item_infos": {
+    "7173216089122439711": {
+     "can_jump_reader": "bool",
+     "code": "int",
+     "content": "str",
+     "content_md5": "str",
+     "crypt_status": "int",
+     "item_status": "int",
+     "key": "str",
+     "key_version": "int",
+     "novel_data": {
+      "abstract": "str",
+      "ad_free_show": "str",
+      "author": "str",
+      "ban_city": "str",
+      "book_id": "str",
+      "book_name": "str",
+      "category": "str",
+      "complete_category": "str",
+      "copyright_info": "str",
+      "create_time": "str",
+      "creation_status": "str",
+      "custom_total_price": "str",
+      "data_rate": "str",
+      "discount_custom_total_price": "str",
+      "free_status": "str",
+      "genre": "str",
+      "genre_type": "str",
+      "group_id": "str",
+      "item_id": "str",
+      "next_group_id": "str",
+      "next_item_id": "str",
+      "origin_chapter_title": "str",
+      "platform": "str",
+      "pre_group_id": "str",
+      "pre_item_id": "str",
+      "read_count": "str",
+      "sale_status": "str",
+      "serial_count": "str",
+      "source": "str",
+      "sub_abstract": "str",
+      "tags": "str",
+      "thumb_url": "str",
+      "title": "str",
+      "total_price": "str",
+      "version": "str",
+      "vid": "str",
+      "word_number": "str"
+     },
+     "title": "str"
+    }
+   },
+   "time_point_infos": {}
+  }
+ },
+ "061": {
+  "code": 0,
+  "data": {
+   "data": {
+    "0": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "1": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "10": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "10000": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "11": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "12": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "13": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "14": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "15": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "16": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "17": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "18": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "19": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "2": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "20": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "21": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "22": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "23": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "24": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "25": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "26": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "27": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "28": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "29": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "3": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "30": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "31": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "32": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "33": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "34": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "35": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "36": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "37": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "38": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "39": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "4": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "40": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "41": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "42": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "43": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "44": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "45": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "46": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "47": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "48": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "49": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "5": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "50": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "51": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "52": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "53": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "54": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "55": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "56": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "57": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "58": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "59": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "6": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "60": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    },
+    "61": {
+     "bubble_data": {
+      "0": "...",
+      "1": "...",
+      "3": "..."
+     },
+     "count": "int",
+     "hot": "str",
+     "infos": [],
+     "is_author_comment": "bool",
+     "user_count": "int"
+    }
+   },
+   "item_version": "str"
+  }
+ },
+ "062": {
+  "code": 0,
+  "data": {
+   "comment": {
+    "comment_id": "str",
+    "common": {
+     "comment_type": "int",
+     "content": {
+      "image_data_list": "...",
+      "text": "str"
+     },
+     "content_type": "int",
+     "create_timestamp": "int",
+     "group_id": "str",
+     "service_id": "int",
+     "status": "int",
+     "user_info": {
+      "base_info": "...",
+      "expand_extra": "...",
+      "user_id": "str",
+      "user_relation": "...",
+      "user_tag": "..."
+     }
+    },
+    "expand": {
+     "book_id": "str",
+     "book_info_list": [],
+     "common_stat": {},
+     "creator_id": "str",
+     "extra": {
+      "comment_jump_schema": "str",
+      "novelapp_read_item_cnt": "str"
+     },
+     "relate_info_list": [],
+     "reply_show_count": "int",
+     "reply_show_row": "int",
+     "score": "str",
+     "show_boost": "int"
+    },
+    "stat": {
+     "digg_count": "int",
+     "forwarded_count": "int",
+     "listen_duration": "int",
+     "read_book_count": "int",
+     "read_duration": "int",
+     "reply_count": "int",
+     "show_pv": "int"
+    },
+    "user_action": {
+     "author": "int",
+     "is_author_stick": "bool",
+     "stick_position": "int",
+     "user_digg": "bool",
+     "user_disagree": "bool"
+    }
+   },
+   "comment_list_info": {
+    "cursor": "str",
+    "has_more": "bool",
+    "total": "int"
+   },
+   "extra": {},
+   "reply_list": [
+    {
+     "Common": {
+      "comment_type": "int",
+      "content": {
+       "text": "str"
+      },
+      "create_timestamp": "int",
+      "group_id": "str",
+      "service_id": "int",
+      "status": "int",
+      "user_info": {
+       "base_info": "...",
+       "expand_extra": "...",
+       "user_id": "str",
+       "user_relation": "...",
+       "user_tag": "..."
+      }
+     },
+     "expand": {
+      "book_id": "str",
+      "common_stat": {},
+      "creator_id": "str",
+      "extra": {
+       "comment_jump_schema": "str"
+      },
+      "is_first_comment": "bool"
+     },
+     "reply_id": "str",
+     "reply_to_comment_id": "str",
+     "reply_to_reply_id": "str",
+     "reply_to_user_info": {},
+     "stat": {
+      "digg_count": "int",
+      "reply_count": "int"
+     },
+     "sub_reply": [],
+     "user_action": {
+      "author": "int",
+      "user_digg": "bool",
+      "user_disagree": "bool"
+     }
+    }
+   ]
+  }
+ },
+ "064": {
+  "code": 0,
+  "data": {
+   "user_comment": "NoneType",
+   "comment": [
+    {
+     "comment_id": "str",
+     "group_id": "str",
+     "mark_id": "str",
+     "user_info": {
+      "user_id": "str",
+      "user_type": "int",
+      "user_name": "str",
+      "user_avatar": "str",
+      "is_author": "bool",
+      "gender": "int",
+      "description": "str",
+      "is_vip": "bool",
+      "is_official_cert": "bool",
+      "has_medal": "bool",
+      "relation_type": "int",
+      "can_follow": "bool",
+      "is_cancelled": "bool",
+      "fans_schema": "str",
+      "follow_schema": "str",
+      "encode_user_id": "str",
+      "owner_type": "int",
+      "ugc_read_book_count": "int",
+      "profile_gender": "int",
+      "expand_user_avatar": "str",
+      "is_pub_vip": "bool",
+      "is_story_vip": "bool",
+      "is_adFree_vip": "bool",
+      "profile_cover_url": "str",
+      "profile_cover_url_color": "str"
+     },
+     "text": "str",
+     "create_timestamp": "int",
+     "comment_type": "int",
+     "digg_count": "int",
+     "reply_count": "int",
+     "score": "str",
+     "user_digg": "bool",
+     "can_user_del": "bool",
+     "has_author_digg": "bool",
+     "service_id": "int",
+     "book_id": "str",
+     "creator_id": "str",
+     "status": "int",
+     "level": "int",
+     "item_clock_in_rank": "NoneType",
+     "can_share": "bool",
+     "comment_schema": "NoneType",
+     "novel_not_out_show": "NoneType",
+     "read_duration": "int",
+     "item_id": "NoneType",
+     "novel_ab_status": "NoneType",
+     "num_lines": "NoneType",
+     "dislike_reason_list": [
+      "str"
+     ],
+     "disagree_count": "int",
+     "user_disagree": "bool",
+     "addition_comment": "NoneType",
+     "reply_outshow_row": "NoneType",
+     "reply_outshow_count": "int",
+     "can_other_user_del": "bool",
+     "listen_duration": "int",
+     "content_type": "int",
+     "forwarded_count": "int",
+     "has_reply": "bool",
+     "select_status": "int",
+     "detail_reply_list": [
+      {
+       "reply_id": "str",
+       "reply_to_comment_id": "str",
+       "group_id": "str",
+       "text": "str",
+       "create_timestamp": "int",
+       "user_info": {
+        "user_id": "str",
+        "user_type": "int",
+        "user_name": "str",
+        "user_avatar": "str",
+        "is_author": "bool",
+        "gender": "int",
+        "description": "str",
+        "is_vip": "bool",
+        "is_official_cert": "bool",
+        "has_medal": "bool",
+        "relation_type": "int",
+        "can_follow": "bool",
+        "is_cancelled": "bool",
+        "fans_schema": "str",
+        "follow_schema": "str",
+        "encode_user_id": "str",
+        "ugc_read_book_count": "int",
+        "profile_gender": "int",
+        "expand_user_avatar": "str",
+        "is_pub_vip": "bool",
+        "is_story_vip": "bool",
+        "is_adFree_vip": "bool",
+        "profile_cover_url": "str",
+        "profile_cover_url_color": "str"
+       },
+       "reply_to_reply_id": "str",
+       "digg_count": "int",
+       "user_digg": "bool",
+       "has_author_digg": "bool",
+       "reply_cnt": "int",
+       "can_user_del": "bool",
+       "book_id": "str",
+       "creator_id": "str",
+       "status": "int",
+       "service_id": "int",
+       "level": "int",
+       "item_id": "NoneType",
+       "comment_type": "int",
+       "dislike_reason_list": [
+        "str"
+       ],
+       "can_other_user_del": "bool",
+       "disagree_count": "NoneType",
+       "user_disagree": "NoneType"
+      }
+     ],
+     "user_dislike": "NoneType",
+     "from_douban": "NoneType",
+     "cell_url": "NoneType"
+    }
+   ],
+   "score_cnt": "int",
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "novel_topics": [],
+   "next_page_type": "int",
+   "context": "str",
+   "style": "int",
+   "filter_count": "int",
+   "session_id": "str",
+   "highlight_tags": "NoneType",
+   "show_style": "NoneType",
+   "book_name_limit_width": "NoneType",
+   "book_info": {
+    "abstract": "str",
+    "author": "str",
+    "book_id": "str",
+    "book_name": "str",
+    "category": "str",
+    "creation_status": "str",
+    "first_chapter_item_id": "str",
+    "genre": "str",
+    "platform": "str",
+    "read_count": "str",
+    "serial_count": "str",
+    "tags": "str",
+    "thumb_url": "str",
+    "genre_type": "str",
+    "word_number": "str",
+    "score": "str",
+    "category_schema": "str",
+    "tomato_book_status": "str",
+    "author_id": "str",
+    "authorize_type": "str",
+    "media_id": "str",
+    "avatar_url": "str",
+    "audio_thumb_uri": "str",
+    "pure_category_tags": "str",
+    "visibility_info": "str",
+    "show_vip_tag": "NoneType",
+    "color_dominate": "str",
+    "book_short_name": "str",
+    "top_right_icon": "NoneType",
+    "sub_title_extra_list": "NoneType",
+    "read_cnt_text": "str"
+   },
+   "second_highlight_tags": "NoneType",
+   "ignore_reader_info": "NoneType"
+  }
+ },
+ "065": {
+  "code": 0,
+  "data": {
+   "summary_item_data": [
+    {
+     "item_id": "str",
+     "summary": "str",
+     "is_review": "bool"
+    }
+   ]
+  }
+ },
+ "066": {
+  "code": 0,
+  "data": {
+   "comment": [],
+   "comment_cnt": "int",
+   "has_more": "bool",
+   "next_offset": "int",
+   "user_digg": "bool",
+   "digg_count": "int",
+   "novel_topic": {
+    "topic_id": "str",
+    "book_id": "str",
+    "src_topic_id": "str",
+    "big_title": "str",
+    "title": "str",
+    "topic_type": "int",
+    "content": "str",
+    "pos": [
+     "int"
+    ],
+    "creator": "str",
+    "start_time": "int",
+    "end_time": "int",
+    "topic_schema": "str",
+    "user_info": {
+     "user_id": "str",
+     "user_type": "int",
+     "user_name": "str",
+     "user_avatar": "str",
+     "is_author": "bool",
+     "gender": "int",
+     "description": "str",
+     "is_vip": "bool",
+     "is_official_cert": "bool",
+     "has_medal": "bool",
+     "relation_type": "int",
+     "can_follow": "bool",
+     "is_cancelled": "bool",
+     "fans_schema": "str",
+     "follow_schema": "str",
+     "encode_user_id": "str",
+     "ugc_read_book_count": "int",
+     "profile_gender": "int",
+     "user_sticker": {
+      "sticker": "...",
+      "expire_time": "int",
+      "is_worn": "bool"
+     },
+     "expand_user_avatar": "str",
+     "is_pub_vip": "bool",
+     "is_story_vip": "bool",
+     "is_adFree_vip": "bool"
+    },
+    "topic_type_str": "str",
+    "extra": "str",
+    "topic_cover": "str",
+    "status": "int",
+    "has_follow": "bool",
+    "release_operation": "int",
+    "create_time": "int",
+    "gender": "int",
+    "modify_time": "int",
+    "booklist_id": "str",
+    "subscribe_booklist_cnt": "int",
+    "has_follow_booklist": "bool",
+    "item_id": "str",
+    "pure_content": "str",
+    "origin_type": "int",
+    "comment_count": "int",
+    "can_other_user_del": "bool",
+    "expand_topic_cover": "str",
+    "permission_executed_by": {
+     "2": "int"
+    },
+    "topic_modify_count": "int",
+    "forwarded_count": "int",
+    "text_exts": [
+     {
+      "tp": "int",
+      "text": "str"
+     }
+    ],
+    "highlight_tags": [
+     {
+      "tag_id": "str",
+      "tag_name": "str",
+      "tag_type": "int"
+     }
+    ],
+    "favourite_books": [
+     "str"
+    ],
+    "show_rank_book": "bool",
+    "select_status": "int",
+    "review_feature": {
+     "retain_1day_rate_for_supress_unlimited_booklist": "str",
+     "show_pv_2d": "str",
+     "is_low_info_v2": "str",
+     "no_intention_content_v2": "str",
+     "fanqie_shuquan_negative_scorer": "str",
+     "salvation_count_7d": "str",
+     "no_intention_title_v2": "str",
+     "is_porn_content": "str",
+     "topic_gender": "str",
+     "reading_comment_rudely_score": "str",
+     "show_pv_7d": "str",
+     "reading_neg_book_comment_score": "str",
+     "show_pv_1d": "str",
+     "vulgar_avatar_fanqie": "str",
+     "forum_content_model_label": "str",
+     "no_intention_content": "str",
+     "no_intention_v2": "str",
+     "reading_quantui_score": "str",
+     "fanqie_image_comment": "str",
+     "reading_quantui_score_v2": "str",
+     "topic_cue_audit_status": "str",
+     "no_intention": "str",
+     "high_single_intent": "str",
+     "show_pv_14d": "str",
+     "reading_quantui_score_v4": "str",
+     "fanqie_comment_negative_scorer": "str",
+     "no_intention_title": "str",
+     "reading_quantui_score_v5": "str",
+     "cover_image_score": "str",
+     "booklist_id": "str",
+     "has_aigc_content": "str"
+    },
+    "card_tips": "str",
+    "topic_square_schema": "str",
+    "online_version": "int",
+    "block_del_desc": "str"
+   },
+   "session_id": "str",
+   "filter_count": "int"
+  }
+ },
+ "067": {
+  "code": 0,
+  "data": {
+   "topic_id": "str",
+   "book_id": "str",
+   "title": "str",
+   "topic_type": "int",
+   "content": "str",
+   "topic_schema": "str",
+   "user_info": {
+    "user_id": "str",
+    "user_type": "int",
+    "user_name": "str",
+    "user_avatar": "str",
+    "is_author": "bool",
+    "gender": "int",
+    "description": "str",
+    "is_vip": "bool",
+    "is_cp": "bool",
+    "is_official_cert": "bool",
+    "relation_type": "int",
+    "can_follow": "bool",
+    "is_cancelled": "bool",
+    "encode_user_id": "str",
+    "profile_gender": "int",
+    "user_sticker": {
+     "sticker": {
+      "id": "int",
+      "name": "str",
+      "tags": "NoneType",
+      "url": "str",
+      "small_url": "str",
+      "bg_color": "str",
+      "sticker_type": "int",
+      "add_context": "str",
+      "can_worn": "bool"
+     },
+     "expire_time": "int",
+     "is_worn": "bool"
+    }
+   },
+   "topic_cover": "str",
+   "status": "int",
+   "has_follow": "bool",
+   "release_operation": "int",
+   "create_time": "int",
+   "book_rank_list": [
+    {
+     "abstract": "str",
+     "author": "str",
+     "book_id": "str",
+     "book_name": "str",
+     "category": "str",
+     "creation_status": "str",
+     "first_chapter_item_id": "str",
+     "genre": "str",
+     "platform": "str",
+     "read_count": "str",
+     "tags": "str",
+     "thumb_url": "str",
+     "genre_type": "str",
+     "word_number": "str",
+     "score": "str",
+     "category_schema": "str",
+     "tomato_book_status": "str",
+     "book_type": "str",
+     "author_id": "str",
+     "share_code": "str",
+     "authorize_type": "str",
+     "media_id": "str",
+     "avatar_url": "str",
+     "audio_thumb_uri": "str",
+     "pure_category_tags": "str",
+     "visibility_info": "str",
+     "show_vip_tag": "NoneType",
+     "color_dominate": "str",
+     "top_right_icon": "NoneType",
+     "sub_title_extra_list": "NoneType",
+     "read_cnt_text": "str"
+    }
+   ],
+   "booklist_id": "str",
+   "has_follow_booklist": "bool",
+   "pure_content": "str",
+   "booklist_recommend_info": "str",
+   "origin_type": "int",
+   "comment_count": "int",
+   "expand_topic_cover": "str",
+   "forwarded_count": "int",
+   "text_exts": [
+    {
+     "tp": "int",
+     "text": "str"
+    }
+   ],
+   "highlight_tags": [
+    {
+     "tag_id": "str",
+     "tag_name": "str",
+     "tag_type": "int"
+    }
+   ],
+   "favourite_books": [
+    "str"
+   ],
+   "show_rank_book": "bool",
+   "color_dominate": "str",
+   "privacy_type": "int",
+   "review_feature": {
+    "topic_gender": "str",
+    "has_aigc_content": "str",
+    "show_pv_1d": "str",
+    "vulgar_avatar_fanqie": "str",
+    "reading_neg_book_comment_score": "str",
+    "fanqie_image_comment": "str",
+    "is_porn_content": "str",
+    "show_pv_14d": "str",
+    "retain_1day_rate_for_supress_unlimited_booklist": "str",
+    "reading_quantui_score_v4": "str",
+    "no_intention_title": "str",
+    "salvation_count_7d": "str",
+    "reading_quantui_score": "str",
+    "reading_comment_rudely_score": "str",
+    "show_pv_2d": "str",
+    "no_intention_content_v2": "str",
+    "forum_content_model_label": "str",
+    "fanqie_shuquan_negative_scorer": "str",
+    "reading_quantui_score_v2": "str",
+    "is_low_info_v2": "str",
+    "no_intention_title_v2": "str",
+    "high_single_intent": "str",
+    "reading_quantui_score_v5": "str",
+    "show_pv_7d": "str",
+    "fanqie_comment_negative_scorer": "str",
+    "topic_cue_audit_status": "str",
+    "booklist_id": "str",
+    "no_intention_v2": "str",
+    "cover_image_score": "str",
+    "no_intention": "str",
+    "no_intention_content": "str"
+   },
+   "has_rank_book": "bool",
+   "topic_square_schema": "str",
+   "block_del_desc": "str"
+  }
+ },
+ "068": {
+  "code": 0,
+  "data": {
+   "picture_version": "int",
+   "video_model_datas": [
+    {
+     "audio_thumb_uri": "str",
+     "can_skip_head": "bool",
+     "end_time_point_tms": "str",
+     "head_time_point_tms": "str",
+     "item_id": "str",
+     "item_status": "int",
+     "item_status_reason_type": "int",
+     "pb_video_model": [],
+     "radio_shift_info": {},
+     "thumb_url": "str",
+     "video_model": "str",
+     "water_mark_url_list": []
+    }
+   ]
+  }
+ },
+ "069": {
+  "code": 0,
+  "data": {
+   "speech_text": "str"
+  }
+ },
+ "070": {
+  "code": 0
+ },
+ "072": {
+  "_error": "RuntimeError: curl: (56) Recv failure: Connection aborted\n"
+ },
+ "074": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "075": {},
+ "076": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: ichannel.snssdk.com\n"
+ },
+ "077": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinea.fqnovel.com\n"
+ },
+ "084": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "085": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "086": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "087": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "088": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "089": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "091": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "092": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "094": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api3-normal-sinfonlinea.fqnovel.com\n"
+ },
+ "095": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "096": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinea.fqnovel.com\n"
+ },
+ "097": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "098": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlineb.fqnovel.com\n"
+ },
+ "099": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinec.fqnovel.com\n"
+ },
+ "100": {
+  "_error": "RuntimeError: curl: (6) Could not resolve host: api5-normal-sinfonlinec.fqnovel.com\n"
+ },
+ "101": {
+  "_error": "URLError: <urlopen error [Errno -3] Try again>"
+ },
+ "102": {},
+ "104": {}
+}

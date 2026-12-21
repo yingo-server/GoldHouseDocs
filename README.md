@@ -2,27 +2,28 @@
 
 番茄小说（Fanqie Novel）App / Web API 的逆向文档，加上一套能直接跑的 Python 脚本。
 
-仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 67 个实测能用的接口，抽屉里放的是能跑通的代码。
+仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 68 个实测能用的接口，抽屉里放的是能跑通的代码。
 
-所有签名都在 Python 里算（`x-argus` / `x-ladon` / `x-khronos` / `x-ss-stub` / `x-ss-req-ticket`），
-正文的 3072-bit DH 握手和 AES 解密也是。不需要登录账号，不需要第三方库，不需要开模拟器挂 frida。
+所有签名都在 Python 里算（`x-argus` / `x-ladon` / `x-khronos` / `x-ss-stub` / `x-ss-req-ticket` / `x-gorgon`），
+正文的 3072-bit DH 握手和 AES 解密也是。大部分端点不需要登录账号；需要登录的只有网页扫码拿 Cookie
+（101→102→103）这一条路。不需要第三方库，不需要开模拟器挂 frida。
 
 ```
-67 个端点脚本，实测可运行
-1 份单文件文档 docs/API.md（189KB）
+68 个端点脚本，实测可运行
+1 份单文件文档 docs/API.md（190KB）
 5 个签名头，纯 Python
 0 个第三方依赖
 ```
 
 ## 这里有什么
 
-- **67 个番茄官方端点脚本**，2026-12-21 连续两次复跑核验：55 个无需登录即稳定返回非空业务数据；
+- **68 个番茄官方端点脚本**，2026-12-21 连续两次复跑核验：56 个无需登录即稳定返回非空业务数据；
   9 个需登录 Cookie（8 个 account_library + 103 user/info；网页扫码登录见 ALGORITHMS.md §C）；
   3 个仅返回状态消息或依赖账号态。我们筛掉了 404 占位、服务端异常的条目，仓库里没有跑不了的脚本。
 - **算法管理**：`scripts/fqalgos.py` 登记每个算法（上游源码出处 / 本仓库实现 / 自测状态），
   `scripts/algos_selftest.py` 用固定向量自测并和网关独立实现交叉比对。
 - **文档**：`docs/API.md` 是主文档（签名算法写到每个 ProtoBuf 字段、每一轮 SIMON；每个端点给实测的默认 Query、Body、返回结构）；
-  `docs/ALGORITHMS.md` 是附录（V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密，以及 21 个源码确认但未实测的端点）。
+  `docs/ALGORITHMS.md` 是附录（算法登记表、V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密、网页扫码登录，以及 19 个源码确认但未实测的端点）。
 - **零依赖**：标准库 + 系统 `curl`。拷走就能用。
 
 | 能力 | 数量 | 端点举例 |
@@ -30,13 +31,13 @@
 | 搜索 | 9 | channel 搜索、`search/tab/v`、`search/cue/v`、热搜、suggest（v1/v2）、`rank_list`（v1/v2） |
 | 书籍详情 / 分享 | 6 | `detail/v2`、`detail/v`、`detail/v1`、`excerpt/list`、`share/info`、`share/short_url` |
 | 目录 | 5 | `directory/all_items/v`、`directory/all_items/v1`、web 目录、`novel.snssdk.com` 目录 |
-| 正文 | 2 | `full/mget/v1`（多章批量 + CM 解密）、`item_summary/mget` |
+| 正文 / 摘要 | 3 | `full/mget/v1`（多章批量 + CM 解密）、`item_summary/mget`、`novel/book/reader/content/v1`（DH 解密） |
 | 书评 / 段评 / 楼中楼 | 9 | `novel_comment/book/v2`、`novel_comment/item/v2`、`idea/list`、`reply/list`、**`idea/comment_list/v`（2.4.2 段评正文）** |
 | 书城 / 分类 / 推荐 | 9 | `bookmall/homepage/v2`、`tab/v2`、`category/list/v2`、`new_category/front`、`ugc/feed/cell_data/v` |
 | 有声 / 视频 | 8 | `audio/detail`、`toneinfo`、`playinfo`、`speech/text`、`video_model/mget` |
 | 用户 | 3 | `basic_info/get`、`person/bookshelf`、`privilege/add` |
 | 书架 / 进度 / 历史 | 9 | `bookshelf/list` v2/v1、`bookshelf/tab`、`topping/get`、`read_progress`、`read_history` |
-| 设备 / 风控 | 2 | `device_register`、`app_alert_check` |
+| 设备 / 注册链 | 3 | `device_register`（tt_encrypt 注册体）、`reading/crypt/registerkey`（返回 secret_key）、`app_alert_check` |
 | 登录（网页扫码） | 3 | `/passport/web/get_qrcode/`、`/passport/web/check_qrconnect/`、`/api/user/info/v2` |
 | 社区 / 帖子 | 1 | `ugc/postdata/detail/v` |
 
@@ -50,7 +51,7 @@
 | [Maicy0609/fanqie-api-collection](https://github.com/Maicy0609/fanqie-api-collection) | Rust | 从 fqapp 移植的完整 HTTP 后端：`search/suggest/v`、`ugc/feed/cell_data/v`、短剧/视频 V5 签名、CENC 解密等与纯净阅读的差异点 |
 | [linzj/fanqie-dl](https://github.com/linzj/fanqie-dl) | Rust | libmetasec_ml.so 签名逆向（SHA-256 + AES）、`api5-normal-sinfonlinec` 的 detail/directory v1 变体 |
 
-每个源归纳后的笔记在 `../notes/source5_pure_242.md`、`source6_maicy.md`、`source7_linzj.md`（不在本仓库内）。
+每个源归纳后的原始笔记已收进本仓库：`docs/sources/05_pure_reader_2.4.2.md`、`06_maicy_fqapi_collection.md`、`07_linzj_fanqie_dl.md`（索引见 `docs/sources/README.md`）。
 
 ## 跑起来
 
@@ -67,7 +68,7 @@ python3 scripts/endpoints/010_get_fqnovel_reading_ugc_novel_comment_book_v2.py -
 # 正文（密文 + CM 解密）
 python3 scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py
 
-# 67 个全跑一遍
+# 68 个全跑一遍
 python3 scripts/endpoints/00_run_all.py
 ```
 
@@ -88,9 +89,9 @@ print(r['code'], len(r['data']['comment']))
 
 ## 文档里有什么
 
-`docs/API.md`，166KB，分四部分：
+`docs/API.md`，190KB，分四部分：
 
-- **§0 总览**：63 个端点的 Host 分布、按能力分组的功能表
+- **§0 总览**：68 个端点的 Host 分布、按能力分组的功能表
 - **§1 签名与解密**：`x-argus` 的 25 个 ProtoBuf 字段、`x-ladon` 的 34 轮 ARX、
   SM3、SIMON-128/64、`x-ss-stub = md5(body)`；正文的 3072-bit MODP DH、握手格式、
   AES-128-CBC 解密流程；公共默认参数；怎么调用；已知的坑
@@ -109,18 +110,31 @@ print(r['code'], len(r['data']['comment']))
 ## 目录
 
 ```
-docs/API.md           唯一文档（166KB）
+docs/API.md           主文档（190KB）
+docs/ALGORITHMS.md    算法登记表 + 未移植算法 + 未实测端点 + 扫码登录
+docs/sources/         三份源码调研笔记（每条带 file:line）
 scripts/
-  fqsign.py           签名 + SM3/Simon/protobuf + CM 解密
+  fqsign.py           签名 + SM3/Simon/protobuf + CM 解密 + x-gorgon
+  fqalgos.py          算法登记表 + DH 正文 / tt_encrypt / registerkey / decrypt_upstream
   fqclient.py         请求封装（curl）+ base724()
-  endpoints/          63 个实测通过的端点脚本 + README 总表 + 00_run_all.py
+  algos_selftest.py   算法自测（33 项固定向量 / 回环 / 交叉比对）
+  endpoints/          68 个实测可运行的端点脚本 + README 总表 + 00_run_all.py
   README.md           脚本用法
+tools/
+  gen_api_doc.py      从脚本 + schemas.json 生成 docs/API.md
+  gen_endpoints_readme.py  生成 scripts/endpoints/README.md
+  probe_schemas.py    实测响应结构 → tools/schemas.json
+  schemas.json        68 个端点的响应结构
 ```
 
 ## 资料来源
 
 - 番茄小说 API 逆向文档（APK v7.3.2.32 / version_code 73232）
-- [GodBook/fanqie-pure-reader](https://github.com/GodBook/fanqie-pure-reader)（Rust 参考实现）
+- [GodBook/fanqie-pure-reader](https://github.com/GodBook/fanqie-pure-reader) v2.4.2
+- [Maicy0609/fanqie-api-collection](https://github.com/Maicy0609/fanqie-api-collection)
+- [linzj/fanqie-dl](https://github.com/linzj/fanqie-dl)
+- 登录流程：`MoYiC6/fanqie-desktop`、`hesan1232/fanqie.koplugin`
+- 逐文件调研笔记见 `docs/sources/`
 
 只收录番茄官方的 App / Web 端点。
 
