@@ -2,13 +2,13 @@
 
 番茄小说（Fanqie Novel）App / Web API 的逆向文档，加上一套能直接跑的 Python 脚本。
 
-仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 66 个实测能用的接口，抽屉里放的是能跑通的代码。
+仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 67 个实测能用的接口，抽屉里放的是能跑通的代码。
 
 所有签名都在 Python 里算（`x-argus` / `x-ladon` / `x-khronos` / `x-ss-stub` / `x-ss-req-ticket`），
 正文的 3072-bit DH 握手和 AES 解密也是。不需要登录账号，不需要第三方库，不需要开模拟器挂 frida。
 
 ```
-66 个端点脚本，实测可运行
+67 个端点脚本，实测可运行
 1 份单文件文档 docs/API.md（189KB）
 5 个签名头，纯 Python
 0 个第三方依赖
@@ -16,9 +16,11 @@
 
 ## 这里有什么
 
-- **66 个番茄官方端点脚本**，2026-12-21 连续两次复跑核验：52 个无需登录即稳定返回非空业务数据；
-  8 个（account_library 系列）需登录 Cookie；3 个依赖账号态或只返回状态消息。我们筛掉了 404 占位、
-  服务端异常的条目，仓库里没有跑不了的脚本。
+- **67 个番茄官方端点脚本**，2026-12-21 连续两次复跑核验：55 个无需登录即稳定返回非空业务数据；
+  9 个需登录 Cookie（8 个 account_library + 103 user/info；网页扫码登录见 ALGORITHMS.md §C）；
+  3 个仅返回状态消息或依赖账号态。我们筛掉了 404 占位、服务端异常的条目，仓库里没有跑不了的脚本。
+- **算法管理**：`scripts/fqalgos.py` 登记每个算法（上游源码出处 / 本仓库实现 / 自测状态），
+  `scripts/algos_selftest.py` 用固定向量自测并和网关独立实现交叉比对。
 - **文档**：`docs/API.md` 是主文档（签名算法写到每个 ProtoBuf 字段、每一轮 SIMON；每个端点给实测的默认 Query、Body、返回结构）；
   `docs/ALGORITHMS.md` 是附录（V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密，以及 21 个源码确认但未实测的端点）。
 - **零依赖**：标准库 + 系统 `curl`。拷走就能用。
@@ -65,7 +67,7 @@ python3 scripts/endpoints/010_get_fqnovel_reading_ugc_novel_comment_book_v2.py -
 # 正文（密文 + CM 解密）
 python3 scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py
 
-# 66 个全跑一遍
+# 67 个全跑一遍
 python3 scripts/endpoints/00_run_all.py
 ```
 

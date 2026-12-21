@@ -108,4 +108,5 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 101 | [101_get_fanqienovel_passport_web_get_qrcode.py](101_get_fanqienovel_passport_web_get_qrcode.py) | GET | fanqienovel.com | `/passport/web/get_qrcode/` | 免签 | ✅ 实测通过：返回 data.token + qrcode(base64 PNG) + expire_time（2026-12-21） |
 | 102 | [102_get_fanqienovel_passport_web_check_qrconnect.py](102_get_fanqienovel_passport_web_check_qrconnect.py) | GET | fanqienovel.com | `/passport/web/check_qrconnect/` | 免签 | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
 | 103 | [103_get_fanqienovel_api_user_info_v2.py](103_get_fanqienovel_api_user_info_v2.py) | GET | fanqienovel.com | `/api/user/info/v2` | 免签 | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
+| 104 | [104_get_novel_snssdk_api_novel_book_reader_content_v1.py](104_get_novel_snssdk_api_novel_book_reader_content_v1.py) | GET | novel.snssdk.com | `/api/novel/book/reader/content/v1` | 签名 | ✅ 实测通过：返回章节正文 HTML（DH 解密后明文，约 8KB） |
 

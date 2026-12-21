@@ -1,9 +1,37 @@
-# 附录：数据源算法与未实测端点
+# 附录：数据源算法、算法登记表与未实测端点
 
 > 数据源（2026-12-21 重做）：`GodBook/fanqie-pure-reader` v2.4.2（commit `d9ed7d01`）、
 > `Maicy0609/fanqie-api-collection`（`692fea5`）、`linzj/fanqie-dl`（`7c3c57f`）。
 > 本文记录这三份源码里出现、但主文档 §1 签名栈之外的算法，以及未实测通过的端点清单。
 > 标注「实测」表示本仓库脚本跑过 `code=0`；「源码」表示只从三个数据源源码读到，未实测。
+
+## 0. 算法登记表（算法管理入口）
+
+每个算法在 `scripts/fqalgos.py` 的 `ALGO_REGISTRY` 登记：上游源码出处 → 本仓库实现 → 自测状态。
+`python3 scripts/fqalgos.py` 打印登记表；`python3 scripts/algos_selftest.py` 用固定向量校验实现没有漂移
+（含与网关 `app/upstream/sign.py` 独立实现的 x-argus/x-ladon 交叉比对）。
+
+| 算法 | 上游源码出处 | 本仓库实现 | 状态 / 自测 |
+|---|---|---|---|
+| x-argus（ArgusBean551） | pure `sign/argus.rs:13-120,177` | `fqsign.argus_sign` | ✅ 快照 + 网关交叉比对 |
+| x-ladon | pure `sign/ladon.rs:7,49,78,95` | `fqsign.ladon_sign` | ✅ 快照 |
+| SM3 | GB/T 32905；pure `sign/sm3.rs` | `fqsign.sm3` | ✅ 标准向量 |
+| SIMON-128 | pure `sign/simon.rs` | `fqsign.simon_encrypt` | ✅ 经 argus 使用 |
+| x-gorgon 8404 | maicy `sign/gorgon.rs:76-166` | `fqsign.x_gorgon` | ✅ 快照（registerkey 用） |
+| CM 正文握手 | pure `upstream/cm.rs` | `fqsign.CM` | ✅ 057 实测 |
+| **DH 正文握手** | pure `upstream/dh.rs:10-143` | `fqalgos.dh_generate_y / dh_decrypt_content` | ✅ 自测 + **104 实测解密正文** |
+| tt_encrypt（注册体） | pure `device/crypto.rs:18-56` | `fqalgos.tt_encrypt` | ✅ 快照 + 回环（075 实测） |
+| registerkey | pure `device/crypto.rs:58-126` | `fqalgos.encrypt_register_key_request / decrypt_register_key` | ✅ rust 向量 `reverse_hex` + 回环 |
+| decrypt_upstream | pure `crypto.rs:196-224` | `fqalgos.decrypt_upstream` | ✅ 回环（明文 / gzip） |
+| 短剧 V5 签名 | maicy `sign/v5.rs` + `v5_tables.rs` | 未移植 | ⏳ 见 §A.6 |
+| 书旗加密口 | maicy/pure `upstream/shuqi/*` | 未移植 | ⏳ 见 §A.8 |
+| a_bogus | pure `sign/abogus.rs` | 未移植 | ⏳ 见 §A.2 |
+| CENC / spade | maicy `endpoints/video.rs` | 未移植 | ⏳ 见 §A.7 |
+
+管理约定：
+1. 新算法先登记 `ALGO_REGISTRY`（含上游 `file:line`），再实现，再在 `algos_selftest.py` 加快照/向量；
+2. 端点脚本只调用 `fqsign` / `fqalgos`，不内联算法（075 的设备注册加密已改回引用）；
+3. 改算法必须同步改快照向量，并在提交信息里说明依据的上游文件。
 
 ## A. 请求签名（主文档 §1 之外）
 
@@ -33,9 +61,9 @@
 |---|---|---|---|
 | CM（已实测，脚本 057） | `POST /novelfm/playerapi/full/mget/v1/` | 3072-bit MODP DH + AES-128-CBC + gzip | 主文档 §1.3；pure `upstream/cm.rs:74,92,108` |
 | `full/v` / `batch_full/v`（c 域） | `GET /reading/reader/full/v/?…` | `decrypt_upstream(content, device.secret_key)`：AES-128-CBC/PKCS7 + gzip（`crypto.rs:196` `MAX_GUNZIP_BYTES=64MB`） | pure `content.rs:12-43,141`；maicy `content.rs:17-25` |
-| DH（novel.snssdk.com） | `GET /api/novel/book/reader/content/v1` | 请求头 `y: <DH y>`、响应头 `y`/`c`；`data.content` 用 `dh::decrypt_dh_content(y, c, state)`（AES-256-CBC）解密 | pure `dhcontent.rs:22-108`、`upstream/dh.rs:10-143` |
+| DH（novel.snssdk.com）✅ **104 已实测** | `GET /api/novel/book/reader/content/v1` | 请求头 `y: <DH y>`、响应头 `y`/`c`；`data.content` 用 `dh_decrypt_content(y_resp, c_resp, a)`（AES-256-CBC，key=共享密钥前 32B）解密 | pure `dhcontent.rs:22-108`、`upstream/dh.rs:10-143`；实现 `fqalgos.py`，脚本 104 |
 
-### A.4 DH 正文握手（源码，未实测）
+### A.4 DH 正文握手（已移植 `fqalgos.py`，104 实测通过）
 
 - 素数 `DH_PRIME_DEC`（3071 位，`dh.rs:10` 整串）、`g`（`dh.rs:26`）、`DHState`（`dh.rs:36`）。
 - `generate_y()`（`dh.rs:69`）：随机 32B 私钥 `a`，`Y = g^a mod p`，`AES-128-CBC(pkcs7(Y), dh_req_key())`
@@ -115,7 +143,6 @@
 | GET | api5-normal-sinfonlineb | `/reading/reader/batch_full/v` | 正文批量 | `code 110` |
 | GET | api5-normal-sinfonlinec | `/reading/reader/full/v/` | c 域正文（CHAPTER_BAG） | 200 空 body（需 v5 chapter_envelope） |
 | GET | api5-normal-sinfonlinec | `/reading/reader/full/v1/` | linzj 正文 v1 | 200 空 body |
-| GET | novel.snssdk.com | `/api/novel/book/reader/content/v1` | DH 正文 | `code 1101001`（需 DH `y` 头） |
 | POST | api5-normal-sinfonlineb | `/novel/commentapi/comment/list/{group_id}/v1/` | 旧通用评论/段评 | `Code 110001`（段评恒错，书评同） |
 | POST | api5-normal-sinfonlineb | `/novel/commentapi/comment/add/v1/` | 发评论 | 需登录 |
 | POST | api5-normal-sinfonlineb | `/novel/commentapi/reply/add/v1/` | 发回复 | 需登录 |

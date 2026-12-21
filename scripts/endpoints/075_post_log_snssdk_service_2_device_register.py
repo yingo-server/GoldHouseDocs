@@ -26,13 +26,10 @@ Path: /service/2/device_register/
 from __future__ import annotations
 
 import argparse
-import base64
 import gzip
 import hashlib
 import json
 import os
-import random
-import string
 import subprocess
 import sys
 import time
@@ -48,45 +45,15 @@ PATH = "/service/2/device_register/"
 METHOD = "POST"
 
 
-def _pkcs7(data: bytes, n: int = 16) -> bytes:
-    pad = n - len(data) % n
-    return data + bytes([pad]) * pad
+# 算法统一在 scripts/fqalgos.py（登记表见 fqalgos.ALGO_REGISTRY，自测 scripts/algos_selftest.py）
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import fqalgos  # noqa: E402
 
-
-def tt_encrypt(data: bytes, rnd: bytes | None = None) -> bytes:
-    """pure-reader device/crypto.rs:18 tt_encrypt。"""
-    from Crypto.Cipher import AES
-
-    rnd = rnd or os.urandom(32)
-    fixed = base64.b64decode(TT_FIXED_STRING_B64)
-    inner = hashlib.sha512(rnd).digest()
-    hv = hashlib.sha512(inner + fixed).digest()
-    key, iv = hv[:16], hv[16:32]
-    hashed = hashlib.sha512(data).digest() + data
-    enc = AES.new(key, AES.MODE_CBC, iv).encrypt(_pkcs7(hashed))
-    return TT_MAGIC + rnd + enc
-
-
-def _rand_hex(n: int) -> str:
-    return "".join(random.choice("0123456789abcdef") for _ in range(n))
-
-
-def _rand_alnum(n: int) -> str:
-    return "".join(random.choice(string.ascii_letters + string.digits) for _ in range(n))
-
-
-def _uuid_v4() -> str:
-    a, b, c = (random.getrandbits(16) for _ in range(3))
-    d = random.getrandbits(12) | 0x4000
-    e = random.getrandbits(14) | 0x8000
-    f, g, h = (random.getrandbits(16) for _ in range(3))
-    return f"{a:04x}{b:04x}-{c:04x}-{d:04x}-{e:04x}-{f:04x}{g:04x}{h:04x}"
-
-
-def _rand_mac() -> str:
-    return ":".join(
-        "".join(random.choice("0123456789ABCDEF") for _ in range(2)) for _ in range(6)
-    )
+tt_encrypt = fqalgos.tt_encrypt
+_rand_hex = fqalgos._rand_hex
+_rand_alnum = fqalgos._rand_alnum
+_uuid_v4 = fqalgos._uuid_v4
+_rand_mac = fqalgos._rand_mac
 
 
 def _go_escape(s: object) -> str:
