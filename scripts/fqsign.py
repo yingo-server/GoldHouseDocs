@@ -363,7 +363,8 @@ def canonical_query(params: dict) -> str:
 
 def build_headers(query: str, device_id: str, install_id: str,
                   body: str | None = None, ts: int | None = None,
-                  aid: int = 1967, license_id: int = 1611921764) -> dict:
+                  aid: int = 1967, license_id: int = 1611921764,
+                  gorgon: bool = False) -> dict:
     """生成 x-ss-req-ticket / x-khronos / x-ladon / x-argus (+ x-ss-stub)。"""
     ts = ts if ts is not None else int(time.time())
     version_name = ""
@@ -378,7 +379,12 @@ def build_headers(query: str, device_id: str, install_id: str,
             except ValueError:
                 pass
 
-    stub_hex = hashlib.md5(body.encode()).hexdigest() if body else ""
+    if body is None:
+        stub_hex = ""
+    elif isinstance(body, (bytes, bytearray)):
+        stub_hex = hashlib.md5(bytes(body)).hexdigest() if body else ""
+    else:
+        stub_hex = hashlib.md5(body.encode()).hexdigest() if body else ""
     headers = {
         "x-ss-req-ticket": str(ts * 1000),
         "x-khronos": str(ts),
@@ -387,6 +393,8 @@ def build_headers(query: str, device_id: str, install_id: str,
     }
     if stub_hex:
         headers["x-ss-stub"] = stub_hex
+    if gorgon:
+        headers["x-gorgon"] = x_gorgon(query, ts)
     return headers
 
 
@@ -493,3 +501,62 @@ __all__ = [
     "canonical_query", "build_headers", "BASE_724", "CM",
     "DEVICE_ID", "INSTALL_ID", "OPENUDID", "UID", "UA",
 ]
+
+# --------------------------------------------------------------------------
+# x-gorgon（仅设备注册链条的 registerkey 需要；纯阅读 Registrar 启用 enable_gorgon）
+# 移植自 Maicy0609/fanqie-api-collection crates/fqapi-core/src/sign/gorgon.rs
+# --------------------------------------------------------------------------
+def x_gorgon(param: str, ts: int | None = None, rnd: bytes | None = None) -> str:
+    import hashlib as _h
+    import os as _os
+
+    ts = int(time.time()) if ts is None else int(ts)
+    rnd = _os.urandom(2) if rnd is None else rnd
+    md5_prefix = _h.md5(param.encode()).digest()[:4]
+    data = list(md5_prefix) + [0, 0, 0, 0, 0, 1, 7, 4] + list(ts.to_bytes(4, "big"))
+    table = list(range(256))
+    r1, r2 = rnd[0], rnd[1]
+    key = [74, 0, 22, r2, 71, 108, 0, r1]
+    j = 0
+    for i in range(256):
+        j = (j + table[i] + key[i & 7]) & 0xFFFFFFFF
+        j &= 255
+        table[i] = table[j]
+    dlen = len(data)
+    k = 0
+    for i in range(1, dlen + 1):
+        idx = ((((i - 1) ^ 1) + ((i - 1) & 1)) << 1) & 255
+        tv = table[idx]
+        xorv = k ^ tv
+        k = (((k | tv) << 1) - xorv) & 0xFFFFFFFF
+        idx2 = k & 255
+        tv2 = table[idx2]
+        table[idx] = tv2
+        table[idx2] = tv2
+        enc_idx = ((tv2 | tv2) + (tv2 & tv2)) & 255
+        data[i - 1] = (data[i - 1] ^ table[enc_idx]) & 255
+    W2, W3, W4 = 0xFFFFFFAA, 85, 51
+    len_inv = (~dlen) & 0xFFFFFFFF
+    for i in range(1, dlen + 1):
+        val = data[i - 1]
+        val = ((val >> 4) & 15) | ((val & 15) << 4)
+        data[i - 1] = val & 255
+        if i == dlen:
+            data[i - 1] = (val ^ data[0]) & 255
+        else:
+            nxt = data[i]
+            data[i - 1] = ((val | nxt) - (val & nxt)) & 255
+        val = data[i - 1]
+        t1 = W2 & (val << 1)
+        t2 = W3 & (val >> 1)
+        val = t1 | t2
+        t3 = val << 2
+        t4 = W4 & (val >> 2)
+        mix = (t3 & 0xFFFFFFCF) | t4
+        high = (mix >> 4) & 15
+        low = mix & 268435455
+        mix = (low << 4) | high
+        val = mix ^ len_inv
+        data[i - 1] = val & 255
+    out = bytes([132, 4, rnd[0], rnd[1], 0, 0]) + bytes(data)
+    return out.hex()

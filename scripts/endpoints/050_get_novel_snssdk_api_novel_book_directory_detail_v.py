@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: ✅ 实测通过 code=0（2026-12-19 实跑）
+状态: ✅ 实测通过 code=0，返回书籍详情（2026-12-21 按纯净阅读 book.rs:389 item_info 配方修正：aid=1319 + iPhone UA + Referer + Accept-Language）
 
 GET /api/novel/book/directory/detail/v/
 
@@ -35,11 +35,12 @@ import urllib.request
 HOST = "https://novel.snssdk.com"
 PATH = "/api/novel/book/directory/detail/v/"
 METHOD = "GET"
-REFERER = ""
+REFERER = "https://novel.snssdk.com/"
 
-UA = ("Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36")
+UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 16_5 like Mac OS X) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/16.5 Mobile/15E148 Safari/604.1")
 DEFAULT_PARAMS = {
+    'aid': '1319',
     'item_ids': '7173216089122439711',
 }
 DEFAULT_BODY = None
@@ -63,7 +64,7 @@ def build_url(params=None):
 def fetch(params=None, body=None, timeout=30):
     """免签名直连（urllib），返回解析后的 JSON 或 {_status/_error/_raw}。"""
     url = build_url(params)
-    headers = {"User-Agent": UA, "Accept": "application/json, text/plain, */*"}
+    headers = {"User-Agent": UA, "Accept": "application/json", "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"}
     if REFERER:
         headers["Referer"] = REFERER
     if COOKIE:

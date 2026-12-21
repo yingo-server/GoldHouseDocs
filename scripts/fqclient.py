@@ -37,12 +37,17 @@ def _curl(url: str, method: str, headers: dict, body: bytes | None,
 
 def request(url: str, params: dict | None = None, body: str | None = None,
             method: str = "GET", ua: str = f.UA, verbose: bool = True,
-            headers_extra: dict | None = None) -> dict:
+            headers_extra: dict | None = None,
+            device_id: str | None = None, install_id: str | None = None,
+            gorgon: bool = False) -> dict:
     """发一个已签名请求，返回解析后的 JSON（或 {_raw}/{_status}）。"""
     q = f.canonical_query(params or {})
     full = f"{url}?{q}" if q else url
 
-    headers = f.build_headers(q, f.DEVICE_ID, f.INSTALL_ID, body=body)
+    headers = f.build_headers(
+        q, device_id or f.DEVICE_ID, install_id or f.INSTALL_ID,
+        body=body, gorgon=gorgon,
+    )
     headers["User-Agent"] = ua
     if body is not None:
         headers["content-type"] = "application/json; charset=utf-8"

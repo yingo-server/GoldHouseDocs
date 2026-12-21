@@ -7,7 +7,10 @@
 
 ## 0. 总览
 
-- 端点数量：**63**（全部实测 `code=0`）
+- 端点数量：**63**（2026-12-21 连续两次复跑核验）
+  - **52 个**无需登录即稳定返回非空业务数据（code=0 且 data 有实质内容）
+  - **8 个**依赖登录 Cookie（`account_library` 系列：024 / 084 / 085 / 086 / 087 / 088 / 089 / 091）：无 Cookie 时只返回空列表或元信息（`is_all`/`limit`/`server_time` 等），属账号态接口，接口本身可用
+  - **3 个**默认参数下只返回状态消息或依赖具体数据：052 `excerpt/list` 对示例书无摘录（`excerpt_data: []`）、076 `app_alert_check` 只回 `message: success`、077 `privilege/add` 回「权益尚未过期,过期后方可领取」
 - 设备身份（脚本内置默认，已实测可用）：`device_id=4447944712936391`、`install_id=4447944712940487`、`openudid=eb14c4a8319ec729`、`uid=2165407966301368`
 - 运行：`python3 scripts/endpoints/NNN_*.py [--set k=v ...] [--body '<json>']`（`00_run_all.py` 可批量重跑）
 - 算法附录与未实测端点：[docs/ALGORITHMS.md](ALGORITHMS.md)（V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密等）
@@ -273,7 +276,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 046 | GET | `novel.snssdk.com` | `/api/novel/book/directory/list/v1/` | [046_get_novel_snssdk_api_novel_book_directory_list_v1.py](../../scripts/endpoints/046_get_novel_snssdk_api_novel_book_directory_list_v1.py) | ✅ 实测通过 code=0，51249B（2026-12-19 实跑） |
 | 048 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/reader/book/recommend_data_plan/v` | [048_get_fqnovel_reading_reader_book_recommend_data_plan_v.py](../../scripts/endpoints/048_get_fqnovel_reading_reader_book_recommend_data_plan_v.py) | ✅ 实测通过 code=0，40B（2026-12-19 实跑） |
 | 049 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/ugc/item/mix_data/get/v` | [049_get_fqnovel_reading_ugc_item_mix_data_get_v.py](../../scripts/endpoints/049_get_fqnovel_reading_ugc_item_mix_data_get_v.py) | ✅ 实测通过 code=0（2026-12-20 修参数：POST + body book_id + resolution=1280*2772） |
-| 050 | GET | `novel.snssdk.com` | `/api/novel/book/directory/detail/v/` | [050_get_novel_snssdk_api_novel_book_directory_detail_v.py](../../scripts/endpoints/050_get_novel_snssdk_api_novel_book_directory_detail_v.py) | ✅ 实测通过 code=0（2026-12-19 实跑） |
+| 050 | GET | `novel.snssdk.com` | `/api/novel/book/directory/detail/v/` | [050_get_novel_snssdk_api_novel_book_directory_detail_v.py](../../scripts/endpoints/050_get_novel_snssdk_api_novel_book_directory_detail_v.py) | ✅ 实测通过 code=0，返回书籍详情（2026-12-21 按纯净阅读 book.rs:389 item_info 配方修正：aid=1319 + iPhone UA + Referer + Accept-Language） |
 | 051 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/user/share/info/v` | [051_get_fqnovel_reading_user_share_info_v.py](../../scripts/endpoints/051_get_fqnovel_reading_user_share_info_v.py) | ✅ 实测通过 code=0，3606B（2026-12-19 实跑） |
 | 052 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/excerpt/list/v` | [052_get_fqnovel_reading_bookapi_excerpt_list_v.py](../../scripts/endpoints/052_get_fqnovel_reading_bookapi_excerpt_list_v.py) | ✅ 实测通过 code=0，117B（2026-12-19 实跑） |
 | 053 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/user/share/short_url/` | [053_get_fqnovel_reading_user_share_short_url.py](../../scripts/endpoints/053_get_fqnovel_reading_user_share_short_url.py) | ✅ 实测通过 code=0（2026-12-20 修参数：target 改为有效分享页 URL + share_info_device_params） |
@@ -289,7 +292,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 070 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/reader/audio/timepoint/` | [070_get_fqnovel_reading_reader_audio_timepoint.py](../../scripts/endpoints/070_get_fqnovel_reading_reader_audio_timepoint.py) | ✅ 实测通过 code=0，9056B（2026-12-19 实跑） |
 | 072 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/player/video_detail/v1/` | [072_post_fqnovel_novel_player_video_detail_v1.py](../../scripts/endpoints/072_post_fqnovel_novel_player_video_detail_v1.py) | ✅ 实测通过 code=0，768238B（2026-12-19 实跑） |
 | 074 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/reader/video/timepoint/` | [074_get_fqnovel_reading_reader_video_timepoint.py](../../scripts/endpoints/074_get_fqnovel_reading_reader_video_timepoint.py) | ✅ 实测通过 code=0，2253B（2026-12-19 实跑） |
-| 075 | POST | `log.snssdk.com` | `/service/2/device_register/` | [075_post_log_snssdk_service_2_device_register.py](../../scripts/endpoints/075_post_log_snssdk_service_2_device_register.py) | ✅ 实测通过 HTTP 200，55B（2026-12-19 实跑） |
+| 075 | POST | `log.snssdk.com` | `/service/2/device_register/` | [075_post_log_snssdk_service_2_device_register.py](../../scripts/endpoints/075_post_log_snssdk_service_2_device_register.py) | ✅ 实测通过：返回 device_id / install_id（设备注册链，2026-12-21 按纯净阅读 register.rs 重写 tt_encrypt + gzip body） |
 | 076 | GET | `ichannel.snssdk.com` | `/service/2/app_alert_check/` | [076_get_ichannel_snssdk_service_2_app_alert_check.py](../../scripts/endpoints/076_get_ichannel_snssdk_service_2_app_alert_check.py) | ✅ 实测通过 HTTP 200，21B（2026-12-19 实跑） |
 | 077 | POST | `api5-normal-sinfonlinea.fqnovel.com` | `/reading/user/privilege/add/v/` | [077_post_fqnovel_reading_user_privilege_add_v.py](../../scripts/endpoints/077_post_fqnovel_reading_user_privilege_add_v.py) | ✅ 实测通过 code=0（2026-12-20 修参数：补全 query 常量 + unique_key 毫秒时间戳；改走 fqclient 签名） |
 | 084 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/read_history/list/v1/` | [084_get_fqnovel_reading_bookapi_read_history_list_v1.py](../../scripts/endpoints/084_get_fqnovel_reading_bookapi_read_history_list_v1.py) | ✅ 实测通过 code=0，119B（2026-12-19 实跑） |
@@ -3370,6 +3373,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
   ```text
   book_id=7143038691944959011
+  source=5
   ```
 
 - **响应结构（实测 2026-12-20）**:
@@ -3444,10 +3448,11 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **Host**: `novel.snssdk.com`
 - **签名**: 免签名 —— urllib 直连（带浏览器 UA / Referer）
 - **脚本**: `scripts/endpoints/050_get_novel_snssdk_api_novel_book_directory_detail_v.py`
-- **实测**: ✅ 实测通过 code=0（2026-12-19 实跑）
+- **实测**: ✅ 实测通过 code=0，返回书籍详情（2026-12-21 按纯净阅读 book.rs:389 item_info 配方修正：aid=1319 + iPhone UA + Referer + Accept-Language）
 - **Query 参数**（实测默认值；`--set k=v` 可覆盖）：
 
   ```text
+  aid=1319
   item_ids=7173216089122439711
   ```
 
@@ -5438,12 +5443,11 @@ para_index=<段号>  count<=50  offset=<偏移>
 
 - **URL**: `https://log.snssdk.com/service/2/device_register/`
 - **Host**: `log.snssdk.com`
-- **签名**: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）
+- **签名**: 不需要签名（无签名头）；body 做 tt_encrypt + gzip
 - **脚本**: `scripts/endpoints/075_post_log_snssdk_service_2_device_register.py`
-- **实测**: ✅ 实测通过 HTTP 200，55B（2026-12-19 实跑）
+- **实测**: ✅ 实测通过：返回 device_id / install_id（设备注册链，2026-12-21 按纯净阅读 register.rs 重写 tt_encrypt + gzip body）
 - **Query 参数**: 无
 
-- **备注**: 位置：rust/src/device/register.rs:286-323（device_register）
 
 ### 076. GET /service/2/app_alert_check/
 
