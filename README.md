@@ -1,6 +1,11 @@
 # GoldHouseDocs
 
+[![ci](https://github.com/yingo-server/GoldHouseDocs/actions/workflows/ci.yml/badge.svg)](https://github.com/yingo-server/GoldHouseDocs/actions/workflows/ci.yml)
+[![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+
 番茄小说（Fanqie Novel）App / Web API 的逆向文档，加上一套能直接跑的 Python 脚本。
+
+> ⚠️ 仅供学习研究：不提供账号凭据、不做内容分发、接口随时可能失效。使用前请读 [DISCLAIMER.md](DISCLAIMER.md)。
 
 仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 68 个实测能用的接口，抽屉里放的是能跑通的代码。
 
@@ -107,19 +112,38 @@ print(r['code'], len(r['data']['comment']))
 4. 评论 v2 接口缺 `aid=1967` 会返回 `code 101003`，`data` 是 null，看起来像解析失败。
 5. 楼中楼 `reply/list` 需要 `comment_source=5`。
 
+## 自检与 CI
+
+仓库自带离线自检（不联网、零第三方依赖），每次 push 由 GitHub Actions 跑：
+
+```bash
+python3 -m compileall -q scripts tools tests
+python3 -m unittest discover -s tests -v   # 10 项：编译 / 端点字段 / 去重 / 总表覆盖 / 零依赖 / AES-FIPS / 算法自测 / 无凭据
+python3 scripts/algos_selftest.py          # 32 项算法向量
+```
+
+- `.github/workflows/ci.yml`：push / PR 触发，离线自检；
+- `.github/workflows/live.yml`：`workflow_dispatch` 手动触发，只跑指定端点编号做实测探针（不设自动触发，避免接口波动把 CI 染红）。
+
+贡献前请看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 目录
 
 ```
+.github/workflows/     ci（离线自检） + live（手动实测探针）
 docs/API.md           主文档（190KB）
 docs/ALGORITHMS.md    算法登记表 + 未移植算法 + 未实测端点 + 扫码登录
 docs/sources/         三份源码调研笔记（每条带 file:line）
 scripts/
+  fq_aes.py           纯 Python AES-128/192/256（CBC），替代 pycryptodome
   fqsign.py           签名 + SM3/Simon/protobuf + CM 解密 + x-gorgon
   fqalgos.py          算法登记表 + DH 正文 / tt_encrypt / registerkey / decrypt_upstream
   fqclient.py         请求封装（curl）+ base724()
-  algos_selftest.py   算法自测（33 项固定向量 / 回环 / 交叉比对）
+  algos_selftest.py   算法自测（32 项固定向量 / 回环 / 交叉比对）
   endpoints/          68 个实测可运行的端点脚本 + README 总表 + 00_run_all.py
   README.md           脚本用法
+tests/
+  test_repo_integrity.py  仓库自检（脚本字段 / 去重 / 总表覆盖 / 零依赖 / AES 向量 / 无凭据）
 tools/
   gen_api_doc.py      从脚本 + schemas.json 生成 docs/API.md
   gen_endpoints_readme.py  生成 scripts/endpoints/README.md
@@ -140,4 +164,4 @@ tools/
 
 ## 许可证
 
-[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）。
+[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）。使用前提与边界见 [DISCLAIMER.md](DISCLAIMER.md)。

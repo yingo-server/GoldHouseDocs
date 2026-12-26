@@ -5,6 +5,7 @@
 
 ```
 scripts/
+  fq_aes.py          纯 Python AES-128/192/256（CBC），零第三方依赖
   fqsign.py          基础签名与解密库：SM3 / SIMON / protobuf / x-argus / x-ladon / x-gorgon / CM(3072-bit MODP)
   fqalgos.py         算法登记表 ALGO_REGISTRY + 补全算法：DH 正文握手、tt_encrypt、registerkey、decrypt_upstream
   fqclient.py        请求封装（curl 传输）+ build_headers + base724 + 高层封装

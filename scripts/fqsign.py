@@ -26,6 +26,8 @@ import struct
 import time
 import zlib
 
+import fq_aes
+
 MASK32 = 0xFFFFFFFF
 MASK64 = 0xFFFFFFFFFFFFFFFF
 
@@ -205,13 +207,11 @@ def _pkcs7(data: bytes, block: int = 16) -> bytes:
 
 
 def _aes_cbc_encrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
-    return AES.new(key, AES.MODE_CBC, iv).encrypt(data)
+    return fq_aes.cbc_encrypt(data, key, iv)
 
 
 def _aes_cbc_decrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
-    return AES.new(key, AES.MODE_CBC, iv).decrypt(data)
+    return fq_aes.cbc_decrypt(data, key, iv)
 
 
 def argus_body_hash(stub_hex: str) -> bytes:

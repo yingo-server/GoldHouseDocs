@@ -1,0 +1,42 @@
+name: live
+
+# 手动触发的实测探针：只跑指定的端点脚本，结果写入 job summary。
+# 不设 schedule / push 触发——接口会变、会限流，CI 不该因此变红。
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "逗号分隔的端点编号（留空则跑全部 68 个）"
+        required: false
+        default: ""
+      timeout:
+        description: "单个脚本超时秒数"
+        required: false
+        default: "45"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: 实测探针
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行端点脚本
+        shell: bash
+        run: |
+          set -o pipefail
+          args="--timeout ${{ inputs.timeout }}"
+          if [ -n "${{ inputs.only }}" ]; then args="$args --only ${{ inputs.only }}"; fi
+          python3 scripts/endpoints/00_run_all.py $args | tee live.log
+          echo "## 实测结果" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -25 live.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

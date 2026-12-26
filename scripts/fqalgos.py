@@ -17,6 +17,8 @@ import os
 import random
 import string
 
+import fq_aes
+
 from fqsign import (  # noqa: F401 - 统一从 fqalgos 导出
     CM,
     build_headers,
@@ -156,15 +158,11 @@ def _unpad(data: bytes) -> bytes:
 
 
 def _aes_cbc_encrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
-
-    return AES.new(key, AES.MODE_CBC, iv).encrypt(data)
+    return fq_aes.cbc_encrypt(data, key, iv)
 
 
 def _aes_cbc_decrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
-
-    return AES.new(key, AES.MODE_CBC, iv).decrypt(data)
+    return fq_aes.cbc_decrypt(data, key, iv)
 
 
 def java_big_int_bytes(n: int) -> bytes:
