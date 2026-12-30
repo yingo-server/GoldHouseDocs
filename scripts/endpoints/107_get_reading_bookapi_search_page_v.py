@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: ✅ 实测通过 code=0（2026-12-31 两次实跑；搜索 page 版，默认 query=诡舍）
 
 端点: GET /reading/bookapi/search/page/v/
 方法: GET

@@ -3,10 +3,10 @@
 """
 状态: ✅ 实测通过 code=0（2026-12-20 修参数：POST + body book_id + resolution=1280*2772）
 
-GET /reading/ugc/item/mix_data/get/v
+POST /reading/ugc/item/mix_data/get/v
 
-端点: GET /reading/ugc/item/mix_data/get/v
-方法: GET
+端点: POST /reading/ugc/item/mix_data/get/v
+方法: POST
 Host: api5-normal-sinfonlineb.fqnovel.com
 Path: /reading/ugc/item/mix_data/get/v
 签名: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）

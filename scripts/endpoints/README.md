@@ -1,6 +1,6 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：68 实测可运行 + 38 源码确认未实测）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：70 实测可运行 + 36 源码确认未实测）
 
-> 共 **106 个**端点脚本：**68 个**实测可运行（2026-12-21 复跑核验）；**38 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
+> 共 **106 个**端点脚本：**70 个**实测可运行（2026-12-21 复跑核验）；**36 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
 > 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
@@ -111,8 +111,8 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 104 | [104_get_novel_snssdk_api_novel_book_reader_content_v1.py](104_get_novel_snssdk_api_novel_book_reader_content_v1.py) | GET | novel.snssdk.com | `/api/novel/book/reader/content/v1` | 签名 | ✅ 实测通过：返回章节正文 HTML（DH 解密后明文，约 8KB） |
 | 105 | [105_post_reading_snssdk_reading_crypt_registerkey.py](105_post_reading_snssdk_reading_crypt_registerkey.py) | POST | reading.snssdk.com | `/reading/crypt/registerkey` | 签名 | ✅ 实测通过：返回 data.key，解密得 secret_key（32 hex）——设备注册链第 2 步 |
 | 106 | [106_get_reading_reader_full_v.py](106_get_reading_reader_full_v.py) | GET | api5-normal-sinfonlinea.fqnovel.com | `/reading/reader/full/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 107 | [107_get_reading_bookapi_search_page_v.py](107_get_reading_bookapi_search_page_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/search/page/v/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 108 | [108_get_reading_bookapi_bookmall_tab_v1.py](108_get_reading_bookapi_bookmall_tab_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/bookmall/tab/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 107 | [107_get_reading_bookapi_search_page_v.py](107_get_reading_bookapi_search_page_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/search/page/v/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；搜索 page 版，默认 query=诡舍） |
+| 108 | [108_get_reading_bookapi_bookmall_tab_v1.py](108_get_reading_bookapi_bookmall_tab_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/bookmall/tab/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；书城 tab v1） |
 | 109 | [109_get_reading_bookapi_ranklist_random_v1.py](109_get_reading_bookapi_ranklist_random_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/ranklist/random/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 110 | [110_get_reading_bookapi_bookshelf_video_list_v1.py](110_get_reading_bookapi_bookshelf_video_list_v1.py) | GET | api5-normal-lq.fqnovel.com | `/reading/bookapi/bookshelf/video/list/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 111 | [111_get_reading_bookapi_bookshelf_video_info_v1.py](111_get_reading_bookapi_bookshelf_video_info_v1.py) | GET | api5-normal-lq.fqnovel.com | `/reading/bookapi/bookshelf/video/info/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
