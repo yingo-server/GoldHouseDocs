@@ -1,28 +1,23 @@
 # GoldHouseDocs
 
-[![ci](https://github.com/yingo-server/GoldHouseDocs/actions/workflows/ci.yml/badge.svg)](https://github.com/yingo-server/GoldHouseDocs/actions/workflows/ci.yml)
-[![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
-
 番茄小说（Fanqie Novel）App / Web API 的逆向文档，加上一套能直接跑的 Python 脚本。
 
-> ⚠️ 仅供学习研究：不提供账号凭据、不做内容分发、接口随时可能失效。使用前请读 [DISCLAIMER.md](DISCLAIMER.md)。
-
-仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 68 个实测能用的接口，抽屉里放的是能跑通的代码。
+仓库名字里有「金」字。古人说书中自有黄金屋，这里书架上摆的是 68 个实测能用的接口（另加 38 个新上游源码确认、待实测的端点），抽屉里放的是能跑通的代码。
 
 所有签名都在 Python 里算（`x-argus` / `x-ladon` / `x-khronos` / `x-ss-stub` / `x-ss-req-ticket` / `x-gorgon`），
 正文的 3072-bit DH 握手和 AES 解密也是。大部分端点不需要登录账号；需要登录的只有网页扫码拿 Cookie
 （101→102→103）这一条路。不需要第三方库，不需要开模拟器挂 frida。
 
 ```
-68 个端点脚本，实测可运行
-1 份单文件文档 docs/API.md（190KB）
+68 个端点脚本，实测可运行（+38 个源码确认待实测）
+1 份单文件文档 docs/API.md（196KB）
 5 个签名头，纯 Python
 0 个第三方依赖
 ```
 
 ## 这里有什么
 
-- **68 个番茄官方端点脚本**，2026-12-21 连续两次复跑核验：56 个无需登录即稳定返回非空业务数据；
+- **68 个番茄官方端点脚本**（+ 38 个 2026-12-30 新上游源码确认、待实测的 106–143 号脚本），2026-12-21 连续两次复跑核验：56 个无需登录即稳定返回非空业务数据；
   9 个需登录 Cookie（8 个 account_library + 103 user/info；网页扫码登录见 ALGORITHMS.md §C）；
   3 个仅返回状态消息或依赖账号态。我们筛掉了 404 占位、服务端异常的条目，仓库里没有跑不了的脚本。
 - **算法管理**：`scripts/fqalgos.py` 登记每个算法（上游源码出处 / 本仓库实现 / 自测状态），
@@ -47,6 +42,17 @@
 | 社区 / 帖子 | 1 | `ugc/postdata/detail/v` |
 
 ## 数据源
+
+**数据源名单**：[`docs/sources/REGISTRY.md`](docs/sources/REGISTRY.md) —— GitHub 近三天（2026-12-28 ~ 12-31）
+有更新的番茄衍生项目全量登记（90 个，按类别；不要求有正文接口，三天内更新即入册）。
+
+**2026-12 新增的逐文件调研源**（笔记 `docs/sources/08`~`10`）：
+
+| 数据源 | 类型 | 用到了什么 |
+|---|---|---|
+| [Linmord/fanqie-go](https://github.com/Linmord/fanqie-go) `3ba1494` | Go | **2026-12 正文改版**：appsign 新签名（x-gorgon/x-helios/x-medusa）、新画像设备（7.3.9.32）、`reader/full/v`、36 个新端点 |
+| [MoYiC6/fanqie-desktop](https://github.com/MoYiC6/fanqie-desktop) `ca80cca` | Rust | `appsign.rs` / `appapi.rs` / `webapi.rs`（fanqie-go 的上游） |
+| [Linmord/fanqie-desktop-enhanced](https://github.com/Linmord/fanqie-desktop-enhanced) `3f4a111` | Go + React | 前端 service 线索 |
 
 2026-12-21 重做本仓库时对照的三个源码仓库：
 
@@ -112,38 +118,19 @@ print(r['code'], len(r['data']['comment']))
 4. 评论 v2 接口缺 `aid=1967` 会返回 `code 101003`，`data` 是 null，看起来像解析失败。
 5. 楼中楼 `reply/list` 需要 `comment_source=5`。
 
-## 自检与 CI
-
-仓库自带离线自检（不联网、零第三方依赖），每次 push 由 GitHub Actions 跑：
-
-```bash
-python3 -m compileall -q scripts tools tests
-python3 -m unittest discover -s tests -v   # 10 项：编译 / 端点字段 / 去重 / 总表覆盖 / 零依赖 / AES-FIPS / 算法自测 / 无凭据
-python3 scripts/algos_selftest.py          # 32 项算法向量
-```
-
-- `.github/workflows/ci.yml`：push / PR 触发，离线自检；
-- `.github/workflows/live.yml`：`workflow_dispatch` 手动触发，只跑指定端点编号做实测探针（不设自动触发，避免接口波动把 CI 染红）。
-
-贡献前请看 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
 ## 目录
 
 ```
-.github/workflows/     ci（离线自检） + live（手动实测探针）
 docs/API.md           主文档（190KB）
 docs/ALGORITHMS.md    算法登记表 + 未移植算法 + 未实测端点 + 扫码登录
 docs/sources/         三份源码调研笔记（每条带 file:line）
 scripts/
-  fq_aes.py           纯 Python AES-128/192/256（CBC），替代 pycryptodome
   fqsign.py           签名 + SM3/Simon/protobuf + CM 解密 + x-gorgon
   fqalgos.py          算法登记表 + DH 正文 / tt_encrypt / registerkey / decrypt_upstream
   fqclient.py         请求封装（curl）+ base724()
-  algos_selftest.py   算法自测（32 项固定向量 / 回环 / 交叉比对）
+  algos_selftest.py   算法自测（33 项固定向量 / 回环 / 交叉比对）
   endpoints/          68 个实测可运行的端点脚本 + README 总表 + 00_run_all.py
   README.md           脚本用法
-tests/
-  test_repo_integrity.py  仓库自检（脚本字段 / 去重 / 总表覆盖 / 零依赖 / AES 向量 / 无凭据）
 tools/
   gen_api_doc.py      从脚本 + schemas.json 生成 docs/API.md
   gen_endpoints_readme.py  生成 scripts/endpoints/README.md
@@ -164,4 +151,4 @@ tools/
 
 ## 许可证
 
-[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）。使用前提与边界见 [DISCLAIMER.md](DISCLAIMER.md)。
+[GNU Affero General Public License v3.0](LICENSE)（AGPL-3.0）。

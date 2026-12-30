@@ -73,6 +73,10 @@ for f in sorted(glob.glob(os.path.join(EP, "[0-9][0-9][0-9]_*.py"))):
     num = os.path.basename(f)[:3]
     rows.append((num, os.path.basename(f), doc, v))
 
+_all_rows = list(rows)
+rows = [r for r in _all_rows if field(r[2], "状态").startswith("✅")]
+untested_rows = [r for r in _all_rows if r not in rows]
+
 hosts = Counter(v.get("HOST", "?").replace("https://", "") for _, _, _, v in rows)
 
 out: list[str] = []
@@ -81,6 +85,7 @@ w(f"# 番茄官方 API 文档（实测通过 {len(rows)} 端点）")
 w("")
 w(f"> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **{len(rows)} 个实测通过的脚本**逐条生成（脚本即事实来源）。")
 w("> 数据源（2026-12-21 重做）：GodBook/fanqie-pure-reader v2.4.2、Maicy0609/fanqie-api-collection、linzj/fanqie-dl。")
+w("> 2026-12-30 增补数据源：Linmord/fanqie-go、MoYiC6/fanqie-desktop、Linmord/fanqie-desktop-enhanced（见 docs/sources/REGISTRY.md）；新端点见文末附录。")
 w("> 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。")
 w("> 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。")
 w("> 已删除旧的多文件端点文档与未通过脚本。")
@@ -375,5 +380,17 @@ for num, fn, doc, v in rows:
         w(f"- **备注**: {note}")
     w("")
 
+if untested_rows:
+    w("")
+    w(f"## 附录. 源码确认未实测端点（{len(untested_rows)} 个）")
+    w("")
+    w("> 来自 2026-12-28~31 新调研的上游（`docs/sources/08_fanqie_go.md` 等）；只有源码出处，尚未实测。")
+    w("> 脚本位于 `scripts/endpoints/`，状态标 🟡，实测通过后把状态改成 ✅ 即进入正文。")
+    w("")
+    w("| # | 方法 | Host | Path | 说明 | 来源 |")
+    w("|---|---|---|---|---|---|")
+    for num, fn, doc, v in untested_rows:
+        w(f"| {num} | {field(doc, '方法')} | `{v.get('HOST', '').replace('https://', '')}` | `{field(doc, 'Path')}` | {field(doc, '说明')} | {block(doc, '来源')} |")
+    w("")
 open(os.path.join(REPO, "docs", "API.md"), "w", encoding="utf-8").write("\n".join(out))
 print("written docs/API.md, endpoints:", len(rows), "bytes:", os.path.getsize(os.path.join(REPO, "docs", "API.md")))

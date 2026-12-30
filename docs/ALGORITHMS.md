@@ -182,3 +182,41 @@
 - 8 个 `account_library` 端点（024 bookshelf/list/v2、084 read_history、085 bookshelf/list/v1、086 bookshelf/info、087/088 read_progress、089 bookshelf_folder/list、091 topping）——此前「无 Cookie 返回空」的 8 个。
 - 写操作：发评论 `comment/add/v1/`、回复 `reply/add/v1/`、点赞 `digg/v`（此前实测 103008/101030 均因未登录）。
 - `/api/user/info/v2` 与 `account/info/v2`（带 `sessionid` 的 passport 账号信息）。
+
+---
+
+## D. 2026-12 正文改版：appsign 新签名 + 新画像设备 + `reader/full/v`
+
+来源：`Linmord/fanqie-go`（`internal/appsign/appsign.go`、`internal/appapi/device.go`，2026-12-29）、
+`MoYiC6/fanqie-desktop`（`appsign.rs`、`appapi.rs`）。详见 `docs/sources/08_fanqie_go.md`。
+
+**背景**：2026-12 起旧的 `novelfm-hl/novelfm/playerapi/full/mget/v1/`（CM 握手）只回 HTTP 200 空包；
+正文接口只认新版签名 `appsign`，设备也必须按新画像（7.3.9.32 / channel `xiaomi_1967_64`）注册。
+
+### D.1 头
+
+| 头 | 算法 |
+|---|---|
+| `x-argus` | `base64(khronos LE u32)`（退化为时间戳） |
+| `x-ladon` | `base64(khronos BE u32)` |
+| `x-khronos` | 秒级时间戳（`ts/_rticket` 试 0..31 直到 `branchOf(sm3(query), md5(body), le32(khronos)) != 1`） |
+| `x-gorgon` | `8404` + header(6B) + `xGorgon(query, body, khronos, r)`（MD5 + RC4 变体，`gorgonSDKVer=67503104`） |
+| `x-helios` | `xHelios(khronos, r)`（MD5(le32(r)+"1967") → 4×u64 → 34 轮 diffuse → 逐块 34 轮，文本 `"{ts}-1588093228-1967"`） |
+| `x-medusa` | `xMedusa(query, body, khronos, device_id, version_name)`（protobuf + f13 hash + AES 变体；signKey `8ebdfa38…a2f5`、AES key `f1593376…5be4`、iv `1fe109a4…9e12`） |
+| `x-ss-stub` | body MD5 大写（有 body 时） |
+
+### D.2 设备与正文
+
+1. 设备注册：`POST https://log5-applog-lq.fqnovel.com/service/2/device_register/?req_id=…&tt_data=a`
+   （TTEncrypt V5 包，`buildRegisterBody` 新画像）→ `device_id_str` / `install_id_str`。
+2. 正文密钥：`POST https://reading.snssdk.com/reading/crypt/registerkey`（appsign 签）
+   body `{"content": base64(iv + AES-CBC(sharedKey, device_id LE8+8*0)), "keyver": 0}` → `data.key`。
+3. 正文：`GET https://api5-normal-sinfonlinea.fqnovel.com/reading/reader/full/v?<contentPairs 29 参>&book_id=&item_id=`
+   → `data.content` = base64(IV ‖ AES-CBC(secret_key))、`compress_status=1` → gzip；`data.title`。
+4. 空 body / `code=110` → 设备作废，重新注册设备；`content=="Invalid"` → 重注册密钥。
+5. 参考实现（Python 移植）：`fanqie_api/app/upstream/appsign.py`、`appv2.py`（8 条 Go 黄金向量逐字节通过）。
+
+### D.3 新端点
+
+fanqie-go 里另有 38 个本仓库 68 个脚本未覆盖的端点（论坛/IM/消息/短剧/评论写/书架写等），
+见 `docs/sources/08_fanqie_go.md` §4 与 `docs/API.md` 文末附录；对应脚本编号 **106–143**（状态 🟡 源码确认未实测）。

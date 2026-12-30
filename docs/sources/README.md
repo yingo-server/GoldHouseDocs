@@ -14,6 +14,10 @@
 | `05_pure_reader_2.4.2.md` | `GodBook/fanqie-pure-reader` | **v2.4.2** `d9ed7d0` | 59 节 | **新增段评正文 `GET /reading/ugc/idea/comment_list/v/`**、`server_channel=38`、DH 正文、设备注册链 |
 | `06_maicy_fqapi_collection.md` | `Maicy0609/fanqie-api-collection` | `692fea5` | 64 节 / 80+ host+path | fqapp 移植的完整 HTTP 后端；V5 短剧签名、CENC/spade、书旗、账号写；x-gorgon 8404 |
 | `07_linzj_fanqie_dl.md` | `linzj/fanqie-dl` | `7c3c57f` | 8 节 | libmetasec_ml.so 签名逆向（Helios/Medusa）、`api5-normal-sinfonlinec` 的 detail/directory v1 |
+| `08_fanqie_go.md` | `Linmord/fanqie-go` | `3ba1494`（2026-12-29） | 36 个新端点 | **2026-12 正文改版权威出处**：appsign（x-gorgon/x-helios/x-medusa）+ 新画像设备（7.3.9.32）+ `reader/full/v`；论坛/IM/消息/短剧/评论写等新端点 |
+| `09_fanqie_desktop.md` | `MoYiC6/fanqie-desktop` | `ca80cca`（2026-12-28） | — | Rust 桌面端：`appsign.rs` / `appapi.rs` / `webapi.rs`（fanqie-go 的上游） |
+| `10_fanqie_desktop_enhanced.md` | `Linmord/fanqie-desktop-enhanced` | `3f4a111`（2026-12-29） | — | React 前端（Go 网关见 fanqie-go） |
+| `REGISTRY.md` | 数据源名单 | 2026-12-28 ~ 12-31 | 90 个仓库 | GitHub 近三天有更新的番茄衍生项目全量名单（按类别） |
 
 ## 怎么用这些笔记
 

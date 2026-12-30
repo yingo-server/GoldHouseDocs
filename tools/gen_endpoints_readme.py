@@ -29,11 +29,13 @@ for f in sorted(glob.glob(os.path.join(EP, "[0-9][0-9][0-9]_*.py"))):
                  v.get("HOST", "").replace("https://", ""), v.get("PATH", "?"), status,
                  sig.group(1).strip() if sig else ""))
 
+_tested = [r for r in rows if r[5].startswith("✅")]
+_untested = [r for r in rows if not r[5].startswith("✅")]
 out: list[str] = []
 w = out.append
-w(f"# scripts/endpoints/ —— 番茄官方端点逐脚本（{len(rows)} 个 · 实测可运行）")
+w(f"# scripts/endpoints/ —— 番茄官方端点逐脚本（{len(rows)} 个：{len(_tested)} 实测可运行 + {len(_untested)} 源码确认未实测）")
 w("")
-w(f"> 共 **{len(rows)} 个**实测可运行的番茄官方端点脚本（2026-12-21 复跑核验）。")
+w(f"> 共 **{len(rows)} 个**端点脚本：**{len(_tested)} 个**实测可运行（2026-12-21 复跑核验）；**{len(_untested)} 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。")
 w("> 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。")
 w("> 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。")
 w("")
@@ -71,7 +73,7 @@ w("|---|---|")
 w("| 签名型（fq） | `fqclient.request(url, params=fqclient.base724(**extra), body=..., method=...)`：`x-argus/x-ladon/x-khronos/x-ss-req-ticket`（+有 body 时的 `x-ss-stub`），curl 传输 |")
 w("| 免签名（none） | `urllib.request` 直连 + 浏览器 UA；`fanqienovel.com` 需 `Referer: https://fanqienovel.com/` |")
 w("")
-w(f"## 总表（{len(rows)} 条，2026-12-21 复跑核验）")
+w(f"## 总表（{len(rows)} 条；✅ = 2026-12-21 复跑核验，🟡 = 源码确认未实测）")
 w("")
 w("| # | 脚本 | 方法 | Host | Path | 签名 | 实测 |")
 w("|---|---|---|---|---|---|---|")

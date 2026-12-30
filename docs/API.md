@@ -2,6 +2,7 @@
 
 > **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **68 个实测通过的脚本**逐条生成（脚本即事实来源）。
 > 数据源（2026-12-21 重做）：GodBook/fanqie-pure-reader v2.4.2、Maicy0609/fanqie-api-collection、linzj/fanqie-dl。
+> 2026-12-30 增补数据源：Linmord/fanqie-go、MoYiC6/fanqie-desktop、Linmord/fanqie-desktop-enhanced（见 docs/sources/REGISTRY.md）；新端点见文末附录。
 > 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。
 > 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。
 > 已删除旧的多文件端点文档与未通过脚本。
@@ -6094,3 +6095,50 @@ para_index=<段号>  count<=50  offset=<偏移>
   version_name=6.1.5.32
   ```
 
+
+
+## 附录. 源码确认未实测端点（38 个）
+
+> 来自 2026-12-28~31 新调研的上游（`docs/sources/08_fanqie_go.md` 等）；只有源码出处，尚未实测。
+> 脚本位于 `scripts/endpoints/`，状态标 🟡，实测通过后把状态改成 ✅ 即进入正文。
+
+| # | 方法 | Host | Path | 说明 | 来源 |
+|---|---|---|---|---|---|
+| 106 | GET | `api5-normal-sinfonlinea.fqnovel.com` | `/reading/reader/full/v` | 2026-12 新版正文（appsign 签名 + 新画像设备；AES secret_key，compress_status=1→gzip） | - Linmord/fanqie-go appapi.go:371 |
+| 107 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/search/page/v/` | 搜索（cell 版） | - Linmord/fanqie-go appapi.go:680 |
+| 108 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/bookmall/tab/v1/` | 书城 tab v1 | - Linmord/fanqie-go bookmall.go:14 |
+| 109 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/ranklist/random/v1/` | 随机榜单 | - Linmord/fanqie-go fanqie-go |
+| 110 | GET | `api5-normal-lq.fqnovel.com` | `/reading/bookapi/bookshelf/video/list/v1/` | 书架短剧列表 | - Linmord/fanqie-go video_shelf.go |
+| 111 | GET | `api5-normal-lq.fqnovel.com` | `/reading/bookapi/bookshelf/video/info/v1/` | 书架短剧信息 | - Linmord/fanqie-go video_shelf.go |
+| 112 | POST | `api5-normal-lq.fqnovel.com` | `/reading/bookapi/bookshelf/video/update/v1/` | 书架短剧更新 | - Linmord/fanqie-go video_shelf.go |
+| 113 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/bookshelf/add/v` | 加书架 | - Linmord/fanqie-go fanqie-go |
+| 114 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/bookshelf/delete/v` | 删书架 | - Linmord/fanqie-go fanqie-go |
+| 115 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/read_progress/upload/v1/` | 上传阅读进度 | - Linmord/fanqie-go fanqie-go |
+| 116 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/forum/square/v1/` | 论坛广场 | - Linmord/fanqie-go circle.go:21 |
+| 117 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/forum/square_cell/v1/` | 广场 cell | - Linmord/fanqie-go circle.go:51 |
+| 118 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/forum/detail/v1/` | 论坛详情 | - Linmord/fanqie-go circle.go:60 |
+| 119 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/forum/get_mixed/v1/` | 论坛混合流 | - Linmord/fanqie-go circle.go:97 |
+| 120 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/im/conversation_info/get/v1/` | IM 会话信息 | - Linmord/fanqie-go im.go |
+| 121 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/im/user_info/get/v` | IM 用户信息 | - Linmord/fanqie-go im.go:1499 |
+| 122 | POST | `api5-normal-lf.fqnovel.com` | `/passport/token/beat/v2/` | 登录 token 续期心跳 | - Linmord/fanqie-go im.go:304 |
+| 123 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/msgapi/getnewmsggroupcount/v` | 新消息分组计数 | - Linmord/fanqie-go messages.go:158 |
+| 124 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/msgapi/msg_group_list/v1/` | 消息分组列表 | - Linmord/fanqie-go messages.go:174 |
+| 125 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/msgapi/get_ugc_message/v1/` | UGC 消息 | - Linmord/fanqie-go messages.go:192 |
+| 126 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/msgapi/getnotification/v2/` | 通知 | - Linmord/fanqie-go messages.go:210 |
+| 127 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/ugc/action/set/v1/` | 互动动作（点赞/收藏等） | - Linmord/fanqie-go fanqie-go |
+| 128 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/rank_book/get/v1/` | 榜单书单 | - Linmord/fanqie-go community.go:362 |
+| 129 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/search/v1/` | UGC 搜索 | - Linmord/fanqie-go community.go:544 |
+| 130 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/topic/desc/v1/` | 话题简介 | - Linmord/fanqie-go community.go:345 |
+| 131 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/novel_comment/digg/v` | 书评/段评点赞（需登录 Cookie） | - Linmord/fanqie-go appapi.go:1162 |
+| 132 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 短剧/信息流字段包 | - Linmord/fanqie-go drama_pack.go:15 |
+| 133 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/articleapi/post_data/multi_get/v1/` | 帖子批量取 | - Linmord/fanqie-go fanqie-go |
+| 134 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/player/video_model/v1/` | 短剧视频模型 v1 | - Linmord/fanqie-go video.go（PLAYER_HOST） |
+| 135 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/player/multi_video_model/player/v1` | 短剧多视频模型（新） | - Linmord/fanqie-go video.go |
+| 136 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/ugc/comment/emoticon/v` | 评论表情 | - Linmord/fanqie-go dramaextra.go:81 |
+| 137 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/commentapi/comment/add/v1/` | 发评论（需登录 Cookie） | - Linmord/fanqie-go appapi.go:1106 |
+| 138 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/commentapi/comment/del/v1/` | 删评论（需登录 Cookie） | - Linmord/fanqie-go dramaextra.go:265 |
+| 139 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/commentapi/reply/add/v1/` | 发回复（需登录 Cookie） | - Linmord/fanqie-go appapi.go:1131 |
+| 140 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/commentapi/comment/list/{item_id}/v1/` | 段评/弹幕评论列表（comment_source/group_type） | - Linmord/fanqie-go appapi.go:1051 |
+| 141 | GET | `fanqienovel.com` | `/api/bookshelf/multidetail` | 书架批量详情（web） | - Linmord/fanqie-go webapi |
+| 142 | POST | `fanqienovel.com` | `/api/reader/book/progress` | 阅读进度（web） | - Linmord/fanqie-go webapi |
+| 143 | POST | `fanqienovel.com` | `/api/reader/book/update_progress` | 更新进度（web） | - Linmord/fanqie-go webapi |
