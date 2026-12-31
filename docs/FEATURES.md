@@ -1,4 +1,4 @@
-# 功能目录（83 个实测通过端点 · 每项 ~50 字说明）
+# 功能目录（85 个实测通过端点 · 每项 ~50 字说明）
 
 > 数据来自 `docs/API.md` 的「功能一览」与 `scripts/endpoints/` 脚本（✅ 状态）。
 > 每行格式：`编号 | 方法 路径 | 说明`。
@@ -135,6 +135,8 @@
 | 128 | GET `/reading/ugc/rank_book/get/v1/` | 书友热读榜：按话题 group_id 返回 book_rank_list 与推荐书单。 |
 | 129 | POST `/reading/ugc/search/v1/` | 社区（UGC）搜索：按关键词返回帖子 data_list 与高亮片段。 |
 | 130 | GET `/reading/ugc/topic/desc/v1/` | 话题简介：按 topic_id 返回话题标题、简介、评论数与帖子数。 |
+| 132 | POST `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 短剧合集字段包：按 series_id 取 album_series_ids、季数等（req_ids 须数字数组）。 |
+| 133 | POST `/novel/articleapi/post_data/multi_get/v1/` | 帖子批量详情：group_ids + group_type=3 返回帖子 mix_data。 |
 
 ## 消息 / 通知（3）
 

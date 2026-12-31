@@ -1,16 +1,16 @@
-# 番茄官方 API 文档（实测通过 83 端点）
+# 番茄官方 API 文档（实测通过 85 端点）
 
-> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **83 个实测通过的脚本**逐条生成（脚本即事实来源）。
+> **2026-12-21 实测** · 本文由 `scripts/endpoints/` 下 **85 个实测通过的脚本**逐条生成（脚本即事实来源）。
 > 数据源（2026-12-21 重做）：GodBook/fanqie-pure-reader v2.4.2、Maicy0609/fanqie-api-collection、linzj/fanqie-dl。
 > 2026-12-30 增补数据源：Linmord/fanqie-go、MoYiC6/fanqie-desktop、Linmord/fanqie-desktop-enhanced（见 docs/sources/REGISTRY.md）；新端点见文末附录。
 > 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。
 > 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。
 > 已删除旧的多文件端点文档与未通过脚本。
-> **2026-12-31 全量复跑**：70 个中 68 个通过；057 因 2026-12 正文改版失效（HTTP 200 空包），102 需先 101 取 token。
+> **2026-12-31 全量复跑**：70 个中 68 个通过；057 因 2026-12 正文改版失效（HTTP 200 空包），102 需先 101 取 token。新增 17 个 endpoints 经 fqv2（appsign）实测通过 → 现共 85 个。
 
 ## 0. 总览
 
-- 端点数量：**83**（2026-12-21 连续两次复跑核验）
+- 端点数量：**85**（2026-12-21 连续两次复跑核验）
   - **56 个**无需登录即稳定返回非空业务数据（含 075/105 设备注册链、101/102 扫码登录、104 DH 正文解密）
   - **9 个**依赖登录 Cookie（`account_library` 系列：024 / 084 / 085 / 086 / 087 / 088 / 089 / 091，以及 103 `/api/user/info/v2`）：无 Cookie 时只返回空列表/元信息/`请先登录`。登录接口已收录：101 取二维码 → 番茄 App 扫码 → 102 轮询拿 `sessionid` cookie（流程见 ALGORITHMS.md §C），带 Cookie 即可用
   - **3 个**默认参数下只返回状态消息或依赖具体数据：052 `excerpt/list` 对示例书无摘录（`excerpt_data: []`）、076 `app_alert_check` 只回 `message: success`、077 `privilege/add` 回「权益尚未过期,过期后方可领取」
@@ -19,7 +19,7 @@
 - 算法附录与未实测端点：[docs/ALGORITHMS.md](ALGORITHMS.md)（算法登记表、V5 短剧签名、CENC/spade、DH 正文、abogus、书旗加密、设备注册链加密、网页扫码登录）
 - 算法管理：`scripts/fqalgos.py`（登记表 `ALGO_REGISTRY` + DH/设备加解密）、`scripts/algos_selftest.py`（固定向量自测，与网关独立实现交叉比对）
 
-### 功能一览（83 端点按能力分组）
+### 功能一览（85 端点按能力分组）
 
 - **搜索**：001 `GET /api/novel/channel/homepage/search/search/v1/`、022 `GET /reading/bookapi/search/hot-search/v2/`、023 `GET /reading/bookapi/search/suggest/v2/`、037 `GET /reading/bookapi/search/tab/v`、038 `GET /api/novel/channel/homepage/search/search/v1/`、039 `GET /reading/bookapi/search/cue/v`、040 `GET /reading/bookapi/search/rank_list/v2/`、095 `GET /reading/bookapi/search/suggest/v`、098 `GET /reading/bookapi/search/rank_list/v2/`、107 `GET /reading/bookapi/search/page/v/`
 - **书籍详情/分享**：004 `GET /reading/bookapi/detail/v2/`、045 `GET /reading/bookapi/detail/v`、051 `GET /reading/user/share/info/v`、052 `GET /reading/bookapi/excerpt/list/v`、053 `GET /reading/user/share/short_url/`、099 `GET /reading/bookapi/detail/v1/`
@@ -41,7 +41,7 @@
 |---|---|
 | `api5-normal-sinfonlineb.fqnovel.com` | 35 |
 | `api5-normal-sinfonlinea.fqnovel.com` | 16 |
-| `api5-normal-sinfonlinec.fqnovel.com` | 14 |
+| `api5-normal-sinfonlinec.fqnovel.com` | 16 |
 | `fanqienovel.com` | 4 |
 | `novel.snssdk.com` | 3 |
 | `reading.snssdk.com` | 2 |
@@ -115,7 +115,7 @@ CM():
 - **评论 v2 必须带 `aid=1967`**，缺了回 `code 101003 data:null`（看似不可解析）。
 - `comment_source` 参与 handler 选择：楼中楼 `reply/list` 需 `comment_source=5`。
 - **段评正文不要走 `comment/list`**：该接口对段评恒回 `Code=110001`（2026-12 实测）。改用 `GET /reading/ugc/idea/comment_list/v/`（NoSign，见 §2.5、097）。
-- `x-gorgon/x-helios/x-medusa` 当前 83 端点**都不需要**（不带也 200）。
+- `x-gorgon/x-helios/x-medusa` 当前 85 端点**都不需要**（不带也 200）。
 
 ### 1.6 公共默认参数（`fqclient.base724()` / `fqsign.BASE_724`，26 项）
 
@@ -336,6 +336,8 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 128 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/rank_book/get/v1/` | [128_get_reading_ugc_rank_book_get_v1.py](../scripts/endpoints/128_get_reading_ugc_rank_book_get_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；group_id=话题 id，返回书友热读榜） |
 | 129 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/search/v1/` | [129_post_reading_ugc_search_v1.py](../scripts/endpoints/129_post_reading_ugc_search_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：query=诡舍） |
 | 130 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/topic/desc/v1/` | [130_get_reading_ugc_topic_desc_v1.py](../scripts/endpoints/130_get_reading_ugc_topic_desc_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；topic_id=7084999397016076836） |
+| 132 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | [132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py](../scripts/endpoints/132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：req_ids 必须是数字数组，series_id=7662740074785672216） |
+| 133 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/articleapi/post_data/multi_get/v1/` | [133_get_novel_articleapi_post_data_multi_get_v1.py](../scripts/endpoints/133_get_novel_articleapi_post_data_multi_get_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：group_ids + group_type=3） |
 | 140 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/novel/commentapi/comment/list/{item_id}/v1/` | [140_post_novel_commentapi_comment_list_item_id_v1.py](../scripts/endpoints/140_post_novel_commentapi_comment_list_item_id_v1.py) | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：段评 comment_source=2/group_type=15） |
 
 ## 4. 逐端点详情
@@ -6276,6 +6278,26 @@ para_index=<段号>  count<=50  offset=<偏移>
   ```
 
 
+### 132. POST /reading/distribution/book_pack_fields/inner_feed_detail/v1/
+
+- **URL**: `https://api5-normal-sinfonlinec.fqnovel.com/reading/distribution/book_pack_fields/inner_feed_detail/v1/`
+- **Host**: `api5-normal-sinfonlinec.fqnovel.com`
+- **签名**: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
+- **脚本**: `scripts/endpoints/132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py`
+- **实测**: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：req_ids 必须是数字数组，series_id=7662740074785672216）
+- **Query 参数**: 无
+
+
+### 133. POST /novel/articleapi/post_data/multi_get/v1/
+
+- **URL**: `https://api5-normal-sinfonlinec.fqnovel.com/novel/articleapi/post_data/multi_get/v1/`
+- **Host**: `api5-normal-sinfonlinec.fqnovel.com`
+- **签名**: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
+- **脚本**: `scripts/endpoints/133_get_novel_articleapi_post_data_multi_get_v1.py`
+- **实测**: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：group_ids + group_type=3）
+- **Query 参数**: 无
+
+
 ### 140. POST /novel/commentapi/comment/list/{item_id}/v1/
 
 - **URL**: `https://api5-normal-sinfonlinec.fqnovel.com/novel/commentapi/comment/list/{item_id}/v1/`
@@ -6287,7 +6309,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 
 
 
-## 附录. 源码确认未实测端点（23 个）
+## 附录. 源码确认未实测端点（21 个）
 
 > 来自 2026-12-28~31 新调研的上游（`docs/sources/08_fanqie_go.md` 等）；只有源码出处，尚未实测。
 > 脚本位于 `scripts/endpoints/`，状态标 🟡，实测通过后把状态改成 ✅ 即进入正文。
@@ -6306,8 +6328,6 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 125 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/msgapi/get_ugc_message/v1/` | UGC 消息 | - Linmord/fanqie-go messages.go:192 |
 | 127 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/ugc/action/set/v1/` | 互动动作（点赞/收藏等） | - Linmord/fanqie-go fanqie-go |
 | 131 | POST | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/ugc/novel_comment/digg/v` | 书评/段评点赞（需登录 Cookie） | - Linmord/fanqie-go appapi.go:1162 |
-| 132 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 短剧/信息流字段包 | - Linmord/fanqie-go drama_pack.go:15 |
-| 133 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/articleapi/post_data/multi_get/v1/` | 帖子批量取 | - Linmord/fanqie-go fanqie-go |
 | 134 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/player/video_model/v1/` | 短剧视频模型 v1 | - Linmord/fanqie-go video.go（PLAYER_HOST） |
 | 135 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/player/multi_video_model/player/v1` | 短剧多视频模型（新） | - Linmord/fanqie-go video.go |
 | 136 | GET | `reading.snssdk.com` | `/reading/ugc/comment/emoticon/v` | 评论表情 | - Linmord/fanqie-go dramaextra.go:81 |

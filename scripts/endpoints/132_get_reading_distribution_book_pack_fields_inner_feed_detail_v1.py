@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：req_ids 必须是数字数组，series_id=7662740074785672216）
 
-端点: GET /reading/distribution/book_pack_fields/inner_feed_detail/v1/
-方法: GET
-Host: https://api5-normal-sinfonlineb.fqnovel.com
+端点: POST /reading/distribution/book_pack_fields/inner_feed_detail/v1/
+方法: POST
+Host: api5-normal-sinfonlinec.fqnovel.com
 Path: /reading/distribution/book_pack_fields/inner_feed_detail/v1/
 签名: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
 来源:
@@ -23,10 +23,11 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fqclient  # noqa: E402
+import fqv2  # noqa: E402
 
-HOST = 'https://api5-normal-sinfonlineb.fqnovel.com'
+HOST = 'https://api5-normal-sinfonlinec.fqnovel.com'
 PATH = '/reading/distribution/book_pack_fields/inner_feed_detail/v1/'
-METHOD = 'GET'
+METHOD = 'POST'
 DEFAULT_PARAMS = {}
 DEFAULT_BODY = None
 
@@ -43,8 +44,17 @@ def build_params(overrides=None):
     return p
 
 def fetch(params=None, body=None, verbose=True):
-    p = build_params(params)
-    return fqclient.request(HOST + build_path(p), params=p, body=body, method=METHOD, verbose=verbose)
+    import json as _json
+    if body is None:
+        body = _json.dumps({"book_pack_channel": "inner_feed_detail",
+                            "req_ids": [7662740074785672216],
+                            "req_fields": ["album_series_ids", "is_multi_season", "album_id",
+                                           "album_serial_count", "series_in_album_order"]},
+                           separators=(",", ":"))
+    if isinstance(body, str):
+        body = body.encode()
+    return fqv2.v2_request("https://api5-normal-sinfonlinec.fqnovel.com",
+                           "/reading/distribution/book_pack_fields/inner_feed_detail/v1/", None, body)
 
 def main(argv):
     ap = argparse.ArgumentParser()

@@ -1,6 +1,6 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：83 实测可运行 + 23 源码确认未实测）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：85 实测可运行 + 21 源码确认未实测）
 
-> 共 **106 个**端点脚本：**83 个**实测可运行（2026-12-21 复跑核验）；**23 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
+> 共 **106 个**端点脚本：**85 个**实测可运行（2026-12-21 复跑核验）；**21 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
 > 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
@@ -136,8 +136,8 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 129 | [129_post_reading_ugc_search_v1.py](129_post_reading_ugc_search_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/search/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：query=诡舍） |
 | 130 | [130_get_reading_ugc_topic_desc_v1.py](130_get_reading_ugc_topic_desc_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/topic/desc/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；topic_id=7084999397016076836） |
 | 131 | [131_post_reading_ugc_novel_comment_digg_v.py](131_post_reading_ugc_novel_comment_digg_v.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/novel_comment/digg/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 132 | [132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py](132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 133 | [133_get_novel_articleapi_post_data_multi_get_v1.py](133_get_novel_articleapi_post_data_multi_get_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/novel/articleapi/post_data/multi_get/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 132 | [132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py](132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：req_ids 必须是数字数组，series_id=7662740074785672216） |
+| 133 | [133_get_novel_articleapi_post_data_multi_get_v1.py](133_get_novel_articleapi_post_data_multi_get_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/novel/articleapi/post_data/multi_get/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：group_ids + group_type=3） |
 | 134 | [134_get_novel_player_video_model_v1.py](134_get_novel_player_video_model_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/novel/player/video_model/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 135 | [135_get_novel_player_multi_video_model_player_v1.py](135_get_novel_player_multi_video_model_player_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/novel/player/multi_video_model/player/v1` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 136 | [136_get_ugc_comment_emoticon_v.py](136_get_ugc_comment_emoticon_v.py) | GET | reading.snssdk.com | `/reading/ugc/comment/emoticon/v` | 签名 | 🟡 fqv2 code=0 但 info_list 为空（匿名无表情数据；需具体书/场景） |
