@@ -6,6 +6,7 @@
 > 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。
 > 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。
 > 已删除旧的多文件端点文档与未通过脚本。
+> **2026-12-31 全量复跑**：70 个中 68 个通过；057 因 2026-12 正文改版失效（HTTP 200 空包），102 需先 101 取 token。
 
 ## 0. 总览
 
@@ -286,7 +287,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 051 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/user/share/info/v` | [051_get_fqnovel_reading_user_share_info_v.py](../scripts/endpoints/051_get_fqnovel_reading_user_share_info_v.py) | ✅ 实测通过 code=0，3606B（2026-12-19 实跑） |
 | 052 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/bookapi/excerpt/list/v` | [052_get_fqnovel_reading_bookapi_excerpt_list_v.py](../scripts/endpoints/052_get_fqnovel_reading_bookapi_excerpt_list_v.py) | ✅ 实测通过 code=0，117B（2026-12-19 实跑） |
 | 053 | GET | `api5-normal-sinfonlineb.fqnovel.com` | `/reading/user/share/short_url/` | [053_get_fqnovel_reading_user_share_short_url.py](../scripts/endpoints/053_get_fqnovel_reading_user_share_short_url.py) | ✅ 实测通过 code=0（2026-12-20 修参数：target 改为有效分享页 URL + share_info_device_params） |
-| 057 | POST | `novelfm-hl.snssdk.com` | `/novelfm/playerapi/full/mget/v1/` | [057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py](../scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py) | ✅ 实测通过 code=0，14196B（2026-12-19 实跑） |
+| 057 | POST | `novelfm-hl.snssdk.com` | `/novelfm/playerapi/full/mget/v1/` | [057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py](../scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py) | ✅ 实测通过（2026-12-19）；⚠️ 2026-12-31 复跑：上游 2026-12 改版后 HTTP 200 空包（旧 CM mget 已被 appsign + reader/full/v 取代，见 ALGORITHMS §D） |
 | 061 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/commentapi/idea/list/{item_id}/v1/` | [061_post_fqnovel_novel_commentapi_idea_list_item_id_v1.py](../scripts/endpoints/061_post_fqnovel_novel_commentapi_idea_list_item_id_v1.py) | ✅ 实测通过 code=0，12749B（2026-12-19 实跑） |
 | 062 | POST | `api5-normal-sinfonlineb.fqnovel.com` | `/novel/commentapi/reply/list/{comment_id}/v1/` | [062_post_fqnovel_novel_commentapi_reply_list_comment_id_v1.py](../scripts/endpoints/062_post_fqnovel_novel_commentapi_reply_list_comment_id_v1.py) | ✅ 实测通过 code=0（2026-12-20 修参数：comment_id 改真实 id + body.comment_source=5） |
 | 064 | GET | `api3-normal-sinfonlineb.fqnovel.com` | `/reading/ugc/novel_comment/book/v/` | [064_get_fqnovel_reading_ugc_novel_comment_book_v.py](../scripts/endpoints/064_get_fqnovel_reading_ugc_novel_comment_book_v.py) | ✅ 实测通过 code=0，224971B（2026-12-19 实跑） |
@@ -317,7 +318,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 | 099 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/bookapi/detail/v1/` | [099_reading_bookapi_detail_v1.py](../scripts/endpoints/099_reading_bookapi_detail_v1.py) | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的详情 v1） |
 | 100 | GET | `api5-normal-sinfonlinec.fqnovel.com` | `/reading/bookapi/directory/all_items/v1/` | [100_reading_bookapi_directory_all_items_v1.py](../scripts/endpoints/100_reading_bookapi_directory_all_items_v1.py) | ✅ 实测通过（linzj 数据源：api5-normal-sinfonlinec 的目录 v1） |
 | 101 | GET | `fanqienovel.com` | `/passport/web/get_qrcode/` | [101_get_fanqienovel_passport_web_get_qrcode.py](../scripts/endpoints/101_get_fanqienovel_passport_web_get_qrcode.py) | ✅ 实测通过：返回 data.token + qrcode(base64 PNG) + expire_time（2026-12-21） |
-| 102 | GET | `fanqienovel.com` | `/passport/web/check_qrconnect/` | [102_get_fanqienovel_passport_web_check_qrconnect.py](../scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py) | ✅ 实测通过：返回 data.status（new / scanned / expired / success） |
+| 102 | GET | `fanqienovel.com` | `/passport/web/check_qrconnect/` | [102_get_fanqienovel_passport_web_check_qrconnect.py](../scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py) | ✅ 实测通过（2026-12-21）；需先跑 101 取 token（无 token 时返回 missing token） |
 | 103 | GET | `fanqienovel.com` | `/api/user/info/v2` | [103_get_fanqienovel_api_user_info_v2.py](../scripts/endpoints/103_get_fanqienovel_api_user_info_v2.py) | ✅ 实测通过（未登录返回 code=-1 "请先登录"，带登录 Cookie 返回 data.id/name/avatar） |
 | 104 | GET | `novel.snssdk.com` | `/api/novel/book/reader/content/v1` | [104_get_novel_snssdk_api_novel_book_reader_content_v1.py](../scripts/endpoints/104_get_novel_snssdk_api_novel_book_reader_content_v1.py) | ✅ 实测通过：返回章节正文 HTML（DH 解密后明文，约 8KB） |
 | 105 | POST | `reading.snssdk.com` | `/reading/crypt/registerkey` | [105_post_reading_snssdk_reading_crypt_registerkey.py](../scripts/endpoints/105_post_reading_snssdk_reading_crypt_registerkey.py) | ✅ 实测通过：返回 data.key，解密得 secret_key（32 hex）——设备注册链第 2 步 |
@@ -3839,7 +3840,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **Host**: `novelfm-hl.snssdk.com`
 - **签名**: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）
 - **脚本**: `scripts/endpoints/057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py`
-- **实测**: ✅ 实测通过 code=0，14196B（2026-12-19 实跑）
+- **实测**: ✅ 实测通过（2026-12-19）；⚠️ 2026-12-31 复跑：上游 2026-12 改版后 HTTP 200 空包（旧 CM mget 已被 appsign + reader/full/v 取代，见 ALGORITHMS §D）
 - **Query 参数**（实测默认值；`--set k=v` 可覆盖）：
 
   ```text
@@ -6040,7 +6041,7 @@ para_index=<段号>  count<=50  offset=<偏移>
 - **Host**: `fanqienovel.com`
 - **签名**: 免签名（Web passport；与 101 共用 /tmp/fanqie_cookies.txt）
 - **脚本**: `scripts/endpoints/102_get_fanqienovel_passport_web_check_qrconnect.py`
-- **实测**: ✅ 实测通过：返回 data.status（new / scanned / expired / success）
+- **实测**: ✅ 实测通过（2026-12-21）；需先跑 101 取 token（无 token 时返回 missing token）
 - **Query 参数**: 无
 
 

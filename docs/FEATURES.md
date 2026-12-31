@@ -2,6 +2,7 @@
 
 > 数据来自 `docs/API.md` 的「功能一览」与 `scripts/endpoints/` 脚本（✅ 状态）。
 > 每行格式：`编号 | 方法 路径 | 说明`。
+> **2026-12-31 全量复跑：70 个中 68 个通过**（057 因 2026-12 正文改版失效；102 需先 101 取 token）。
 
 ## 搜索（10）
 
@@ -43,7 +44,7 @@
 
 | # | 端点 | 说明 |
 |---|---|---|
-| 057 | POST `/novelfm/playerapi/full/mget/v1/` | 旧版正文批量 mget：CM 握手 + AES 解密多章正文，2026-12 改版后上游只回空包。 |
+| 057 | POST `/novelfm/playerapi/full/mget/v1/` | 旧版正文批量 mget：CM 握手 + AES 解密多章正文；⚠️ 2026-12 上游改版后只回 HTTP 200 空包（已失效）。 |
 | 065 | GET `/reading/reader/item_summary/mget/v` | 章节摘要批量接口，一次取多章的摘要文本，用于目录页预览。 |
 | 104 | GET `/api/novel/book/reader/content/v1` | DH 解密单章正文接口，返回章节正文 HTML 明文（约 8KB）。 |
 
@@ -130,5 +131,5 @@
 | # | 端点 | 说明 |
 |---|---|---|
 | 101 | GET `/passport/web/get_qrcode/` | 网页扫码登录第一步：取二维码 token 与二维码图片。 |
-| 102 | GET `/passport/web/check_qrconnect/` | 扫码登录轮询接口：返回状态，成功后拿到 sessionid Cookie。 |
+| 102 | GET `/passport/web/check_qrconnect/` | 扫码登录轮询接口：需先跑 101 取 token，返回状态，成功后拿到 sessionid Cookie。 |
 | 103 | GET `/api/user/info/v2` | 查询当前登录账号信息（id、昵称、头像、是否 VIP）。 |

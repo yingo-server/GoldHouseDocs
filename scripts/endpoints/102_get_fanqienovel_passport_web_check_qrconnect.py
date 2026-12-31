@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: ✅ 实测通过：返回 data.status（new / scanned / expired / success）
+状态: ✅ 实测通过（2026-12-21）；需先跑 101 取 token（无 token 时返回 missing token）
 
 GET https://fanqienovel.com/passport/web/check_qrconnect/
 

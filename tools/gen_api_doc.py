@@ -89,6 +89,7 @@ w("> 2026-12-30 增补数据源：Linmord/fanqie-go、MoYiC6/fanqie-desktop、Li
 w("> 只收录**番茄官方** App/Web 端点；每个脚本都可以直接运行：`python3 scripts/endpoints/NNN_*.py`。")
 w("> 登录：`101` 扫码取二维码 → 番茄 App 扫码 → `102` 轮询 `check_qrconnect` 拿 `sessionid` Cookie → `103` 查当前账号；Cookie 存在 `/tmp/fanqie_cookies.txt`。")
 w("> 已删除旧的多文件端点文档与未通过脚本。")
+w("> **2026-12-31 全量复跑**：70 个中 68 个通过；057 因 2026-12 正文改版失效（HTTP 200 空包），102 需先 101 取 token。")
 w("")
 w("## 0. 总览")
 w("")
