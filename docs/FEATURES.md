@@ -1,4 +1,4 @@
-# 功能目录（70 个实测通过端点 · 每项 ~50 字说明）
+# 功能目录（74 个实测通过端点 · 每项 ~50 字说明）
 
 > 数据来自 `docs/API.md` 的「功能一览」与 `scripts/endpoints/` 脚本（✅ 状态）。
 > 每行格式：`编号 | 方法 路径 | 说明`。
@@ -45,6 +45,7 @@
 | # | 端点 | 说明 |
 |---|---|---|
 | 057 | POST `/novelfm/playerapi/full/mget/v1/` | 旧版正文批量 mget：CM 握手 + AES 解密多章正文；⚠️ 2026-12 上游改版后只回 HTTP 200 空包（已失效）。 |
+| 106 | GET `/reading/reader/full/v` | 2026-12 新版正文：appsign 签名 + 新画像设备（7.3.9.32），AES secret_key 解密后 gzip 还原 HTML。 |
 | 065 | GET `/reading/reader/item_summary/mget/v` | 章节摘要批量接口，一次取多章的摘要文本，用于目录页预览。 |
 | 104 | GET `/api/novel/book/reader/content/v1` | DH 解密单章正文接口，返回章节正文 HTML 明文（约 8KB）。 |
 
@@ -61,6 +62,7 @@
 | 066 | GET `/reading/ugc/novel_comment/topic/v1/` | 书评话题接口，返回书籍相关话题列表。 |
 | 067 | GET `/reading/ugc/topic/content/v1/` | 话题内容接口，返回指定话题下的内容与互动信息。 |
 | 097 | GET `/reading/ugc/idea/comment_list/v/` | 段评正文列表（2.4.2 新端点）：按段落号返回该段全部评论正文。 |
+| 140 | POST `/novel/commentapi/comment/list/{item_id}/v1/` | 段评列表（comment_source=2/group_type=15），JSON body 带 book_id 与 para_index。 |
 
 ## 书城 / 分类 / 推荐（10）
 
@@ -76,6 +78,7 @@
 | 048 | GET `/reading/reader/book/recommend_data_plan/v` | 推荐数据计划接口，返回书籍推荐 cell 与相关作品数据。 |
 | 096 | GET `/reading/ugc/feed/cell_data/v` | UGC 信息流 cell 数据，返回社区流式内容。 |
 | 108 | GET `/reading/bookapi/bookmall/tab/v1/` | 书城 tab v1 接口，返回 tab 的 cell 数据（2026-12-31 两次实测通过）。 |
+| 109 | GET `/reading/bookapi/ranklist/random/v1/` | 随机榜单换一批：按 rank_name（如 popular）+limit 返回随机书目，需 appsign 签名。 |
 
 ## 有声 / 视频（8）
 
@@ -125,6 +128,7 @@
 | # | 端点 | 说明 |
 |---|---|---|
 | 094 | GET `/reading/ugc/postdata/detail/v` | 帖子详情接口，返回帖子正文、作者、互动数与关联书卡。 |
+| 116 | GET `/reading/ugc/forum/square/v1/` | 圈子发现页（全部圈子）：返回 tab_info 分类与圈子列表。 |
 
 ## 登录（网页扫码）/ Cookie（3）
 

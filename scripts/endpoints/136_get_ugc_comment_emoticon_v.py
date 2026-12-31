@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 code=0 但 info_list 为空（匿名无表情数据；需具体书/场景）
 
 端点: GET /ugc/comment/emoticon/v
 方法: GET
-Host: https://api5-normal-sinfonlineb.fqnovel.com
-Path: /ugc/comment/emoticon/v
+Host: reading.snssdk.com
+Path: /reading/ugc/comment/emoticon/v
 签名: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
 来源:
   - Linmord/fanqie-go dramaextra.go:81
@@ -23,9 +23,10 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fqclient  # noqa: E402
+import fqv2  # noqa: E402
 
-HOST = 'https://api5-normal-sinfonlineb.fqnovel.com'
-PATH = '/ugc/comment/emoticon/v'
+HOST = 'https://reading.snssdk.com'
+PATH = '/reading/ugc/comment/emoticon/v'
 METHOD = 'GET'
 DEFAULT_PARAMS = {}
 DEFAULT_BODY = None
@@ -44,7 +45,8 @@ def build_params(overrides=None):
 
 def fetch(params=None, body=None, verbose=True):
     p = build_params(params)
-    return fqclient.request(HOST + build_path(p), params=p, body=body, method=METHOD, verbose=verbose)
+    extra = [("book_id", p.get("book_id") or "7143038691944959011")]
+    return fqv2.v2_request("https://reading.snssdk.com", "/reading/ugc/comment/emoticon/v", extra)
 
 def main(argv):
     ap = argparse.ArgumentParser()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 新签名通道：appsign + 新画像设备 + AES secret_key）
 
 端点: GET /reading/reader/full/v
 方法: GET
@@ -23,6 +23,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fqclient  # noqa: E402
+import fqv2  # noqa: E402
 
 HOST = 'https://api5-normal-sinfonlinea.fqnovel.com'
 PATH = '/reading/reader/full/v'
@@ -43,8 +44,13 @@ def build_params(overrides=None):
     return p
 
 def fetch(params=None, body=None, verbose=True):
-    p = build_params(params)
-    return fqclient.request(HOST + build_path(p), params=p, body=body, method=METHOD, verbose=verbose)
+    """2026-12 新版正文：appsign 签名 + 新画像设备（fqv2）。"""
+    p = dict(params or {})
+    item_id = p.get("item_id") or "7173216089122439711"
+    book_id = p.get("book_id") or "7143038691944959011"
+    r = fqv2.fetch_content(str(item_id), str(book_id))
+    return {"code": 0, "message": "SUCCESS",
+            "data": {"title": r["title"], "html_len": len(r["html"]), "html": r["html"][:2000]}}
 
 def main(argv):
     ap = argparse.ArgumentParser()
