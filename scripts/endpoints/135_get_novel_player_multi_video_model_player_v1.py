@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 HTTP 200 空 body（需有效 video_id；v5 路径见 fanqie-go video_v5.go）
 
 端点: GET /novel/player/multi_video_model/player/v1
 方法: GET

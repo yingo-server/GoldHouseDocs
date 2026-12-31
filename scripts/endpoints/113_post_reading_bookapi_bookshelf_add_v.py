@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 100103 参数错误（书架写操作需登录 Cookie + 完整 body）
 
 端点: POST /reading/bookapi/bookshelf/add/v
 方法: POST

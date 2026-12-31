@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 fqv2 code=0 但 info_list 为空（匿名无表情数据；需具体书/场景）
+状态: 🟡 fqv2 code=0 但 info_list 为空（匿名无表情数据）
 
 端点: GET /ugc/comment/emoticon/v
 方法: GET

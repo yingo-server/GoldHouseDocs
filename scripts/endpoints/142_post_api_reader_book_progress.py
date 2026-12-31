@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 网页通道返回非 JSON（需 Web UA + 登录 Cookie）
 
 端点: POST /api/reader/book/progress
 方法: POST

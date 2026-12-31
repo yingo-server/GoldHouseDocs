@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 101030 请登录后重新发表（需登录 Cookie）
 
 端点: POST /reading/ugc/novel_comment/digg/v
 方法: POST

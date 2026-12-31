@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 101003（写操作需登录 Cookie + 正确 body）
 
 端点: POST /reading/ugc/action/set/v1/
 方法: POST

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 匿名 data=null（需登录 Cookie）
 
 端点: GET /reading/bookapi/bookshelf/video/info/v1/
 方法: GET

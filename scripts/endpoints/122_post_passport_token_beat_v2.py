@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 401 session_expired（需登录 Cookie）
 
 端点: POST /passport/token/beat/v2/
 方法: POST

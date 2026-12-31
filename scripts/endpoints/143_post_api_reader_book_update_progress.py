@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 code=-1 请先登录（网页通道需登录 Cookie）
 
 端点: POST /api/reader/book/update_progress
 方法: POST

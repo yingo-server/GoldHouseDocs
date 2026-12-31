@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 101003（IM 接口需登录 Cookie）
 
 端点: GET /reading/ugc/im/conversation_info/get/v1/
 方法: GET

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 写操作，需登录 Cookie（未测）
 
 端点: POST /novel/commentapi/comment/add/v1/
 方法: POST

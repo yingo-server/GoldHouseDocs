@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 fqv2 返回 100105 用户未登录（需登录 Cookie）
 
 端点: GET /reading/msgapi/get_ugc_message/v1/
 方法: GET

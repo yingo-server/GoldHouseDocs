@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: 🟡 旧签名通道 HTTP 200 空 body（需有效 video_id；appsign 同样空）
 
 端点: GET /novel/player/video_model/v1/
 方法: GET
