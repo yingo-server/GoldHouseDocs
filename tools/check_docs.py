@@ -86,6 +86,7 @@ def main() -> int:
         "docs/sources/README.md",
         "docs/sources/REGISTRY.md",
         "scripts/endpoints/README.md",
+        "docs/FEATURES.md",
         "docs/sources/08_fanqie_go.md",
         "docs/sources/09_fanqie_desktop.md",
         "docs/sources/10_fanqie_desktop_enhanced.md",

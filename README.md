@@ -41,6 +41,8 @@
 | 登录（网页扫码） | 3 | `/passport/web/get_qrcode/`、`/passport/web/check_qrconnect/`、`/api/user/info/v2` |
 | 社区 / 帖子 | 1 | `ugc/postdata/detail/v` |
 
+**功能目录**：[`docs/FEATURES.md`](docs/FEATURES.md) —— 70 个实测端点逐条列出，每项约 50 字说明。
+
 ## 数据源
 
 **数据源名单**：[`docs/sources/REGISTRY.md`](docs/sources/REGISTRY.md) —— GitHub 近三天（2026-12-28 ~ 12-31）
