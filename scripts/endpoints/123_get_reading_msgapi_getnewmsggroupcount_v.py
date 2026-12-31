@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；未登录时计数全 0）
 
 端点: GET /reading/msgapi/getnewmsggroupcount/v
 方法: GET
-Host: https://api5-normal-sinfonlinec.fqnovel.com
+Host: api5-normal-sinfonlinec.fqnovel.com
 Path: /reading/msgapi/getnewmsggroupcount/v
 签名: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
 来源:
@@ -23,6 +23,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fqclient  # noqa: E402
+import fqv2  # noqa: E402
 
 HOST = 'https://api5-normal-sinfonlinec.fqnovel.com'
 PATH = '/reading/msgapi/getnewmsggroupcount/v'
@@ -43,8 +44,8 @@ def build_params(overrides=None):
     return p
 
 def fetch(params=None, body=None, verbose=True):
-    p = build_params(params)
-    return fqclient.request(HOST + build_path(p), params=p, body=body, method=METHOD, verbose=verbose)
+    return fqv2.v2_request("https://api5-normal-sinfonlinec.fqnovel.com",
+                           "/reading/msgapi/getnewmsggroupcount/v", None)
 
 def main(argv):
     ap = argparse.ArgumentParser()

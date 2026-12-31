@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-状态: 🟡 源码确认（fanqie-go），未实测
+状态: ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：tab_type=1 cell_id=1 推荐）
 
 端点: POST /reading/ugc/forum/square_cell/v1/
 方法: POST
-Host: https://api5-normal-sinfonlinec.fqnovel.com
+Host: api5-normal-sinfonlinec.fqnovel.com
 Path: /reading/ugc/forum/square_cell/v1/
 签名: 需要 —— fqclient.request 自动签名（x-argus / x-ladon / x-ss-stub）；2026-12 起部分接口要求 appsign（x-gorgon/x-helios/x-medusa，见 ALGORITHMS.md）
 来源:
@@ -23,6 +23,7 @@ import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fqclient  # noqa: E402
+import fqv2  # noqa: E402
 
 HOST = 'https://api5-normal-sinfonlinec.fqnovel.com'
 PATH = '/reading/ugc/forum/square_cell/v1/'
@@ -43,8 +44,14 @@ def build_params(overrides=None):
     return p
 
 def fetch(params=None, body=None, verbose=True):
-    p = build_params(params)
-    return fqclient.request(HOST + build_path(p), params=p, body=body, method=METHOD, verbose=verbose)
+    import json as _json
+    if body is None:
+        body = _json.dumps({"tab_type": 1, "cell_name": {"cell_id": 1, "name": "推荐"},
+                            "offset": 0, "limit": 20}, separators=(",", ":"))
+    if isinstance(body, str):
+        body = body.encode()
+    return fqv2.v2_request("https://api5-normal-sinfonlinec.fqnovel.com",
+                           "/reading/ugc/forum/square_cell/v1/", None, body)
 
 def main(argv):
     ap = argparse.ArgumentParser()

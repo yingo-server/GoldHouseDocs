@@ -1,4 +1,4 @@
-# 功能目录（74 个实测通过端点 · 每项 ~50 字说明）
+# 功能目录（83 个实测通过端点 · 每项 ~50 字说明）
 
 > 数据来自 `docs/API.md` 的「功能一览」与 `scripts/endpoints/` 脚本（✅ 状态）。
 > 每行格式：`编号 | 方法 路径 | 说明`。
@@ -129,6 +129,20 @@
 |---|---|---|
 | 094 | GET `/reading/ugc/postdata/detail/v` | 帖子详情接口，返回帖子正文、作者、互动数与关联书卡。 |
 | 116 | GET `/reading/ugc/forum/square/v1/` | 圈子发现页（全部圈子）：返回 tab_info 分类与圈子列表。 |
+| 117 | POST `/reading/ugc/forum/square_cell/v1/` | 圈子广场分类 cell 的更多圈子列表（JSON body：tab_type + cell_id）。 |
+| 118 | GET `/reading/ugc/forum/detail/v1/` | 圈子详情：按 forum_id 返回圈子标题、封面、人数与话题信息。 |
+| 119 | POST `/reading/ugc/forum/get_mixed/v1/` | 圈子混合内容流（推荐/最热/最新 + 翻页偏移对象，JSON body）。 |
+| 128 | GET `/reading/ugc/rank_book/get/v1/` | 书友热读榜：按话题 group_id 返回 book_rank_list 与推荐书单。 |
+| 129 | POST `/reading/ugc/search/v1/` | 社区（UGC）搜索：按关键词返回帖子 data_list 与高亮片段。 |
+| 130 | GET `/reading/ugc/topic/desc/v1/` | 话题简介：按 topic_id 返回话题标题、简介、评论数与帖子数。 |
+
+## 消息 / 通知（3）
+
+| # | 端点 | 说明 |
+|---|---|---|
+| 123 | GET `/reading/msgapi/getnewmsggroupcount/v` | 未读消息分组计数：返回评论/点赞/@我等计数（未登录时全 0）。 |
+| 124 | GET `/reading/msgapi/msg_group_list/v1/` | 消息分组列表：返回 @我的、评论、赞 等分组入口与图标。 |
+| 126 | GET `/reading/msgapi/getnotification/v2/` | 系统通知列表：返回 MsgId、MsgType、CreateTime 等通知条目。 |
 
 ## 登录（网页扫码）/ Cookie（3）
 

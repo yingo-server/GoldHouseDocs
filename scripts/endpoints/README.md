@@ -1,6 +1,6 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：74 实测可运行 + 32 源码确认未实测）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：83 实测可运行 + 23 源码确认未实测）
 
-> 共 **106 个**端点脚本：**74 个**实测可运行（2026-12-21 复跑核验）；**32 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
+> 共 **106 个**端点脚本：**83 个**实测可运行（2026-12-21 复跑核验）；**23 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
 > 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
@@ -121,20 +121,20 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 114 | [114_post_reading_bookapi_bookshelf_delete_v.py](114_post_reading_bookapi_bookshelf_delete_v.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/bookshelf/delete/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 115 | [115_post_reading_bookapi_read_progress_upload_v1.py](115_post_reading_bookapi_read_progress_upload_v1.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/read_progress/upload/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 116 | [116_get_reading_ugc_forum_square_v1.py](116_get_reading_ugc_forum_square_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/square/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名） |
-| 117 | [117_post_reading_ugc_forum_square_cell_v1.py](117_post_reading_ugc_forum_square_cell_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/square_cell/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 118 | [118_get_reading_ugc_forum_detail_v1.py](118_get_reading_ugc_forum_detail_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/detail/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 119 | [119_post_reading_ugc_forum_get_mixed_v1.py](119_post_reading_ugc_forum_get_mixed_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/get_mixed/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 117 | [117_post_reading_ugc_forum_square_cell_v1.py](117_post_reading_ugc_forum_square_cell_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/square_cell/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：tab_type=1 cell_id=1 推荐） |
+| 118 | [118_get_reading_ugc_forum_detail_v1.py](118_get_reading_ugc_forum_detail_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/detail/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；forum_id=7129756344885728031 番茄圈子） |
+| 119 | [119_post_reading_ugc_forum_get_mixed_v1.py](119_post_reading_ugc_forum_get_mixed_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/forum/get_mixed/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：forum_id=7129756344885728031） |
 | 120 | [120_get_reading_ugc_im_conversation_info_get_v1.py](120_get_reading_ugc_im_conversation_info_get_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/im/conversation_info/get/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 121 | [121_get_reading_ugc_im_user_info_get_v.py](121_get_reading_ugc_im_user_info_get_v.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/im/user_info/get/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 122 | [122_post_passport_token_beat_v2.py](122_post_passport_token_beat_v2.py) | POST | api5-normal-lf.fqnovel.com | `/passport/token/beat/v2/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 123 | [123_get_reading_msgapi_getnewmsggroupcount_v.py](123_get_reading_msgapi_getnewmsggroupcount_v.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/getnewmsggroupcount/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 124 | [124_get_reading_msgapi_msg_group_list_v1.py](124_get_reading_msgapi_msg_group_list_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/msg_group_list/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 123 | [123_get_reading_msgapi_getnewmsggroupcount_v.py](123_get_reading_msgapi_getnewmsggroupcount_v.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/getnewmsggroupcount/v` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；未登录时计数全 0） |
+| 124 | [124_get_reading_msgapi_msg_group_list_v1.py](124_get_reading_msgapi_msg_group_list_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/msg_group_list/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；返回 @我的/评论/赞 等分组） |
 | 125 | [125_get_reading_msgapi_get_ugc_message_v1.py](125_get_reading_msgapi_get_ugc_message_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/get_ugc_message/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 126 | [126_get_reading_msgapi_getnotification_v2.py](126_get_reading_msgapi_getnotification_v2.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/getnotification/v2/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 126 | [126_get_reading_msgapi_getnotification_v2.py](126_get_reading_msgapi_getnotification_v2.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/msgapi/getnotification/v2/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；返回通知列表） |
 | 127 | [127_post_reading_ugc_action_set_v1.py](127_post_reading_ugc_action_set_v1.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/reading/ugc/action/set/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 128 | [128_get_reading_ugc_rank_book_get_v1.py](128_get_reading_ugc_rank_book_get_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/rank_book/get/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 129 | [129_post_reading_ugc_search_v1.py](129_post_reading_ugc_search_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/search/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
-| 130 | [130_get_reading_ugc_topic_desc_v1.py](130_get_reading_ugc_topic_desc_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/topic/desc/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
+| 128 | [128_get_reading_ugc_rank_book_get_v1.py](128_get_reading_ugc_rank_book_get_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/rank_book/get/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；group_id=话题 id，返回书友热读榜） |
+| 129 | [129_post_reading_ugc_search_v1.py](129_post_reading_ugc_search_v1.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/search/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名 + JSON body：query=诡舍） |
+| 130 | [130_get_reading_ugc_topic_desc_v1.py](130_get_reading_ugc_topic_desc_v1.py) | GET | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/topic/desc/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-31 两次实跑；fqv2 签名；topic_id=7084999397016076836） |
 | 131 | [131_post_reading_ugc_novel_comment_digg_v.py](131_post_reading_ugc_novel_comment_digg_v.py) | POST | api5-normal-sinfonlinec.fqnovel.com | `/reading/ugc/novel_comment/digg/v` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 132 | [132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py](132_get_reading_distribution_book_pack_fields_inner_feed_detail_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/distribution/book_pack_fields/inner_feed_detail/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
 | 133 | [133_get_novel_articleapi_post_data_multi_get_v1.py](133_get_novel_articleapi_post_data_multi_get_v1.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/novel/articleapi/post_data/multi_get/v1/` | 签名 | 🟡 源码确认（fanqie-go），未实测 |
