@@ -1,6 +1,6 @@
-# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：85 实测可运行 + 21 源码确认未实测）
+# scripts/endpoints/ —— 番茄官方端点逐脚本（106 个：84 实测可运行 + 22 源码确认未实测）
 
-> 共 **106 个**端点脚本：**85 个**实测可运行（2026-12-21 复跑核验）；**21 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
+> 共 **106 个**端点脚本：**84 个**实测可运行（2026-12-21 复跑核验）；**22 个**为 2026-12-30 新增数据源（fanqie-go 等）源码确认、状态 🟡 未实测。
 > 口径：**连续两次调用都返回非空业务数据**才算实测通过；返回空列表/元信息/仅消息的单独标注；未通过（404 占位 / 服务端异常 / 已废弃通道）的脚本不收录。
 > 完整文档（域名、参数、返回、签名算法）：[docs/API.md](../../docs/API.md)。
 
@@ -75,7 +75,7 @@ python3 scripts/endpoints/00_run_all.py --only 010,057
 | 051 | [051_get_fqnovel_reading_user_share_info_v.py](051_get_fqnovel_reading_user_share_info_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/user/share/info/v` | 签名 | ✅ 实测通过 code=0，3606B（2026-12-19 实跑） |
 | 052 | [052_get_fqnovel_reading_bookapi_excerpt_list_v.py](052_get_fqnovel_reading_bookapi_excerpt_list_v.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/bookapi/excerpt/list/v` | 签名 | ✅ 实测通过 code=0，117B（2026-12-19 实跑） |
 | 053 | [053_get_fqnovel_reading_user_share_short_url.py](053_get_fqnovel_reading_user_share_short_url.py) | GET | api5-normal-sinfonlineb.fqnovel.com | `/reading/user/share/short_url/` | 签名 | ✅ 实测通过 code=0（2026-12-20 修参数：target 改为有效分享页 URL + share_info_device_params） |
-| 057 | [057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py](057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py) | POST | novelfm-hl.snssdk.com | `/novelfm/playerapi/full/mget/v1/` | 签名 | ✅ 实测通过（2026-12-19）；⚠️ 2026-12-31 复跑：上游 2026-12 改版后 HTTP 200 空包（旧 CM mget 已被 appsign + reader/full/v 取代，见 ALGORITHMS §D） |
+| 057 | [057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py](057_post_novelfm_hl_snssdk_novelfm_playerapi_full_mget_v1.py) | POST | novelfm-hl.snssdk.com | `/novelfm/playerapi/full/mget/v1/` | 签名 | 🟡 2026-12 起失效：改版后 HTTP 200 空包（旧 CM mget 已被 appsign + reader/full/v 取代，见 ALGORITHMS §D / 脚本 106）；2026-12-19 曾实测通过 |
 | 061 | [061_post_fqnovel_novel_commentapi_idea_list_item_id_v1.py](061_post_fqnovel_novel_commentapi_idea_list_item_id_v1.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/novel/commentapi/idea/list/{item_id}/v1/` | 签名 | ✅ 实测通过 code=0，12749B（2026-12-19 实跑） |
 | 062 | [062_post_fqnovel_novel_commentapi_reply_list_comment_id_v1.py](062_post_fqnovel_novel_commentapi_reply_list_comment_id_v1.py) | POST | api5-normal-sinfonlineb.fqnovel.com | `/novel/commentapi/reply/list/{comment_id}/v1/` | 签名 | ✅ 实测通过 code=0（2026-12-20 修参数：comment_id 改真实 id + body.comment_source=5） |
 | 064 | [064_get_fqnovel_reading_ugc_novel_comment_book_v.py](064_get_fqnovel_reading_ugc_novel_comment_book_v.py) | GET | api3-normal-sinfonlineb.fqnovel.com | `/reading/ugc/novel_comment/book/v/` | 签名 | ✅ 实测通过 code=0，224971B（2026-12-19 实跑） |

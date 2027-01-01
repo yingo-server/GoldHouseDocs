@@ -128,7 +128,7 @@
 `X-Helios = base64(R(4) + vm_compute_helios(MD5(R+"1967"), "{ts}-1394812046-1967"))`；
 `X-Medusa` 用 AES-128 key = `MD5("1967"+[ab,7c,fe,85]+"1967")` = `059874c397db2a6594024f0aa1c288c4` 等。
 早期 `X-Argus` 的 SHA-256+AES 实现仅保留在 `signer/argus.rs`（`SIGN_KEY=ac1adaae…56c28c`），不在生产路径。
-本仓库签名栈用的是主文档的 argus/ladon/sm3/simon + gorgon，68 个端点脚本已实测可用，无需 Helios/Medusa。
+本仓库签名栈用的是主文档的 argus/ladon/sm3/simon + gorgon；84 个实测脚本里，需要 2026-12 新版签名的端点改走 `scripts/fqv2.py`（appsign：gorgon + helios + medusa + 新画像设备），见 §D。
 
 ---
 
@@ -218,5 +218,29 @@
 
 ### D.3 新端点
 
-fanqie-go 里另有 38 个本仓库 68 个脚本未覆盖的端点（论坛/IM/消息/短剧/评论写/书架写等），
+fanqie-go 里另有 38 个新端点（论坛/IM/消息/短剧/评论写/书架写等），已收进 106–143 号脚本（其中 16 个已实测转 ✅，22 个仍 🟡/已失效），
 见 `docs/sources/08_fanqie_go.md` §4 与 `docs/API.md` 文末附录；对应脚本编号 **106–143**（状态 🟡 源码确认未实测）。
+
+### D.4 网关实践中的坑（来自 `fanqie_api` 生产事故，2026-12-31 ~ 2027-01-01）
+
+把上面这套流程写成常驻服务时，这几个坑每个都真实炸过一次，照抄实现时先看这里：
+
+1. **HTTP 客户端会记住响应 Cookie，重新注册设备时反而「换不掉」**。
+   `device_register` 的响应会下发 `install_id` / `ttreq`；如果复用同一个连接池（httpx / OkHttp）
+   且不清 cookie jar，下一次注册请求会被带上旧 `install_id`，上游**原样返回旧设备**。
+   表现：日志里「注册新设备」的 `device_id` 永远是同一个，正文接口一路 `empty response`。
+   修法：注册前后各 `cookies.clear()` 一次（`fanqie_api/app/upstream/appv2.py` 的 `_register_device`）。
+2. **设备要按池管理，单台迟早失效**。设备会被上游批量淘汰：code 110、HTTP 200 空包、
+   `content="Invalid"` 都是作废信号。做法：池里 2 台可用（上限 4），LRU 轮用；
+   连续失败 2 次或 code 110 就隔离 10 分钟并注册新设备补池；隔离后密钥也要清掉重注册。
+   本仓库 `scripts/fqv2.py` 的 `fetch_content` 现在也是「失败 → `reset_device()` → 新设备重试」。
+3. **换设备的防死循环要有冷却**。连续注册 N 次仍失败就 `recovery limit` 永久 500 过一次；
+   正确做法是达上限后进 20s 冷却，冷却结束清零重来（不是永久锁死）。
+4. **上游报错/半截结果不能进缓存**。空 body / 缺章时写缓存 = 把临时故障固化 6 小时；
+   批量正文接口只在「整批齐全」时才落缓存。
+5. **加一个主动探针**。每 10 分钟取固定一章真正文（绕过缓存），连续失败 2 次打 ERROR 日志、
+   健康端点标 degraded——否则改版只能等用户报障。
+6. **不要用 `code == 0` 当成功**。`data` 缺失 / `content` 为空 / 解密失败都要当错误抛，
+   否则「200 + 空数据」会被当成正常结果静默返回。
+7. **段评别走 `comment/list`**（对段评恒 110001）；走 `GET /reading/ugc/idea/comment_list/v/`，
+   空段落的 `comments: null` 是正常空结果，不是错误。

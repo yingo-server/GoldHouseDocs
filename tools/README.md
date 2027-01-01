@@ -4,11 +4,12 @@
 
 | 文件 | 作用 |
 |---|---|
-| `probe_schemas.py` | 逐个 import `scripts/endpoints/NNN_*.py` 调 `fetch()`，把真实响应结构写入 `schemas.json`（约 10 分钟，全部 68 个跑一遍） |
+| `probe_schemas.py` | 逐个 import `scripts/endpoints/NNN_*.py` 调 `fetch()`，把真实响应结构写入 `schemas.json`（约 10 分钟，全部脚本跑一遍） |
 | `gen_api_doc.py` | 读脚本 docstring + `schemas.json` → 生成 `docs/API.md`（§0 总览、§1 签名、§2 评论结构、§3 索引、§4 逐端点） |
-| `gen_endpoints_readme.py` | 生成 `scripts/endpoints/README.md`（68 行总表） |
+| `gen_endpoints_readme.py` | 生成 `scripts/endpoints/README.md`（106 行总表） |
 | `check_docs.py` | 不联网一致性校验：脚本 docstring 字段/方法/路径 vs 代码常量、编号唯一、README 行数、API.md 计数、markdown 链接 |
-| `schemas.json` | 68 个端点的实测响应结构（键名 → 类型） |
+| `drift_check.py` | **联网**漂移检测：并发真跑所有 ✅ 脚本，有「以前能用、现在不行」就退出码 1（CI 日检用；102 需前置步骤已 skip） |
+| `schemas.json` | 实测响应结构（键名 → 类型，✅ 端点） |
 
 ## 标准流程
 

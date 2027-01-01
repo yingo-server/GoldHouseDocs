@@ -1,8 +1,9 @@
-# 功能目录（85 个实测通过端点 · 每项 ~50 字说明）
+# 功能目录（84 个实测通过端点 · 每项 ~50 字说明）
 
 > 数据来自 `docs/API.md` 的「功能一览」与 `scripts/endpoints/` 脚本（✅ 状态）。
 > 每行格式：`编号 | 方法 路径 | 说明`。
-> **2026-12-31 全量复跑：70 个中 68 个通过**（057 因 2026-12 正文改版失效；102 需先 101 取 token）。
+> **2026-12-31 复跑**：70 个中 68 个通过（057 因 2026-12 正文改版失效，已转 🟡；102 需先 101 取 token）；
+> 同日 16 个新端点经 `fqv2`（appsign）实测通过 → 合计 84 个 ✅。
 
 ## 搜索（10）
 
@@ -40,16 +41,15 @@
 | 050 | GET `/api/novel/book/directory/detail/v/` | novel.snssdk.com 的目录 detail 接口（aid=1319），返回卷章结构。 |
 | 100 | GET `/reading/bookapi/directory/all_items/v1/` | 目录 all_items v1（c 域），返回按卷分组的章节列表。 |
 
-## 正文与章节摘要（3）
+## 正文与章节摘要（4）
 
 | # | 端点 | 说明 |
 |---|---|---|
-| 057 | POST `/novelfm/playerapi/full/mget/v1/` | 旧版正文批量 mget：CM 握手 + AES 解密多章正文；⚠️ 2026-12 上游改版后只回 HTTP 200 空包（已失效）。 |
 | 106 | GET `/reading/reader/full/v` | 2026-12 新版正文：appsign 签名 + 新画像设备（7.3.9.32），AES secret_key 解密后 gzip 还原 HTML。 |
 | 065 | GET `/reading/reader/item_summary/mget/v` | 章节摘要批量接口，一次取多章的摘要文本，用于目录页预览。 |
 | 104 | GET `/api/novel/book/reader/content/v1` | DH 解密单章正文接口，返回章节正文 HTML 明文（约 8KB）。 |
 
-## 书评 / 段评 / 楼中楼（9）
+## 书评 / 段评 / 楼中楼（10）
 
 | # | 端点 | 说明 |
 |---|---|---|
@@ -64,7 +64,7 @@
 | 097 | GET `/reading/ugc/idea/comment_list/v/` | 段评正文列表（2.4.2 新端点）：按段落号返回该段全部评论正文。 |
 | 140 | POST `/novel/commentapi/comment/list/{item_id}/v1/` | 段评列表（comment_source=2/group_type=15），JSON body 带 book_id 与 para_index。 |
 
-## 书城 / 分类 / 推荐（10）
+## 书城 / 分类 / 推荐（11）
 
 | # | 端点 | 说明 |
 |---|---|---|
@@ -123,7 +123,7 @@
 | 076 | GET `/service/2/app_alert_check/` | 应用告警检查接口，默认只返回 message: success。 |
 | 105 | POST `/reading/crypt/registerkey` | 设备注册链第二步（registerkey），返回正文 secret_key。 |
 
-## 社区 / 帖子（1）
+## 社区 / 帖子（10）
 
 | # | 端点 | 说明 |
 |---|---|---|

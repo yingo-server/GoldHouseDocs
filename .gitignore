@@ -7,6 +7,9 @@ build/
 # 运行态数据（设备池、密钥缓存）——绝不入库
 fqdata/
 *.device.json
+.v2_device.json
+*.v2_device.json
+.cookie
 # 工具链
 rust/target/
 

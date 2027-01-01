@@ -140,6 +140,23 @@ def _register_device(profile_idx: int = 0) -> dict:
     return dev
 
 
+def _cookie_header(dev: dict, cookie: str = "") -> str:
+    """设备 cookie + 登录 cookie（OB_COOKIE / ~/.fq_cookie）。
+
+    需要登录的端点（账号库/消息/IM/评论写）靠这里的 sessionid；
+    不登录时就是单纯的 store-region + install_id 组合。
+    """
+    base = cookie or f"store-region=; store-region-src=; install_id={dev['install_id']}; ttreq="
+    try:
+        import fqclient
+
+        extra = fqclient.cookie()
+    except Exception:  # noqa: BLE001
+        extra = ""
+    if extra and extra not in base:
+        base = f"{base} {extra}" if not base.endswith(";") else f"{base} {extra}"
+    return base
+
 def _pairs(dev: dict) -> list[tuple[str, str]]:
     p = dev["profile"]
     return [
@@ -175,7 +192,7 @@ def v2_request(base: str, path: str, extra=None, body: bytes | None = None,
     url = base + path + "?" + query
     h = {
         "User-Agent": ua_for(dev["profile"]), "x-ss-dp": "1967", "lc": "101",
-        "Cookie": cookie or f"store-region=; store-region-src=; install_id={dev['install_id']}; ttreq=",
+        "Cookie": _cookie_header(dev, cookie),
         "x-reading-request": f"{int(time.time() * 1000)}-{int.from_bytes(os.urandom(4), 'big') % (1 << 30)}",
     }
     h.update(headers)
@@ -233,7 +250,7 @@ def _v2_send_with(dev: dict, base: str, path: str, extra, body) -> dict:
     query, headers = A.sign(pairs, dev["device_id"], V2_VERSION_NAME, body)
     url = base + path + "?" + query
     h = {"User-Agent": ua_for(dev["profile"]), "x-ss-dp": "1967", "lc": "101",
-         "Cookie": f"store-region=; store-region-src=; install_id={dev['install_id']}; ttreq=",
+         "Cookie": _cookie_header(dev, ""),
          "x-reading-request": f"{int(time.time() * 1000)}-{int.from_bytes(os.urandom(4), 'big') % (1 << 30)}"}
     h.update(headers)
     if body is not None:
@@ -245,20 +262,52 @@ def _v2_send_with(dev: dict, base: str, path: str, extra, body) -> dict:
         return {"_status": status, "_raw": out[:300].decode("utf-8", "replace")}
 
 
-def fetch_content(item_id: str, book_id: str = "0") -> dict:
-    """取一章正文 → {html, title}（失败抛 RuntimeError）。"""
-    dev, key = ready()
-    js = v2_request(CONTENT_HOST, "/reading/reader/full/v",
-                    [("book_id", str(book_id)), ("item_id", str(item_id))])
-    data = js.get("data") if isinstance(js, dict) else None
-    if not isinstance(data, dict):
-        raise RuntimeError(f"content response unexpected: {str(js)[:200]}")
-    content = str(data.get("content") or "")
-    if not content or content == "Invalid":
-        raise RuntimeError(f"content empty/Invalid: code={js.get('code')}")
-    raw = base64.b64decode(content)
-    plain = fqalgos._aes_cbc_decrypt(raw[16:], key, raw[:16])
-    plain = fqalgos._unpad(plain)
-    if str(data.get("compress_status") or "") == "1":
-        plain = gzip.decompress(plain)
-    return {"html": plain.decode("utf-8"), "title": str(data.get("title") or "")}
+def reset_device() -> None:
+    """丢弃当前设备/密钥（内存态 + 磁盘缓存），下次 ready() 会重新注册。
+
+    什么时候用：正文接口 HTTP 200 空包 / content == "Invalid" / code 110 ——
+    上游把设备作废了（2026-12 起设备会被批量淘汰；网关那边踩过的坑，见
+    docs/ALGORITHMS.md §D「网关实践」）。单设备缓存的脚本不加这一步就会一直空包。
+    """
+    global _STATE
+    _STATE = {"device": None, "key": None}
+    try:
+        if os.path.exists(DEVICE_FILE):
+            os.remove(DEVICE_FILE)
+    except OSError:  # noqa: BLE001 - 删不掉也不影响内存态重建
+        pass
+
+def fetch_content(item_id: str, book_id: str = "0", retries: int = 2) -> dict:
+    """取一章正文 → {html, title}。
+
+    失败（HTTP 200 空包 / content=Invalid / code 110）时**换一台新画像设备重试**；
+    retries 次都失败才抛 RuntimeError。
+    """
+    last_err = ""
+    for attempt in range(max(1, retries)):
+        dev, key = ready()
+        js = v2_request(CONTENT_HOST, "/reading/reader/full/v",
+                        [("book_id", str(book_id)), ("item_id", str(item_id))])
+        if not isinstance(js, dict):
+            raise RuntimeError(f"content response unexpected: {str(js)[:200]}")
+        data = js.get("data") if isinstance(js, dict) else None
+        content = str((data or {}).get("content") or "") if isinstance(data, dict) else ""
+        if not isinstance(data, dict) or not content or content == "Invalid":
+            last_err = f"content response unexpected: {str(js)[:160]}"
+            reset_device()
+            if attempt + 1 < retries:
+                time.sleep(0.8)
+            continue
+        try:
+            raw = base64.b64decode(content)
+            plain = fqalgos._aes_cbc_decrypt(raw[16:], key, raw[:16])
+            plain = fqalgos._unpad(plain)
+            if str(data.get("compress_status") or "") == "1":
+                plain = gzip.decompress(plain)
+            return {"html": plain.decode("utf-8"), "title": str(data.get("title") or "")}
+        except Exception as exc:  # noqa: BLE001 - 密钥失效也按换设备处理
+            last_err = f"content decrypt failed: {exc}"
+            reset_device()
+            if attempt + 1 < retries:
+                time.sleep(0.8)
+    raise RuntimeError(last_err or "content empty/Invalid")

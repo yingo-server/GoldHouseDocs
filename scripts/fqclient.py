@@ -11,9 +11,42 @@ code 6000「当前版本不安全」。curl 的握手能通过校验，因此：
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 
 import fqsign as f
+
+# --------------------------------------------------------------------------
+# 登录态 Cookie（需要登录的端点：账号库/书架/进度/消息/IM/评论写……）
+# 优先环境变量 OB_COOKIE，其次 ~/.fq_cookie（可用 OB_COOKIE_FILE 覆盖路径）。
+# 文件格式随意：整行 Cookie 头、多行 k=v、或 Netscape 的 cookies.txt 都认。
+# --------------------------------------------------------------------------
+def cookie() -> str:
+    raw = os.environ.get("OB_COOKIE", "").strip()
+    if not raw:
+        path = os.path.expanduser(os.environ.get("OB_COOKIE_FILE", "~/.fq_cookie"))
+        try:
+            raw = open(path, encoding="utf-8").read().strip()
+        except OSError:
+            return ""
+    if not raw:
+        return ""
+    if "\n" not in raw and ";" not in raw and "=" in raw:
+        return raw  # 已是 "k=v" 或 "a=1; b=2"
+    if ";" in raw and "\n" not in raw:
+        return raw  # 整行 Cookie 头
+    pairs: list[str] = []
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "\t" in line:  # Netscape cookie jar: domain flag path secure expiry name value
+            parts = line.split("\t")
+            if len(parts) >= 7:
+                pairs.append(f"{parts[5]}={parts[6]}")
+            continue
+        pairs.append(line)
+    return "; ".join(pairs)
 
 HOST = "https://api5-normal-sinfonlineb.fqnovel.com"
 
@@ -53,6 +86,9 @@ def request(url: str, params: dict | None = None, body: str | None = None,
         headers["content-type"] = "application/json; charset=utf-8"
     if headers_extra:
         headers.update(headers_extra)
+    ck = cookie()
+    if ck and not any(k.lower() == "cookie" for k in headers):
+        headers["Cookie"] = ck
 
     cmd = ["curl", "-sS", "--http1.1", "--max-time", "40", "-X", method,
            "-w", "\n__STATUS__%{http_code}", full]
