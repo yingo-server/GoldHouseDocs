@@ -17,6 +17,7 @@
 | `08_fanqie_go.md` | `Linmord/fanqie-go` | `3ba1494`（2026-12-29） | 36 个新端点 | **2026-12 正文改版权威出处**：appsign（x-gorgon/x-helios/x-medusa）+ 新画像设备（7.3.9.32）+ `reader/full/v`；论坛/IM/消息/短剧/评论写等新端点 |
 | `09_fanqie_desktop.md` | `MoYiC6/fanqie-desktop` | `ca80cca`（2026-12-28） | — | Rust 桌面端：`appsign.rs` / `appapi.rs` / `webapi.rs`（fanqie-go 的上游） |
 | `10_fanqie_desktop_enhanced.md` | `Linmord/fanqie-desktop-enhanced` | `3f4a111`（2026-12-29） | — | React 前端（Go 网关见 fanqie-go） |
+| `11_legado_book_source_protocol.md` | `LegadoTeam/legado`（开源阅读） | `master` 2027-01-01 | BookSource + 7 个规则类 | **书源协议全字段对照**：fanqie_api JSON 书源已覆盖的字段、缺口、可补的端点（发现页 tab / 音频源 / 段评写操作） |
 | `REGISTRY.md` | 数据源名单 | 2026-12-28 ~ 12-31 | 90 个仓库 | GitHub 近三天有更新的番茄衍生项目全量名单（按类别） |
 
 ## 怎么用这些笔记
