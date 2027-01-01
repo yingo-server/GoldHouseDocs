@@ -205,12 +205,20 @@ def _pkcs7(data: bytes, block: int = 16) -> bytes:
 
 
 def _aes_cbc_encrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
+    try:
+        from Crypto.Cipher import AES
+    except ImportError:  # 没装 pycryptodome：退回纯 Python 实现（scripts/fq_aes.py）
+        import fq_aes
+        return fq_aes.cbc_encrypt(data, key, iv)
     return AES.new(key, AES.MODE_CBC, iv).encrypt(data)
 
 
 def _aes_cbc_decrypt(data: bytes, key: bytes, iv: bytes) -> bytes:
-    from Crypto.Cipher import AES
+    try:
+        from Crypto.Cipher import AES
+    except ImportError:  # 没装 pycryptodome：退回纯 Python 实现（scripts/fq_aes.py）
+        import fq_aes
+        return fq_aes.cbc_decrypt(data, key, iv)
     return AES.new(key, AES.MODE_CBC, iv).decrypt(data)
 
 
